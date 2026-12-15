@@ -1,0 +1,25 @@
+# Production-style run:   docker compose up -d --build
+# Live-edit development:  docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Change the host port:   set TVG_PORT in .env (defaults to 8080)
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tvg-website:latest
+    container_name: tvg-website
+    ports:
+      - "${TVG_PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3

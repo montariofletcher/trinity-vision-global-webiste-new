@@ -1,0 +1,9 @@
+# Development override: serves ./site straight from disk, so edits show on refresh
+# with no rebuild.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  web:
+    container_name: tvg-website-dev
+    restart: "no"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro

@@ -10,6 +10,21 @@ A static, single-page site for Trinity Vision Global, Inc., a 501(c)(3) nonprofi
 
 Then open http://localhost:8080. On macOS/Linux, run `./scripts/serve.sh`.
 
+## Docker
+
+Requires Docker Desktop (Compose v2).
+
+```powershell
+docker compose up -d --build      # build and run at http://localhost:8080
+docker compose logs -f            # follow logs
+docker compose down               # stop
+```
+
+- **Live editing:** `docker compose -f docker-compose.yml -f docker-compose.dev.yml up` serves `site/` straight from disk, so a browser refresh shows your edits with no rebuild.
+- **Different port:** copy `.env.example` to `.env` and set `TVG_PORT`.
+- The image is `nginxinc/nginx-unprivileged:1.27-alpine`. It runs as a non-root user with a read-only filesystem, and its health check is `/healthz`.
+- Old WordPress URLs (`/donate-join/`, `/request-assistance/` and others) redirect to the matching section. The redirects are in `nginx/default.conf`.
+
 ## Working with Claude Code
 
 Open this folder in Claude Code. `CLAUDE.md` gives Claude the project context, brand, live payment links and rules.
@@ -27,10 +42,16 @@ docs/
   forms.md                  form → n8n webhook contract
   launch-checklist.md       go-live checklist
 scripts/
-  serve.ps1 / serve.sh      local preview server
+  serve.ps1 / serve.sh      local preview server (no Docker)
+nginx/default.conf          nginx config for the container
+Dockerfile                  container image
+docker-compose.yml          run the container
+docker-compose.dev.yml      dev override: live-mounts site/
 .claude/commands/           Claude Code slash commands
 ```
 
 ## Deploy
 
-Create an Azure Static Web App pointing at this repo, with app location `site`, API location empty and output location empty. Or upload the contents of `site/` to any static host.
+**Docker host:** `docker compose up -d --build` on any server, behind your reverse proxy for TLS.
+
+**Azure Static Web Apps:** create an Azure Static Web App pointing at this repo, with app location `site`, API location empty and output location empty. Or upload the contents of `site/` to any static host.

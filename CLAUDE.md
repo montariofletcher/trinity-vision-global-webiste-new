@@ -9,7 +9,9 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 - Static site, no build step, no framework. Plain HTML, CSS and vanilla JS (ES2017+).
 - `site/index.html` is the whole site: one page with hash anchors (`#about`, `#programs`, `#donate`, `#events`, `#sponsor`, `#volunteer`, `#help`, `#goods`).
 - `site/img/` holds photos (JPEG, max 1400px wide, quality ~78) and `logo.png`.
-- `site/staticwebapp.config.json` is the Azure Static Web Apps config (headers, 404 fallback).
+- `site/staticwebapp.config.json` is the Azure Static Web Apps config (headers, 404 fallback). `.dockerignore` keeps it out of the image.
+- **Redirects for old WordPress URLs live in two places:** `site/staticwebapp.config.json` (Azure) and `nginx/default.conf` (Docker). Keep them in sync.
+- `Dockerfile` + `nginx/default.conf` build an nginx-unprivileged image (port 8080, non-root, read-only filesystem, `/healthz`). `docker-compose.yml` runs it, and `docker-compose.dev.yml` live-mounts `site/` for editing.
 - `scripts/serve.ps1` serves `site/` locally on Windows. `scripts/serve.sh` does the same on macOS/Linux.
 - `docs/forms.md` describes the form → n8n webhook contract.
 - `docs/launch-checklist.md` lists what must be done before go-live.
@@ -74,11 +76,11 @@ The volunteer/goods/sponsor form, the assistance request form and the newsletter
 ## Testing
 
 No test suite. After any change:
-1. Run `scripts/serve.ps1` (or `serve.sh`) and open http://localhost:8080.
+1. Run `docker compose -f docker-compose.yml -f docker-compose.dev.yml up` (or `scripts/serve.ps1`) and open http://localhost:8080. After changing `nginx/default.conf` or `Dockerfile`, run `docker compose up -d --build` and check `docker compose ps` shows it as healthy.
 2. Check the browser console for zero errors.
 3. Check the layout at 360px, 768px and 1280px wide, in light and dark mode.
 4. Click every Donate button and confirm it lands on `#donate` and the payment links open.
 
 ## Deploy
 
-Azure Static Web Apps, with app location `site`, no API and no build (`skip_app_build: true`). Any static host works as well, since it's just the contents of `site/`.
+Docker: `docker compose up -d --build` on the host, with TLS from a reverse proxy in front. Or Azure Static Web Apps, with app location `site`, no API and no build (`skip_app_build: true`). Any static host works as well, since it's just the contents of `site/`.

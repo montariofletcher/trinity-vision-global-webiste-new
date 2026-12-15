@@ -1,0 +1,12 @@
+.git
+.gitignore
+.claude
+.vscode
+docs
+scripts
+*.md
+*.zip
+.env
+docker-compose*.yml
+Dockerfile
+site/staticwebapp.config.json
