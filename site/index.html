@@ -223,6 +223,7 @@ textarea{min-height:110px;resize:vertical}
 .helpbox .alt{margin:0;font-size:15px}.helpbox .alt a{color:#fff;font-weight:700}
 .volbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
 .volbox .alt{margin:0;font-size:15px}.volbox .alt a{font-weight:700}
+.volbox .hours{margin:0;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:16px}.volbox .hours b{color:var(--red)}
 .volbox .assist iframe{border:1px solid var(--line);height:1290px}
 @media(max-width:480px){.volbox{padding:16px}.volbox .assist iframe{height:1385px}}
 @media(max-width:480px){.helpbox{padding:16px}.assist iframe{height:1290px}}
@@ -235,6 +236,7 @@ textarea{min-height:110px;resize:vertical}
 <div id="volunteer" class="volbox">
 <h3>Volunteer with us</h3>
 <p style="margin:0">Serve at an outreach, mentor a student, help at events or lend your skills behind the scenes. Tell us what you're interested in and when you're free.</p>
+<p class="hours"><b>Need community service hours?</b> Students and court-ordered volunteers can earn community service hours with us. Mention in the form whether your hours are for school or court, and how many you need.</p>
 <div class="assist"><iframe id="volIframe" src="https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d" title="Volunteer with Trinity Vision Global" loading="lazy"></iframe></div>
 <p class="alt">Form not showing? <a id="volLink" href="https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d" target="_blank" rel="noopener">Open the volunteer form in a new tab</a></p>
 </div>
@@ -286,10 +288,10 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 {
 const $=id=>document.getElementById(id);
 // Replace each "add" value with the real figure before launch.
-const stats=[["add #","meals served each year"],["add #","outreach days held"],["add #","backpacks given out"],["10+","years serving since 2015"]];
-$('stats').innerHTML=stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')+'<small>Yellow figures are placeholders until real numbers are added.</small>';
+const stats=[["2,000","meals served each year"],["100","outreach days held"],["2,500","backpacks given out"],["10+","years serving since 2015"]];
+$('stats').innerHTML=stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 
-const prog=[["Homeless outreach","Monthly meals, haircuts, toiletries, books and job placement help."],["Food and clothing","Free clothing, shoes and nonperishable groceries for families."],["School supplies","Back-to-school giveaways so every child starts the year ready."],["Literacy","Free books handed out at every outreach event."],["Health awareness","Cancer and lupus awareness, early detection and health education."],["Women's empowerment","Mentorship, leadership, self-care and hands-on workshops."],["Veterans and military","Recognition and outreach for local veterans, and Christmas cards written for service members overseas."],["Thanksgiving and Christmas","Holiday meals, groceries, gifts and toy giveaways."],["Emergency giveaways","Essentials for families hit by house fires and severe weather."],["Community service hours","Supervised service hours for school and court requirements."],["Mentorship and education","Motivational events, classes and youth mentoring."],["Community events","Yard sales, networking nights, roundtables and fundraisers."]];
+const prog=[["Homeless outreach","Monthly meals, haircuts, toiletries, books and job placement help."],["Food and clothing","Free clothing, shoes and nonperishable groceries for families."],["School supplies","Back-to-school giveaways so every child starts the year ready."],["Literacy","Free books handed out at every outreach event."],["Health awareness","Cancer and lupus awareness, early detection and health education."],["Women's empowerment","Mentorship, leadership, self-care and hands-on workshops."],["Veterans and military","Recognition and outreach for local veterans, and Christmas cards written for service members overseas."],["Thanksgiving and Christmas","Holiday meals, groceries, gifts and toy giveaways."],["Emergency giveaways","Essentials for families hit by house fires and severe weather."],["Community service hours","Earn community service hours for school or court requirements while serving neighbors."],["Mentorship and education","Motivational events, classes and youth mentoring."],["Community events","Yard sales, networking nights, roundtables and fundraisers."]];
 $('prog').innerHTML=prog.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const pp='https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=';

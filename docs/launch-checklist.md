@@ -3,11 +3,12 @@
 ## Content (owner: TVG)
 - [ ] `TVG_EIN` set in `.env` on the server
 - [ ] `TVG_EMAIL`, `TVG_PHONE` and `TVG_ADDRESS` set in `.env` on the server
-- [ ] Three real impact figures added to the `stats` array (meals per year, outreach days, backpacks, or better ones)
+- [x] Impact figures added: 2,000 meals a year, 100 outreach days, 2,500 backpacks
 - [ ] Monthly tier impact examples confirmed or rewritten
 - [ ] Rights to all photos and the logo confirmed (they came from the third-party proposal's files)
 - [ ] Decide whether to add an opioid prevention / health education program card
-- [ ] Remove the "Yellow figures are placeholders" note and the "Impact examples are suggestions" note once filled
+- [x] Removed the "Yellow figures are placeholders" note
+- [ ] Remove the "Impact examples are suggestions" note once the monthly tier examples are confirmed
 
 ## Technical
 - [ ] Request Assistance and Volunteer forms load in the page, and a test submission of each reaches the team
