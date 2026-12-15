@@ -152,7 +152,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <div class="ways" id="ways"></div>
 </div>
 </div>
-<p class="tax">Trinity Vision Global, Inc. is a registered 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law. EIN: <span class="fill">add EIN</span></p>
+<p class="tax">Trinity Vision Global, Inc. is a registered 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law. EIN: <span class="fill" data-cfg="ein">add EIN</span></p>
 <div class="wish" id="goods">
 <h3>Give goods instead</h3>
 <p style="margin:0">These items are always on our wish list. Use the volunteer form below and choose "Donate goods" to arrange a drop-off.</p>
@@ -250,12 +250,13 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 <footer><div class="wrap">
 <div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
 <p>Serving Warner Robins, Bonaire, Middle Georgia and metro Atlanta.</p></div>
-<div><h3>Contact</h3><ul><li>Email: <span class="fill">add email</span></li><li>Phone: <span class="fill">add phone</span></li><li>Mail: <span class="fill">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA">Find us on Google Maps</a></li></ul></div>
+<div><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA">Find us on Google Maps</a></li></ul></div>
 <div><h3>Take action</h3><ul><li><a href="#donate">Donate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="#help">Request assistance</a></li></ul></div>
 <div><h3>Follow</h3><ul id="social"></ul></div>
-<p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/">Privacy policy</a></p>
+<p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/">Privacy policy</a></p>
 </div></footer>
 
+<script src="config.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -280,8 +281,18 @@ $('sched').innerHTML=sched.map(([w,t,d,u,l])=>`<li><b>${w}</b><div><strong>${t}<
 
 $('social').innerHTML=[["Facebook","https://www.facebook.com/TrinityVisionGlobal"],["YouTube","https://www.youtube.com/c/Trinityvisionglobalinc"],["LinkedIn","https://www.linkedin.com/company/trinity-vision-global-inc-"],["X (Twitter)","https://www.twitter.com/Trinity_Vision"]].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
 
-// Set this to your n8n webhook URL when the site is deployed. Each form posts JSON with a "kind" field.
-const ENDPOINT='';
+// Contact details, EIN and form endpoint come from config.js, which is generated from .env
+// (by the Docker container at startup, or by scripts/serve.ps1). Placeholders stay if a value is missing.
+const cfg=window.TVG_CONFIG||{};
+document.querySelectorAll('[data-cfg]').forEach(el=>{
+  const v=(cfg[el.dataset.cfg]||'').trim();if(!v)return;
+  let node=el;
+  if(el.dataset.cfg==='email'){node=document.createElement('a');node.href='mailto:'+v}
+  if(el.dataset.cfg==='phone'){node=document.createElement('a');node.href='tel:'+v.replace(/[^\d+]/g,'')}
+  node.textContent=v;if(node!==el)el.replaceWith(node);else el.classList.remove('fill');
+});
+// Each form posts JSON with a "kind" field to the n8n webhook (TVG_FORM_ENDPOINT).
+const ENDPOINT=(cfg.formEndpoint||'').trim();
 document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();
   const msg=f.querySelector('.msg'),data=Object.fromEntries(new FormData(f));data.kind=f.dataset.kind;

@@ -9,6 +9,9 @@ services:
       dockerfile: Dockerfile
     image: tvg-website:latest
     container_name: tvg-website
+    env_file:
+      - path: .env
+        required: false
     ports:
       - "${TVG_PORT:-8080}:8080"
     restart: unless-stopped

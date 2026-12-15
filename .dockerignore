@@ -10,3 +10,4 @@ scripts
 docker-compose*.yml
 Dockerfile
 site/staticwebapp.config.json
+site/config.js

@@ -1,12 +1,12 @@
 # Forms → n8n webhook
 
-All three forms on the site send a `POST` with a JSON body to the `ENDPOINT` constant near the end of `site/index.html`.
+All three forms on the site send a `POST` with a JSON body to the URL in `TVG_FORM_ENDPOINT` in `.env`:
 
-```js
-const ENDPOINT = 'https://<your-n8n-host>/webhook/tvg-site';
+```
+TVG_FORM_ENDPOINT=https://<your-n8n-host>/webhook/tvg-site
 ```
 
-If `ENDPOINT` is empty, the forms show "Preview only" and send nothing.
+Restart the container (`docker compose up -d`) after changing it. If it is empty, the forms show "Preview only" and send nothing.
 
 ## Payloads
 

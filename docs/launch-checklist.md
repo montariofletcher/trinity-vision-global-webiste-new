@@ -1,8 +1,8 @@
 # Launch checklist
 
 ## Content (owner: TVG)
-- [ ] EIN added in the Donate section and the footer
-- [ ] Contact email, phone and mailing address added in the footer
+- [ ] `TVG_EIN` set in `.env` on the server
+- [ ] `TVG_EMAIL`, `TVG_PHONE` and `TVG_ADDRESS` set in `.env` on the server
 - [ ] Three real impact figures added to the `stats` array (meals per year, outreach days, backpacks, or better ones)
 - [ ] Monthly tier impact examples confirmed or rewritten
 - [ ] Rights to all photos and the logo confirmed (they came from the third-party proposal's files)
@@ -10,7 +10,7 @@
 - [ ] Remove the "Yellow figures are placeholders" note and the "Impact examples are suggestions" note once filled
 
 ## Technical
-- [ ] `ENDPOINT` set to the n8n webhook; each form tested end to end (see `docs/forms.md`)
+- [ ] `TVG_FORM_ENDPOINT` set to the n8n webhook; each form tested end to end (see `docs/forms.md`)
 - [ ] CORS and spam protection set on the webhook
 - [ ] Each payment link tested: Zeffy, PayPal one-time, Cash App, PayPal.Me, all four monthly plans, yard sale vendor button
 - [ ] Zoom, golf tournament and calendar links still current

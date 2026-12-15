@@ -8,6 +8,9 @@ LABEL org.opencontainers.image.title="tvg-website" \
 # Server config: redirects from old WordPress URLs, caching, security headers
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
+# Generates /config.js from TVG_* environment variables at startup
+COPY --chmod=755 docker/40-tvg-config.sh /docker-entrypoint.d/40-tvg-config.sh
+
 # Site files (staticwebapp.config.json is Azure-only; .dockerignore leaves it out)
 COPY site/ /usr/share/nginx/html/
 

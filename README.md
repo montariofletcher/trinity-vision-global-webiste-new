@@ -21,7 +21,7 @@ docker compose down               # stop
 ```
 
 - **Live editing:** `docker compose -f docker-compose.yml -f docker-compose.dev.yml up` serves `site/` straight from disk, so a browser refresh shows your edits with no rebuild.
-- **Different port:** copy `.env.example` to `.env` and set `TVG_PORT`.
+- **Settings:** copy `.env.example` to `.env` and fill in `TVG_EIN`, `TVG_EMAIL`, `TVG_PHONE`, `TVG_ADDRESS`, `TVG_FORM_ENDPOINT` and, if you need a different port, `TVG_PORT`. The container reads them at startup, so after editing `.env` run `docker compose up -d` (no rebuild needed). Blank values keep the yellow placeholders.
 - The image is `nginxinc/nginx-unprivileged:1.27-alpine`. It runs as a non-root user with a read-only filesystem, and its health check is `/healthz`.
 - Old WordPress URLs (`/donate-join/`, `/request-assistance/` and others) redirect to the matching section. The redirects are in `nginx/default.conf`.
 

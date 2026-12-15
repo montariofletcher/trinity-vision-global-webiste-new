@@ -48,6 +48,26 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 
 Every "Donate" button must go to `#donate`. Do not add a second donation processor without being asked.
 
+## Runtime configuration (.env)
+
+Contact details, the EIN and the form endpoint are **not hard-coded**. They come from `.env` (copy `.env.example`; `.env` is git-ignored):
+
+| Variable | Fills |
+|---|---|
+| `TVG_EIN` | EIN in the Donate section and the footer |
+| `TVG_EMAIL` | Footer email (becomes a mailto: link) |
+| `TVG_PHONE` | Footer phone (becomes a tel: link) |
+| `TVG_ADDRESS` | Footer mailing address |
+| `TVG_FORM_ENDPOINT` | n8n webhook the forms post to |
+| `TVG_PORT` | Host port for Docker Compose |
+
+How it flows: `.env` → (Docker) `docker/40-tvg-config.sh` writes `/tmp/tvg-config.js` at container start and nginx serves it as `/config.js`, or → (no Docker) `scripts/serve.ps1` / `serve.sh` writes `site/config.js` (git-ignored). The page loads `config.js` first, and the main script fills every element with `data-cfg="<key>"`. A blank value leaves the yellow placeholder.
+
+- To add a new configurable value, add it in **all four places**: `.env.example`, `docker/40-tvg-config.sh`, both serve scripts, and a `data-cfg` element (or a `cfg.<key>` read) in `index.html`.
+- Values are inserted with `textContent` and escaped in config.js. Never use `innerHTML` with config values.
+- Never commit `.env` or `site/config.js`, and never hard-code these values into `index.html`.
+- Azure Static Web Apps has no runtime environment for static files. If you deploy there, generate `site/config.js` in the build pipeline from app settings or secrets.
+
 ## Placeholders (must be filled before launch)
 
 Placeholders are marked with `class="fill"` (yellow highlight) or the text `add #` / `add EIN` / `add email` and so on. Find them all with:
@@ -61,7 +81,7 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 
 ## Forms
 
-The volunteer/goods/sponsor form, the assistance request form and the newsletter form all POST JSON to the `ENDPOINT` constant in the script (an n8n webhook). The payload includes `kind`, which is `volunteer`, `assistance` or `newsletter`. If `ENDPOINT` is empty, forms show a preview message and send nothing. See `docs/forms.md`.
+The volunteer/goods/sponsor form, the assistance request form and the newsletter form all POST JSON to `TVG_FORM_ENDPOINT` from `.env` (an n8n webhook). The payload includes `kind`, which is `volunteer`, `assistance` or `newsletter`. If it is empty, forms show a preview message and send nothing. See `docs/forms.md`.
 
 - Assistance requests are sensitive. Never log them to analytics, put them in URLs or send them anywhere except the webhook.
 

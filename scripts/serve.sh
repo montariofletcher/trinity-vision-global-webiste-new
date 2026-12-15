@@ -1,5 +1,21 @@
 #!/usr/bin/env sh
-# Serves the site folder at http://localhost:8080
-cd "$(dirname "$0")/../site" || exit 1
+# Serves the site folder at http://localhost:8080 without Docker.
+# Reads .env (if present) and writes site/config.js, the same way the Docker container does.
+cd "$(dirname "$0")/.." || exit 1
+python3 - <<'PY'
+import json, os
+v = {}
+if os.path.exists('.env'):
+    for line in open('.env', encoding='utf-8'):
+        line = line.strip()
+        if line and not line.startswith('#') and '=' in line:
+            k, val = line.split('=', 1)
+            v[k.strip()] = val.strip().strip('"').strip("'")
+cfg = {k: v.get('TVG_' + e, '') for k, e in
+       [('ein', 'EIN'), ('email', 'EMAIL'), ('phone', 'PHONE'), ('address', 'ADDRESS'), ('formEndpoint', 'FORM_ENDPOINT')]}
+open('site/config.js', 'w', encoding='utf-8').write('window.TVG_CONFIG=' + json.dumps(cfg).replace('<', '\\u003c') + ';\n')
+print('Wrote site/config.js from .env')
+PY
+cd site || exit 1
 echo "Serving at http://localhost:8080 (Ctrl+C to stop)"
 python3 -m http.server 8080

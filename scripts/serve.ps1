@@ -1,6 +1,29 @@
-# Serves the site folder at http://localhost:8080
-# Uses Python if available, otherwise npx serve.
-$site = Join-Path $PSScriptRoot "..\site"
+# Serves the site folder at http://localhost:8080 without Docker.
+# Reads .env (if present) and writes site/config.js so contact details, EIN and the
+# form endpoint show up, the same way the Docker container does.
+$root = Resolve-Path (Join-Path $PSScriptRoot "..")
+$site = Join-Path $root "site"
+$envFile = Join-Path $root ".env"
+
+$vars = @{}
+if (Test-Path $envFile) {
+    foreach ($line in Get-Content $envFile) {
+        if ($line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
+            $vars[$Matches[1]] = $Matches[2].Trim().Trim('"').Trim("'")
+        }
+    }
+}
+$cfg = [ordered]@{
+    ein          = "$($vars['TVG_EIN'])"
+    email        = "$($vars['TVG_EMAIL'])"
+    phone        = "$($vars['TVG_PHONE'])"
+    address      = "$($vars['TVG_ADDRESS'])"
+    formEndpoint = "$($vars['TVG_FORM_ENDPOINT'])"
+}
+$json = ($cfg | ConvertTo-Json -Compress) -replace '<', '<'
+Set-Content -Path (Join-Path $site "config.js") -Value "window.TVG_CONFIG=$json;" -Encoding UTF8
+Write-Host "Wrote site/config.js from .env"
+
 Set-Location $site
 if (Get-Command python -ErrorAction SilentlyContinue) {
     Write-Host "Serving $site at http://localhost:8080 (Ctrl+C to stop)"
