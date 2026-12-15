@@ -217,9 +217,11 @@ input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:12px 14px;bor
 textarea{min-height:110px;resize:vertical}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .msg{margin:0;font-weight:600;color:var(--red)}
-.helpbox{background:var(--deep);color:#fff;border:0}
-.helpbox input,.helpbox select,.helpbox textarea{background:#fff;color:#1d1a1a;border:0}
-.helpbox .msg{color:var(--sun)}
+.helpbox{background:var(--deep);color:#fff;border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
+.helpbox .msg{color:var(--sun);font-weight:600;margin:0}
+.assist iframe{display:block;width:100%;height:1160px;border:0;border-radius:14px;background:#fff}
+.helpbox .alt{margin:0;font-size:15px}.helpbox .alt a{color:#fff;font-weight:700}
+@media(max-width:480px){.helpbox{padding:16px}.assist iframe{height:1260px}}
 @media(max-width:860px){.fgrid{grid-template-columns:1fr}}
 @media(max-width:480px){.row{grid-template-columns:1fr}}
 </style>
@@ -234,15 +236,12 @@ textarea{min-height:110px;resize:vertical}
 <label>Details<textarea name="details" placeholder="Your availability, what you'd like to donate, or your business name"></textarea></label>
 <button class="btn red" type="submit">Send</button><p class="msg" role="status"></p>
 </form>
-<form id="help" class="helpbox" data-kind="assistance">
+<div id="help" class="helpbox">
 <h3>Request assistance</h3>
-<p style="margin:0">Need food, clothing, toiletries, school supplies or help after a house fire or storm? Tell us what you need. Your request stays private.</p>
-<div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
-<label>City or ZIP<input name="area" required autocomplete="postal-code"></label>
-<label>What do you need?<select name="need"><option>Food or groceries</option><option>Clothing or shoes</option><option>Toiletries</option><option>School supplies</option><option>Emergency help (fire, storm)</option><option>Something else</option></select></label>
-<label>Tell us more (optional)<textarea name="details"></textarea></label>
-<button class="btn sun" type="submit">Send request</button><p class="msg" role="status"></p>
-</form>
+<p style="margin:0">Need food, clothing, toiletries, school supplies or help after a house fire or storm? Tell us what you need. Your request goes straight to our team and stays private.</p>
+<div id="assistFrame" class="assist"><p class="msg">The request form is loading.</p></div>
+<p class="alt" id="assistAlt" hidden>Form not showing? <a id="assistLink" href="#">Open the request form in a new tab</a></p>
+</div>
 </div>
 </div></section>
 
@@ -399,6 +398,17 @@ document.querySelectorAll('[data-cfg]').forEach(el=>{
 });
 // Each form posts JSON with a "kind" field to the n8n webhook (TVG_FORM_ENDPOINT).
 const ENDPOINT=(cfg.formEndpoint||'').trim();
+// Assistance requests use TVG's hosted n8n form (TVG_ASSISTANCE_FORM_URL), embedded here.
+{
+  const u=String(cfg.assistFormUrl||'').trim(),box=$('assistFrame');
+  if(/^https:\/\//.test(u)){
+    const f=document.createElement('iframe');
+    f.src=u;f.title='Request assistance from Trinity Vision Global';f.loading='lazy';
+    box.replaceChildren(f);$('assistLink').href=u;$('assistAlt').hidden=false;
+  }else{
+    box.replaceChildren(el('p','Online requests are not available right now. Please call or email us using the contact details at the bottom of this page.','msg'));
+  }
+}
 document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();
   const msg=f.querySelector('.msg'),data=Object.fromEntries(new FormData(f));data.kind=f.dataset.kind;

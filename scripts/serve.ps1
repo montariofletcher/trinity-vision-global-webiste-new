@@ -19,7 +19,14 @@ $cfg = [ordered]@{
     phone        = "$($vars['TVG_PHONE'])"
     address      = "$($vars['TVG_ADDRESS'])"
     formEndpoint = "$($vars['TVG_FORM_ENDPOINT'])"
+    assistFormUrl = "$($vars['TVG_ASSISTANCE_FORM_URL'])"
 }
+# An n8n Form URL (/form/...) in TVG_FORM_ENDPOINT is the assistance form, not a webhook
+if ($cfg.formEndpoint -like '*/form/*') {
+    if (-not $cfg.assistFormUrl) { $cfg.assistFormUrl = $cfg.formEndpoint }
+    $cfg.formEndpoint = ''
+}
+if (-not $cfg.assistFormUrl) { $cfg.assistFormUrl = 'https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2' }
 $json = ($cfg | ConvertTo-Json -Compress) -replace '<', '<'
 Set-Content -Path (Join-Path $site "config.js") -Value "window.TVG_CONFIG=$json;" -Encoding UTF8
 Write-Host "Wrote site/config.js from .env"

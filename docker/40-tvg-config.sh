@@ -8,6 +8,14 @@ set -eu
 DEFAULT_CALS="c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4@group.calendar.google.com,c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd@group.calendar.google.com"
 CALS="${TVG_CALENDAR_IDS:-$DEFAULT_CALS}"
 
+# Assistance requests: TVG's hosted n8n form, embedded on the page.
+DEFAULT_ASSIST="https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2"
+ASSIST="${TVG_ASSISTANCE_FORM_URL:-}"
+WEBHOOK="${TVG_FORM_ENDPOINT:-}"
+# An n8n Form URL (/form/...) put in TVG_FORM_ENDPOINT is the assistance form, not a webhook.
+case "$WEBHOOK" in */form/*) [ -n "$ASSIST" ] || ASSIST="$WEBHOOK"; WEBHOOK="" ;; esac
+[ -n "$ASSIST" ] || ASSIST="$DEFAULT_ASSIST"
+
 esc() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/</\\u003c/g'; }
 
 # DNS resolver for nginx (IPv4 nameservers from resolv.conf; fall back to public DNS)
@@ -43,7 +51,8 @@ window.TVG_CONFIG={
   "email":"$(esc "${TVG_EMAIL:-}")",
   "phone":"$(esc "${TVG_PHONE:-}")",
   "address":"$(esc "${TVG_ADDRESS:-}")",
-  "formEndpoint":"$(esc "${TVG_FORM_ENDPOINT:-}")",
+  "formEndpoint":"$(esc "$WEBHOOK")",
+  "assistFormUrl":"$(esc "$ASSIST")",
   "calendars":$n
 };
 JS

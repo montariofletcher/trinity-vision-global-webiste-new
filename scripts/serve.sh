@@ -13,6 +13,10 @@ if os.path.exists('.env'):
             v[k.strip()] = val.strip().strip('"').strip("'")
 cfg = {k: v.get('TVG_' + e, '') for k, e in
        [('ein', 'EIN'), ('email', 'EMAIL'), ('phone', 'PHONE'), ('address', 'ADDRESS'), ('formEndpoint', 'FORM_ENDPOINT')]}
+assist = v.get('TVG_ASSISTANCE_FORM_URL', '')
+if '/form/' in cfg['formEndpoint']:          # an n8n Form URL is the assistance form, not a webhook
+    assist = assist or cfg['formEndpoint']; cfg['formEndpoint'] = ''
+cfg['assistFormUrl'] = assist or 'https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2'
 open('site/config.js', 'w', encoding='utf-8').write('window.TVG_CONFIG=' + json.dumps(cfg).replace('<', '\\u003c') + ';\n')
 print('Wrote site/config.js from .env')
 PY

@@ -57,7 +57,8 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_EMAIL` | Footer email (becomes a mailto: link) |
 | `TVG_PHONE` | Footer phone (becomes a tel: link) |
 | `TVG_ADDRESS` | Footer mailing address |
-| `TVG_FORM_ENDPOINT` | n8n webhook the forms post to |
+| `TVG_ASSISTANCE_FORM_URL` | TVG's hosted n8n **Form** for Request Assistance, embedded in an iframe (defaults to the current form) |
+| `TVG_FORM_ENDPOINT` | n8n **webhook** for the volunteer and newsletter forms (an n8n `/form/` URL here is treated as the assistance form) |
 | `TVG_CALENDAR_IDS` | Google Calendar IDs for the Events list (blank = the two TVG calendars) |
 | `TVG_PORT` | Host port for Docker Compose |
 
@@ -95,9 +96,9 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 
 ## Forms
 
-The volunteer/goods/sponsor form, the assistance request form and the newsletter form all POST JSON to `TVG_FORM_ENDPOINT` from `.env` (an n8n webhook). The payload includes `kind`, which is `volunteer`, `assistance` or `newsletter`. If it is empty, forms show a preview message and send nothing. See `docs/forms.md`.
-
-- Assistance requests are sensitive. Never log them to analytics, put them in URLs or send them anywhere except the webhook.
+- **Request Assistance** is TVG's hosted n8n Form (`TVG_ASSISTANCE_FORM_URL`), shown in an iframe in `#help`, with an "open in a new tab" link. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
+- **Volunteer/goods/sponsor** and **newsletter** forms POST JSON to `TVG_FORM_ENDPOINT` (an n8n webhook) with a `kind` field of `volunteer` or `newsletter`. If it is empty, they show a preview message and send nothing. See `docs/forms.md`.
+- Assistance requests are sensitive. Never log them to analytics, put them in URLs or add scripts that read the iframe.
 
 ## Accessibility and quality rules
 
