@@ -165,7 +165,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 .sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .sched li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .sched b{color:var(--red)}.sched p{margin:2px 0 0;color:var(--mute);font-size:16px}
-.sched a{font-weight:700}
+.sched a{font-weight:700}.sched li.msg{display:block;color:var(--mute)}
 .sponsor{background:var(--soft);border-radius:20px;padding:28px}
 @media(max-width:860px){.events .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){.sched li{grid-template-columns:1fr;gap:2px}}
@@ -173,14 +173,15 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <section class="events" id="events"><div class="wrap">
 <div>
 <h2>Come to something</h2>
-<p class="lede">Every week there's a community meeting and a live show, and most months bring a yard sale, a networking night, a roundtable and family fun. Everyone is welcome.</p>
-<ul class="sched" id="sched"></ul>
-<p><a href="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FNew_York&showPrint=0&title=Trinity%20Vision%20Global%20Master%20Calendar&showCalendars=0&showDate=0&mode=AGENDA&showTabs=0&src=Y180Y2FiNGU3NGVmMGJjZDllYTY2MGYxMDA3YWY0YTg5N2Y4NmIyNjIyOGI5Y2U5OGQ0N2NlM2YyYmI0MzFkNTE0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20">Open the full calendar</a></p>
+<p class="lede">Here's what's coming up in the next two months. Everyone is welcome.</p>
+<ul class="sched" id="sched" aria-live="polite"><li><b>Loading</b><div><p>Getting upcoming events from our calendar.</p></div></li></ul>
+<p><a id="calLink" href="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&mode=AGENDA&showPrint=0&showTabs=0&showCalendars=1&title=Trinity%20Vision%20Global%20Events&src=c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4%40group.calendar.google.com&src=c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd%40group.calendar.google.com">Open the full calendar</a></p>
 </div>
 <div class="sponsor" id="sponsor">
 <h2 style="font-size:34px">Businesses: sponsor the community</h2>
 <p>Sponsor our annual charity golf tournament, an outreach day or a holiday giveaway, or bring your team out for a service day. Sponsors are thanked at the event and across our channels.</p>
 <p><a class="btn red" href="https://charitygolftoday.com/event?e=17189&ce=e806e5">Golf tournament: register or sponsor</a></p>
+<p>Selling at our Community Yard Sale? Vendor spaces are a $5 donation. <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA">Reserve a space</a></p>
 <p style="margin-bottom:0;color:var(--mute)">For other sponsorships, use the form below and choose "Sponsor or partner".</p>
 </div>
 </div></section>
@@ -278,6 +279,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 </div></footer>
 
 <script src="config.js"></script>
+<script src="vendor/ical-1.5.0.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -301,8 +303,79 @@ $('eps').innerHTML=eps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).joi
 
 $('wish').innerHTML=["Coats","Blankets","Socks","Gloves and hats","Toys and board games","Canned goods","Toiletries","Storage bins","Hangers","T-shirt printing","Storage space","A van","Office space"].map(w=>`<span>${w}</span>`).join('');
 
-const sched=[["Every Tuesday","Trinity Vision Global meeting","7:00 PM on Zoom","https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09","Join on Zoom"],["Every Thursday","Dr. Angie Speaks","Live community talk show, 8:00 PM","#show","About the show"],["1st Saturday","Community Yard Sale","Vendor spaces are a $5 donation","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA","Reserve a space"],["1st Wednesday","Business After Hours","6:00 to 9:00 PM networking"],["2nd Tuesday","Males Let's Talk Roundtable","6:30 to 7:30 PM"],["2nd Sat & 3rd Tue","Rock for Fun","$5 adults, $3 children"],["Every year","Charity golf tournament","Teams and sponsors welcome","https://charitygolftoday.com/event?e=17189&ce=e806e5","Register"]];
-$('sched').innerHTML=sched.map(([w,t,d,u,l])=>`<li><b>${w}</b><div><strong>${t}</strong><p>${d}${u?` · <a href="${u}">${l}</a>`:''}</p></div></li>`).join('');
+// Events come only from the TVG Google Calendars (TVG_CALENDAR_IDS). nginx proxies each public
+// feed at /cal/<n>.ics (see docker/40-tvg-config.sh); ical.js expands repeating events.
+const DAYS=60,MAX=10,TZ='America/New_York';
+const fDay=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'});
+const fDayLocal=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'});
+const fTime=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+function showMsg(t){const ul=$('sched');ul.replaceChildren(el('li',t,'msg'))}
+function renderEvents(list){
+  const ul=$('sched');ul.replaceChildren();
+  if(!list.length){showMsg('Nothing is scheduled in the next two months. Check back soon, or open the full calendar.');return}
+  for(const ev of list){
+    const li=el('li'),body=el('div');
+    li.append(el('b',ev.allDay?fDayLocal.format(ev.start):fDay.format(ev.start)));
+    body.append(el('strong',ev.title));
+    const p=el('p',(ev.rep?ev.rep+' · ':'')+(ev.allDay?'All day':fTime.format(ev.start)+(ev.end>ev.start?' to '+fTime.format(ev.end):'')));
+    if(ev.loc){const u=ev.loc.match(/https?:\/\/\S+/);
+      if(u){p.append(' · ');const a=el('a','Join online');a.href=u[0];p.append(a)}
+      else p.append(' · '+ev.loc)}
+    body.append(p);li.append(body);ul.append(li);
+  }
+}
+const DAYNAME={SU:'Sunday',MO:'Monday',TU:'Tuesday',WE:'Wednesday',TH:'Thursday',FR:'Friday',SA:'Saturday'};
+const ORD={'1':'1st','2':'2nd','3':'3rd','4':'4th','5':'5th','-1':'Last'};
+function repeatText(r){
+  if(!r)return '';
+  const by=(r.parts&&r.parts.BYDAY)||[],iv=r.interval||1;
+  const days=by.map(d=>String(d).match(/^([+-]?\d*)([A-Z]{2})$/)).filter(Boolean);
+  if(r.freq==='DAILY')return iv>1?'Every '+iv+' days':'Daily';
+  if(r.freq==='WEEKLY'){const n=days.map(m=>DAYNAME[m[2]]).join(' & ')||'week';return (iv===2?'Every other ':iv>2?'Every '+iv+' weeks on ':'Every ')+n}
+  if(r.freq==='MONTHLY'&&days.length&&days[0][1])return days.map(m=>(ORD[m[1].replace('+','')]||m[1])+' '+DAYNAME[m[2]]).join(' & ')+' of the month';
+  if(r.freq==='MONTHLY')return 'Monthly';
+  if(r.freq==='YEARLY')return 'Every year';
+  return 'Repeats';
+}
+async function loadEvents(){
+  const n=Math.min(+cfg.calendars||0,10);
+  if(!n||!window.ICAL){showMsg('See the full calendar for upcoming events.');return}
+  const texts=await Promise.all(Array.from({length:n},(_,i)=>fetch('cal/'+i+'.ics').then(r=>r.ok?r.text():'').catch(()=>'')));
+  if(!texts.some(t=>t.includes('BEGIN:VCALENDAR'))){showMsg("Upcoming events couldn't load right now. Please open the full calendar.");return}
+  const now=new Date(),until=new Date(now.getTime()+DAYS*864e5),out=[],seen=new Set();
+  const add=(item,s,e,allDay,rep)=>{
+    if(e<now||s>until)return false;
+    if((item.component.getFirstPropertyValue('status')||'').toUpperCase()==='CANCELLED')return false;
+    const title=String(item.summary||'Event').split(/\n|\\n/)[0].trim();
+    const key=title+'|'+s.getTime();if(seen.has(key))return false;seen.add(key);
+    out.push({title,start:s,end:e,allDay,rep,loc:String(item.location||'').trim()});
+    return true;
+  };
+  for(const t of texts){
+    if(!t)continue;
+    try{
+      const cal=new ICAL.Component(ICAL.parse(t));
+      cal.getAllSubcomponents('vtimezone').forEach(z=>ICAL.TimezoneService.register(z));
+      const vev=cal.getAllSubcomponents('vevent'),masters=new Map();
+      for(const c of vev)if(!c.hasProperty('recurrence-id'))masters.set(c.getFirstPropertyValue('uid'),new ICAL.Event(c));
+      for(const c of vev)if(c.hasProperty('recurrence-id')){const m=masters.get(c.getFirstPropertyValue('uid'));if(m)m.relateException(new ICAL.Event(c))}
+      for(const ev of masters.values()){
+        if(!ev.isRecurring()){add(ev,ev.startDate.toJSDate(),ev.endDate.toJSDate(),ev.startDate.isDate);continue}
+        // A repeating event is listed once: its next date, plus how often it repeats
+        const rep=repeatText(ev.component.getFirstPropertyValue('rrule'));
+        const it=ev.iterator();let next,guard=0;
+        while((next=it.next())&&guard++<3000){
+          const d=ev.getOccurrenceDetails(next),s=d.startDate.toJSDate();
+          if(s>until)break;
+          if(add(d.item,s,d.endDate.toJSDate(),d.startDate.isDate,rep))break;
+        }
+      }
+    }catch(err){console.warn('Calendar feed skipped:',err)}
+  }
+  out.sort((a,b)=>a.start-b.start);
+  renderEvents(out.slice(0,MAX));
+}
 
 $('social').innerHTML=[["Facebook","https://www.facebook.com/TrinityVisionGlobal"],["YouTube","https://www.youtube.com/c/Trinityvisionglobalinc"],["LinkedIn","https://www.linkedin.com/company/trinity-vision-global-inc-"],["X (Twitter)","https://www.twitter.com/Trinity_Vision"]].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
 
@@ -326,6 +399,7 @@ document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('subm
     if(!r.ok)throw 0;msg.textContent='Thank you! We received it and will be in touch.';f.reset()}
   catch{msg.textContent='Something went wrong. Please try again or contact us directly.'}
 }));
+loadEvents();
 }
 </script>
 </body>

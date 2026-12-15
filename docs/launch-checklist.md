@@ -13,7 +13,9 @@
 - [ ] `TVG_FORM_ENDPOINT` set to the n8n webhook; each form tested end to end (see `docs/forms.md`)
 - [ ] CORS and spam protection set on the webhook
 - [ ] Each payment link tested: Zeffy, PayPal one-time, Cash App, PayPal.Me, all four monthly plans, yard sale vendor button
-- [ ] Zoom, golf tournament and calendar links still current
+- [ ] Zoom and golf tournament links still current
+- [ ] Both Google Calendars reviewed: nothing internal or private, since everything on them shows on the site
+- [ ] Events list loads on the live server (needs outbound HTTPS from the container to calendar.google.com)
 - [ ] Privacy policy link points to a live page on the new host
 - [ ] Zero console errors; layout checked at 360 / 768 / 1280px in light and dark mode
 - [ ] Favicon and social preview image (og:image) added

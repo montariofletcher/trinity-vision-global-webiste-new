@@ -60,6 +60,7 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_PHONE` | Footer phone (becomes a tel: link) |
 | `TVG_ADDRESS` | Footer mailing address |
 | `TVG_FORM_ENDPOINT` | n8n webhook the forms post to |
+| `TVG_CALENDAR_IDS` | Google Calendar IDs for the Events list (blank = the two TVG calendars) |
 | `TVG_PORT` | Host port for Docker Compose |
 
 How it flows: `.env` → (Docker) `docker/40-tvg-config.sh` writes `/tmp/tvg-config.js` at container start and nginx serves it as `/config.js`, or → (no Docker) `scripts/serve.ps1` / `serve.sh` writes `site/config.js` (git-ignored). The page loads `config.js` first, and the main script fills every element with `data-cfg="<key>"`. A blank value leaves the yellow placeholder.
@@ -68,6 +69,20 @@ How it flows: `.env` → (Docker) `docker/40-tvg-config.sh` writes `/tmp/tvg-con
 - Values are inserted with `textContent` and escaped in config.js. Never use `innerHTML` with config values.
 - Never commit `.env` or `site/config.js`, and never hard-code these values into `index.html`.
 - Azure Static Web Apps has no runtime environment for static files. If you deploy there, generate `site/config.js` in the build pipeline from app settings or secrets.
+
+## Events (Google Calendar)
+
+The Events section lists upcoming events **only** from these two public Google Calendars. Never hard-code events in the page.
+
+- `c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4@group.calendar.google.com` (Trinity Vision Events)
+- `c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd@group.calendar.google.com` (Rotary)
+
+How it works:
+- At startup, `docker/40-tvg-config.sh` writes one nginx location per calendar (`/cal/0.ics`, `/cal/1.ics`) that proxies the calendar's public iCal feed. Settings are in `nginx/cal-proxy.conf`: HTTP/1.1, large header buffers for Google, and a 15-minute cache served stale if Google is down. Only allow-listed IDs can be fetched; it is not an open proxy.
+- The page loads `site/vendor/ical-1.5.0.min.js` (self-hosted, pinned). `loadEvents()` expands repeating events for the next 60 days, lists each repeating event **once** (next date plus a label like "Every Tuesday"), skips cancelled ones, and shows up to 10.
+- All event text is inserted with `textContent`, never `innerHTML`, because it comes from outside.
+- Without Docker (serve scripts, Azure SWA) there is no proxy, so the list shows a message and the "Open the full calendar" link. That link embeds the same two calendars.
+- Whatever is on these calendars is public on the site, so keep internal items on a different calendar.
 
 ## Placeholders (must be filled before launch)
 
