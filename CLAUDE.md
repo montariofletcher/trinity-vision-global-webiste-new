@@ -15,6 +15,7 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 - `scripts/serve.ps1` serves `site/` locally on Windows. `scripts/serve.sh` does the same on macOS/Linux.
 - `docs/forms.md` describes the form → n8n webhook contract.
 - `docs/launch-checklist.md` lists what must be done before go-live.
+- `site/manifest.webmanifest`, `site/sw.js`, `site/offline.html` and `site/icons/` make it a progressive web app (see below).
 
 ## How the page is built
 
@@ -22,6 +23,23 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 - Repeated content is **data in arrays** in the `<script>` at the end of `<body>`, rendered with `map().join('')`. These arrays are `stats`, `prog`, `tiers`, `ways`, `eps` (recent Dr. Angie Speaks episodes, from the TVG Facebook page), wish list, `sched` and social. To change a program, event, tier or link, edit the array, not the markup.
 - The script is wrapped in `{ }` and must stay at the end of `<body>`. One script error blanks every rendered list, so test after every JS edit.
 - Light and dark themes both use `light-dark()` tokens. Check both.
+
+## Progressive web app
+
+The site is an installable PWA.
+
+- `site/manifest.webmanifest`: name, colors (`#141011`), icons and shortcuts (Donate, Events, Volunteer, Request assistance).
+- `site/icons/`: app icons made from the logo on the dark brand color. `icon-maskable-512.png` keeps the logo inside the 80% safe zone. Also `apple-touch-icon.png`, `favicon-32.png` and `site/favicon.ico`.
+- `site/sw.js` is the service worker:
+  - pages, `config.js` and calendar feeds: network first, falling back to the cached copy
+  - images, icons and vendor JS: cache first
+  - Google Fonts: stale-while-revalidate
+  - other sites (n8n forms, Google Calendar, PayPal, Zeffy): never intercepted
+  - `site/offline.html`: shown for pages never visited while offline
+- **When you change any file in `PRECACHE` (index.html, images, vendor JS, icons), bump `VERSION` in `sw.js`.** Otherwise returning visitors keep the old copy until the next network-first refresh. Add new images to `PRECACHE`.
+- nginx serves `sw.js` and the manifest with `no-cache`, and the manifest as `application/manifest+json`. The Azure config does the same.
+- Service workers need https (or localhost). The page registers it only in a secure context.
+- An "Install the Trinity Vision app" button appears in the footer only when the browser fires `beforeinstallprompt` (Chrome, Edge, Android). On iPhone, people use Share → Add to Home Screen.
 
 ## Brand
 

@@ -26,6 +26,10 @@ docker compose down               # stop
 - The image is `nginxinc/nginx-unprivileged:1.27-alpine`. It runs as a non-root user with a read-only filesystem, and its health check is `/healthz`.
 - Old WordPress URLs (`/donate-join/`, `/request-assistance/` and others) redirect to the matching section. The redirects are in `nginx/default.conf`.
 
+## Progressive web app
+
+The site can be installed on phones and computers (Chrome or Edge: the install icon in the address bar or the footer button; iPhone: Share → Add to Home Screen), and it keeps working offline with the last content it loaded. It needs https in production. See "Progressive web app" in `CLAUDE.md`.
+
 ## Working with Claude Code
 
 Open this folder in Claude Code. `CLAUDE.md` gives Claude the project context, brand, live payment links and rules.

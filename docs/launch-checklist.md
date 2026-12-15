@@ -20,6 +20,9 @@
 - [ ] Events list loads on the live server (needs outbound HTTPS from the container to calendar.google.com)
 - [ ] Privacy policy link points to a live page on the new host
 - [ ] Zero console errors; layout checked at 360 / 768 / 1280px in light and dark mode
-- [ ] Favicon and social preview image (og:image) added
+- [x] Favicon and app icons added (PWA)
+- [ ] Social preview image (og:image) added
+- [ ] Site served over https (required for the installable app and offline mode)
+- [ ] Test install on Android/Chrome and iPhone (Share → Add to Home Screen)
 - [ ] Analytics added, if wanted (never on form contents)
 - [ ] DNS for www.trinityvisionglobal.com moved, plus redirects from old WordPress URLs (/donate-join/, /request-assistance/, /mission-statement/ and so on)

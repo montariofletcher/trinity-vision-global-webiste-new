@@ -1,20 +1,76 @@
 {
-  "navigationFallback": { "rewrite": "/index.html", "exclude": ["/img/*"] },
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/img/*",
+      "/icons/*",
+      "/vendor/*",
+      "/sw.js",
+      "/manifest.webmanifest",
+      "/offline.html"
+    ]
+  },
   "routes": [
-    { "route": "/donate-join/", "redirect": "/#donate", "statusCode": 301 },
-    { "route": "/join-the-movement/", "redirect": "/#volunteer", "statusCode": 301 },
-    { "route": "/request-assistance/", "redirect": "/#help", "statusCode": 301 },
-    { "route": "/mission-statement/", "redirect": "/#about", "statusCode": 301 },
-    { "route": "/dr-angie-eugene/", "redirect": "/#about", "statusCode": 301 },
-    { "route": "/programs/", "redirect": "/#programs", "statusCode": 301 },
-    { "route": "/events/", "redirect": "/#events", "statusCode": 301 },
-    { "route": "/calendar/", "redirect": "/#events", "statusCode": 301 },
-    { "route": "/golf/", "redirect": "/#sponsor", "statusCode": 301 }
+    {
+      "route": "/sw.js",
+      "headers": {
+        "Cache-Control": "no-cache",
+        "Service-Worker-Allowed": "/"
+      }
+    },
+    {
+      "route": "/donate-join/",
+      "redirect": "/#donate",
+      "statusCode": 301
+    },
+    {
+      "route": "/join-the-movement/",
+      "redirect": "/#volunteer",
+      "statusCode": 301
+    },
+    {
+      "route": "/request-assistance/",
+      "redirect": "/#help",
+      "statusCode": 301
+    },
+    {
+      "route": "/mission-statement/",
+      "redirect": "/#about",
+      "statusCode": 301
+    },
+    {
+      "route": "/dr-angie-eugene/",
+      "redirect": "/#about",
+      "statusCode": 301
+    },
+    {
+      "route": "/programs/",
+      "redirect": "/#programs",
+      "statusCode": 301
+    },
+    {
+      "route": "/events/",
+      "redirect": "/#events",
+      "statusCode": 301
+    },
+    {
+      "route": "/calendar/",
+      "redirect": "/#events",
+      "statusCode": 301
+    },
+    {
+      "route": "/golf/",
+      "redirect": "/#sponsor",
+      "statusCode": 301
+    }
   ],
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
   },
-  "mimeTypes": { ".json": "application/json" }
+  "mimeTypes": {
+    ".json": "application/json",
+    ".webmanifest": "application/manifest+json"
+  }
 }

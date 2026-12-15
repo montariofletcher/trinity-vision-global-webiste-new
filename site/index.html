@@ -6,6 +6,15 @@
 <title>Trinity Vision Global</title>
 <meta name="claude:search" content="A full nonprofit website for a community outreach charity in Middle Georgia, with a photo hero, programs, a donate section with one-time and monthly giving, volunteer and sponsor forms, upcoming events from a live calendar and an assistance request form. Bold red and white design with real outreach photos. A charity homepage, donation landing page or community service organization site.">
 <meta name="description" content="Trinity Vision Global, Inc. is a 501(c)(3) nonprofit bringing food, clothing, school supplies and support to neighbors in Middle Georgia and metro Atlanta since 2015.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#141011">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trinity Vision">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -269,6 +278,7 @@ footer h3{font-size:16px;color:var(--sun)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer .logo{background:#fff;border-radius:12px;padding:8px;display:inline-block}footer .logo img{height:56px;display:block}
+footer .install{grid-column:1/-1;margin:0}
 footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#aaa;font-size:14px}
 @media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
@@ -279,6 +289,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 <div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA" target="_blank" rel="noopener">Find us on Google Maps</a></li></ul></div>
 <div><h3>Take action</h3><ul><li><a href="#donate">Donate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="#help">Request assistance</a></li></ul></div>
 <div><h3>Follow</h3><ul id="social"></ul></div>
+<p class="install" id="installBox" hidden><button class="btn sun" id="installBtn" type="button">Install the Trinity Vision app</button></p>
 <p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
 </div></footer>
 
@@ -426,6 +437,19 @@ document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('subm
   catch{msg.textContent='Something went wrong. Please try again or contact us directly.'}
 }));
 loadEvents();
+// Progressive web app: register the service worker (needs https or localhost) and offer
+// an install button when the browser supports it.
+if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)));
+}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBox').hidden=false});
+$('installBtn').addEventListener('click',async()=>{
+  if(!deferredInstall)return;
+  deferredInstall.prompt();await deferredInstall.userChoice.catch(()=>{});
+  deferredInstall=null;$('installBox').hidden=true;
+});
+window.addEventListener('appinstalled',()=>{$('installBox').hidden=true});
 }
 </script>
 </body>
