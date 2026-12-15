@@ -44,7 +44,8 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 | Monthly $100 Visionary | PayPal plan P-1NJ630642C6444506NE3ZYEQ |
 | Yard sale vendor space ($5) | PayPal hosted_button_id=4EFNF8GD7CVLA |
 | Golf tournament | https://charitygolftoday.com/event?e=17189&ce=e806e5 |
-| Weekly Zoom (Tue 7 PM ET) | https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09 |
+| TVG weekly meeting on Zoom (Tuesdays 7 PM ET) | https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09 |
+| Dr. Angie Speaks show | Thursdays 8 PM ET (not Tuesdays; an old Facebook post says otherwise) |
 
 Every "Donate" button must go to `#donate`. Do not add a second donation processor without being asked.
 

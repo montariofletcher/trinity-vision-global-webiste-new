@@ -173,7 +173,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <section class="events" id="events"><div class="wrap">
 <div>
 <h2>Come to something</h2>
-<p class="lede">Every week there's a live show, and most months bring a Rotary meeting, a yard sale, a networking night, a roundtable and family fun. Everyone is welcome.</p>
+<p class="lede">Every week there's a community meeting and a live show, and most months bring a yard sale, a networking night, a roundtable and family fun. Everyone is welcome.</p>
 <ul class="sched" id="sched"></ul>
 <p><a href="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FNew_York&showPrint=0&title=Trinity%20Vision%20Global%20Master%20Calendar&showCalendars=0&showDate=0&mode=AGENDA&showTabs=0&src=Y180Y2FiNGU3NGVmMGJjZDllYTY2MGYxMDA3YWY0YTg5N2Y4NmIyNjIyOGI5Y2U5OGQ0N2NlM2YyYmI0MzFkNTE0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20">Open the full calendar</a></p>
 </div>
@@ -200,7 +200,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <section class="show" id="show"><div class="wrap">
 <div>
 <h2>Dr. Angie Speaks: real talk for real life</h2>
-<p class="lede">Every Tuesday at 7:00 PM, Dr. Angie Eugene sits down with local experts to answer the community's questions about money, health, family and planning ahead. It's free, and you can watch live or catch up any time.</p>
+<p class="lede">Every Thursday at 8:00 PM, Dr. Angie Eugene sits down with local experts to answer the community's questions about money, health, family and planning ahead. It's free, and you can watch live or catch up any time.</p>
 <div class="links"><a class="btn sun" href="https://www.youtube.com/c/Trinityvisionglobalinc">Watch on YouTube</a><a class="btn ghost" href="https://www.facebook.com/TrinityVisionGlobal">Follow on Facebook</a><a class="btn ghost" href="https://angiespeak.com">angiespeak.com</a></div>
 </div>
 <ul class="eps" id="eps"></ul>
@@ -301,7 +301,7 @@ $('eps').innerHTML=eps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).joi
 
 $('wish').innerHTML=["Coats","Blankets","Socks","Gloves and hats","Toys and board games","Canned goods","Toiletries","Storage bins","Hangers","T-shirt printing","Storage space","A van","Office space"].map(w=>`<span>${w}</span>`).join('');
 
-const sched=[["Every Tuesday","Dr. Angie Speaks","Live community talk show, 7:00 PM","#show","About the show"],["1st & 3rd Tuesday","Rotary meeting","7:30 PM on Zoom","https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09","Join on Zoom"],["1st Saturday","Community Yard Sale","Vendor spaces are a $5 donation","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA","Reserve a space"],["1st Wednesday","Business After Hours","6:00 to 9:00 PM networking"],["2nd Tuesday","Males Let's Talk Roundtable","6:30 to 7:30 PM"],["2nd Sat & 3rd Tue","Rock for Fun","$5 adults, $3 children"],["Every year","Charity golf tournament","Teams and sponsors welcome","https://charitygolftoday.com/event?e=17189&ce=e806e5","Register"]];
+const sched=[["Every Tuesday","Trinity Vision Global meeting","7:00 PM on Zoom","https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09","Join on Zoom"],["Every Thursday","Dr. Angie Speaks","Live community talk show, 8:00 PM","#show","About the show"],["1st Saturday","Community Yard Sale","Vendor spaces are a $5 donation","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA","Reserve a space"],["1st Wednesday","Business After Hours","6:00 to 9:00 PM networking"],["2nd Tuesday","Males Let's Talk Roundtable","6:30 to 7:30 PM"],["2nd Sat & 3rd Tue","Rock for Fun","$5 adults, $3 children"],["Every year","Charity golf tournament","Teams and sponsors welcome","https://charitygolftoday.com/event?e=17189&ce=e806e5","Register"]];
 $('sched').innerHTML=sched.map(([w,t,d,u,l])=>`<li><b>${w}</b><div><strong>${t}</strong><p>${d}${u?` · <a href="${u}">${l}</a>`:''}</p></div></li>`).join('');
 
 $('social').innerHTML=[["Facebook","https://www.facebook.com/TrinityVisionGlobal"],["YouTube","https://www.youtube.com/c/Trinityvisionglobalinc"],["LinkedIn","https://www.linkedin.com/company/trinity-vision-global-inc-"],["X (Twitter)","https://www.twitter.com/Trinity_Vision"]].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
