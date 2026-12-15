@@ -13,7 +13,9 @@ services:
       - path: .env
         required: false
     ports:
-      - "${TVG_PORT:-8080}:8080"
+      # Published on 127.0.0.1 only: reach it through the host nginx proxy (deploy/nginx/).
+      # Docker port rules bypass ufw, so 0.0.0.0 would expose it to the internet.
+      - "${TVG_BIND:-127.0.0.1}:${TVG_PORT:-8080}:8080"
     restart: unless-stopped
     read_only: true
     tmpfs:

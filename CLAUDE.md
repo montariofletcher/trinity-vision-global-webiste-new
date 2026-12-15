@@ -140,4 +140,6 @@ No test suite. After any change:
 
 ## Deploy
 
+- `deploy/nginx/tvg-website.conf` is the **host** nginx reverse proxy for the VPS (HTTP on 80 → `127.0.0.1:8080`, plus the `/.well-known/acme-challenge/` path). Certbot adds HTTPS to it. Keep `TVG_BIND=127.0.0.1` so the container is never exposed directly (Docker port rules bypass ufw).
+
 Docker: `docker compose up -d --build` on the host, with TLS from a reverse proxy in front. Or Azure Static Web Apps, with app location `site`, no API and no build (`skip_app_build: true`). Any static host works as well, since it's just the contents of `site/`.

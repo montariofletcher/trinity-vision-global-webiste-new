@@ -57,6 +57,20 @@ docker-compose.dev.yml      dev override: live-mounts site/
 
 ## Deploy
 
-**Docker host:** `docker compose up -d --build` on any server, behind your reverse proxy for TLS.
+**VPS (Docker + host nginx + Certbot):**
+
+```bash
+git clone <repo> ~/trinity-vision-global-webiste-new && cd ~/trinity-vision-global-webiste-new
+cp .env.example .env && nano .env          # keep TVG_BIND=127.0.0.1
+docker compose up -d --build
+
+sudo cp deploy/nginx/tvg-website.conf /etc/nginx/sites-available/
+sudo ln -s /etc/nginx/sites-available/tvg-website.conf /etc/nginx/sites-enabled/
+sudo mkdir -p /var/www/certbot
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d trinityvisionglobal.com -d www.trinityvisionglobal.com
+```
+
+The container listens only on `127.0.0.1:8080`; nginx on the host is the only way in. DNS for both names must point at the VPS before running Certbot.
 
 **Azure Static Web Apps:** create an Azure Static Web App pointing at this repo, with app location `site`, API location empty and output location empty. Or upload the contents of `site/` to any static host.
