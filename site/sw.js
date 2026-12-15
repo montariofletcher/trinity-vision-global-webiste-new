@@ -6,13 +6,13 @@
  * - Everything else cross-origin (n8n forms, Google Calendar, PayPal, Zeffy...) is never touched.
  * Bump VERSION when you change any precached file so visitors get the update.
  */
-const VERSION = 'tvg-v1';
+const VERSION = 'tvg-v2';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
 const PRECACHE = [
   '/', '/index.html', '/offline.html', '/manifest.webmanifest',
   '/vendor/ical-1.5.0.min.js',
-  '/img/logo.png', '/img/haircuts.jpg', '/img/meal.jpg', '/img/school.jpg', '/img/toys.jpg', '/img/women.jpg',
+  '/img/logo.png', '/img/hero-haircuts.jpg', '/img/hero-clothing.jpg', '/img/hero-meals.jpg', '/img/hero-outreach.jpg', '/img/meal.jpg', '/img/school.jpg', '/img/toys.jpg', '/img/women.jpg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/favicon.ico'
 ];
 

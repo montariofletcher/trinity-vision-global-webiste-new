@@ -41,6 +41,10 @@ The site is an installable PWA.
 - Service workers need https (or localhost). The page registers it only in a secure context.
 - An "Install the Trinity Vision app" button appears in the footer only when the browser fires `beforeinstallprompt` (Chrome, Edge, Android). On iPhone, people use Share → Add to Home Screen.
 
+## Hero slider
+
+The hero (`#top`) is a full-bleed background slider modeled on the proposed site: four photos (`img/hero-*.jpg`, max 1800px wide) crossfade every 7 seconds with a slow zoom under a dark gradient. Progress bars double as buttons, the caption updates with each photo, and there's a pause button. The first photo loads immediately (`fetchpriority="high"`); the others use `data-src` and load after page load. The slider pauses when the tab is hidden, and with reduced motion it doesn't auto-advance. Timing is the `fill` animation (7s) on `.hero-dot.on span::after`, and the next slide starts on its `animationend`. To add a photo, add an `<img class="hero-img" data-src=…>` **and** a matching `.hero-dot` with `data-cap`, then add the image to `PRECACHE` in `sw.js` and bump `VERSION`.
+
 ## Brand
 
 - Colors: red `--red #d7232e` (dominant), deep red `--deep #8e0f19` (bands), sun `--sun #ffc93c` (main call to action and highlights), ink `#1d1a1a`.
