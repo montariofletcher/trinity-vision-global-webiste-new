@@ -105,6 +105,7 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 
 ## Accessibility and quality rules
 
+- **External links open in a new window.** Every `<a href="https://…">` to another site in the HTML gets `target="_blank" rel="noopener"`. A click handler near the end of the script does the same for links the script builds. In-page anchors (`#…`), `mailto:` and `tel:` links stay in the same window.
 - Every `<img>` needs meaningful alt text that describes what's actually in the photo.
 - Tap targets are at least 44px, inputs use a 16px font, and focus outlines stay visible.
 - The layout must not scroll sideways at 360px wide.

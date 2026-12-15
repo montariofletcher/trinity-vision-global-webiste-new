@@ -178,7 +178,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;c
 <p class="lede">Here's what's coming up in the next two months. Everyone is welcome.</p>
 <ul class="sched" id="sched" aria-live="polite"><li><b>Loading</b><div><p>Getting upcoming events from our calendar.</p></div></li></ul>
 <div id="calFrame"></div>
-<p><a id="calLink" href="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&mode=AGENDA&showPrint=0&showTabs=0&showCalendars=1&title=Trinity%20Vision%20Global%20Events&src=c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4%40group.calendar.google.com&src=c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd%40group.calendar.google.com">Open the full calendar</a></p>
+<p><a id="calLink" href="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&mode=AGENDA&showPrint=0&showTabs=0&showCalendars=1&title=Trinity%20Vision%20Global%20Events&src=c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4%40group.calendar.google.com&src=c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd%40group.calendar.google.com" target="_blank" rel="noopener">Open the full calendar</a></p>
 </div>
 <div class="sponsor" id="sponsor">
 <h2 style="font-size:34px">Businesses: sponsor the community</h2>
@@ -203,7 +203,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;c
 <div>
 <h2>Dr. Angie Speaks: real talk for real life</h2>
 <p class="lede">Dr. Angie Eugene sits down with local experts to answer the community's questions about money, health, family and planning ahead. It's free, and you can watch live or catch up any time.</p>
-<div class="links"><a class="btn sun" href="https://www.youtube.com/c/Trinityvisionglobalinc">Watch on YouTube</a><a class="btn ghost" href="https://www.facebook.com/TrinityVisionGlobal">Follow on Facebook</a><a class="btn ghost" href="https://angiespeak.com">angiespeak.com</a></div>
+<div class="links"><a class="btn sun" href="https://www.youtube.com/c/Trinityvisionglobalinc" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn ghost" href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Follow on Facebook</a><a class="btn ghost" href="https://angiespeak.com" target="_blank" rel="noopener">angiespeak.com</a></div>
 </div>
 <ul class="eps" id="eps"></ul>
 </div></section>
@@ -258,7 +258,7 @@ textarea{min-height:110px;resize:vertical}
 .news .msg{color:var(--sun);flex-basis:100%}
 </style>
 <div class="news"><div class="wrap">
-<div><h2>Get outreach dates and stories by email</h2><p style="margin:6px 0 0;opacity:.85">Or follow along with 660+ neighbors on <a href="https://www.facebook.com/TrinityVisionGlobal">Facebook</a>.</p></div>
+<div><h2>Get outreach dates and stories by email</h2><p style="margin:6px 0 0;opacity:.85">Or follow along with 660+ neighbors on <a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a>.</p></div>
 <form id="updates" data-kind="newsletter"><input name="email" type="email" required placeholder="Your email" aria-label="Email" autocomplete="email"><button class="btn sun" type="submit">Sign up</button><p class="msg" role="status"></p></form>
 </div></div>
 
@@ -276,10 +276,10 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 <footer><div class="wrap">
 <div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
 <p>Serving Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta.</p></div>
-<div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA">Find us on Google Maps</a></li></ul></div>
+<div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA" target="_blank" rel="noopener">Find us on Google Maps</a></li></ul></div>
 <div><h3>Take action</h3><ul><li><a href="#donate">Donate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="#help">Request assistance</a></li></ul></div>
 <div><h3>Follow</h3><ul id="social"></ul></div>
-<p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/">Privacy policy</a></p>
+<p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
 </div></footer>
 
 <script src="config.js"></script>
@@ -393,6 +393,14 @@ $('social').innerHTML=[["Facebook","https://www.facebook.com/TrinityVisionGlobal
 // Contact details, EIN and form endpoint come from config.js, which is generated from .env
 // (by the Docker container at startup, or by scripts/serve.ps1). Placeholders stay if a value is missing.
 const cfg=window.TVG_CONFIG||{};
+// External links open in a new window. Links in the HTML already carry target="_blank";
+// this also covers links the script builds (tiers, payment options, social, calendar).
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.target)return;
+  let u;try{u=new URL(a.href,location.href)}catch{return}
+  if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';a.rel='noopener'}
+},true);
 document.querySelectorAll('[data-cfg]').forEach(el=>{
   const v=(cfg[el.dataset.cfg]||'').trim();if(!v)return;
   let node=el;
