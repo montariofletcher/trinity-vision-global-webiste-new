@@ -10,7 +10,7 @@
 - [ ] Remove the "Yellow figures are placeholders" note and the "Impact examples are suggestions" note once filled
 
 ## Technical
-- [ ] Request Assistance form loads in the page and a test request reaches the team
+- [ ] Request Assistance and Volunteer forms load in the page, and a test submission of each reaches the team
 - [ ] `TVG_FORM_ENDPOINT` set to an n8n webhook for the volunteer and newsletter forms; each form tested end to end (see `docs/forms.md`)
 - [ ] CORS and spam protection set on the webhook
 - [ ] Each payment link tested: Zeffy, PayPal one-time, Cash App, PayPal.Me, all four monthly plans, yard sale vendor button

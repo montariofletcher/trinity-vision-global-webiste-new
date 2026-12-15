@@ -58,7 +58,8 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_PHONE` | Footer phone (becomes a tel: link) |
 | `TVG_ADDRESS` | Footer mailing address |
 | `TVG_ASSISTANCE_FORM_URL` | TVG's hosted n8n **Form** for Request Assistance, embedded in an iframe (defaults to the current form) |
-| `TVG_FORM_ENDPOINT` | n8n **webhook** for the volunteer and newsletter forms (an n8n `/form/` URL here is treated as the assistance form) |
+| `TVG_VOLUNTEER_FORM_URL` | TVG's hosted n8n **Form** for volunteers, embedded in an iframe (defaults to the current form) |
+| `TVG_FORM_ENDPOINT` | n8n **webhook** for the email signup form (an n8n `/form/` URL here is treated as the assistance form) |
 | `TVG_CALENDAR_IDS` | Google Calendar IDs for the Events list (blank = the two TVG calendars) |
 | `TVG_PORT` | Host port for Docker Compose |
 
@@ -97,7 +98,9 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 ## Forms
 
 - **Request Assistance** is TVG's hosted n8n Form, embedded as an `<iframe id="assistIframe">` written **directly in the HTML** of `#help` (so it works on any host, with no config and even without JavaScript), plus an always-visible "open in a new tab" link. `TVG_ASSISTANCE_FORM_URL` can override the URL at runtime. If the form URL changes permanently, update the iframe `src`, the link `href`, the default in `docker/40-tvg-config.sh` and both serve scripts. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
-- **Volunteer/goods/sponsor** and **newsletter** forms POST JSON to `TVG_FORM_ENDPOINT` (an n8n webhook) with a `kind` field of `volunteer` or `newsletter`. If it is empty, they show a preview message and send nothing. See `docs/forms.md`.
+- **Volunteer** is TVG's hosted n8n Form, embedded the same way (`<iframe id="volIframe">` in `#volunteer`, overridable by `TVG_VOLUNTEER_FORM_URL`). It has no goods or sponsor options, so the wish list and sponsor box link to `#contact` (the footer) instead.
+- Iframe heights are set in CSS to fit each n8n form with no inner scrollbar (`.assist iframe`, `.volbox .assist iframe`, plus phone sizes). If fields are added in n8n, re-measure and raise the heights.
+- The **email signup** POSTs JSON to `TVG_FORM_ENDPOINT` (an n8n webhook) with `kind: "newsletter"`. If it is empty, it shows a preview message and sends nothing. See `docs/forms.md`.
 - Assistance requests are sensitive. Never log them to analytics, put them in URLs or add scripts that read the iframe.
 
 ## Accessibility and quality rules

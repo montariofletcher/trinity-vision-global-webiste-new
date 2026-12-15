@@ -12,9 +12,17 @@ TVG_ASSISTANCE_FORM_URL=https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931
 - The n8n server must keep allowing the form to be framed (no `X-Frame-Options: DENY` or restrictive `frame-ancestors`). If it is ever blocked, visitors can still use the "Open the request form in a new tab" link.
 - If an n8n `/form/` URL is put in `TVG_FORM_ENDPOINT` by mistake, it is used as the assistance form and the webhook stays empty.
 
-## Volunteer and newsletter forms (webhook)
+## Volunteer (n8n Form, embedded)
 
-The volunteer and newsletter forms send a `POST` with a JSON body to the URL in `TVG_FORM_ENDPOINT` in `.env`:
+```
+TVG_VOLUNTEER_FORM_URL=https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d
+```
+
+Embedded the same way as Request Assistance, and written directly in the HTML with an "open in a new tab" link. Its fields (name, email, phone, city, areas of interest, availability, skills, how they heard about us, anything else) are managed in n8n.
+
+## Email signup (webhook)
+
+The email signup form sends a `POST` with a JSON body to the URL in `TVG_FORM_ENDPOINT` in `.env`:
 
 ```
 TVG_FORM_ENDPOINT=https://<your-n8n-host>/webhook/tvg-site
@@ -25,12 +33,6 @@ Restart the container (`docker compose up -d`) after changing it. If it is empty
 ## Payloads
 
 Every payload has a `kind` field. Use an n8n **Switch** node on `{{$json.body.kind}}` to route each kind.
-
-### `volunteer` (volunteer, goods, sponsor)
-
-```json
-{ "kind": "volunteer", "name": "", "phone": "", "email": "", "interest": "Volunteer at an outreach | Earn community service hours | Donate goods | Sponsor or partner | Bring a group or team", "details": "" }
-```
 
 ### `newsletter`
 
@@ -43,4 +45,4 @@ Every payload has a `kind` field. Use an n8n **Switch** node on `{{$json.body.ki
 - Respond with **2xx** on success. Any other status shows the visitor an error message.
 - Enable **CORS** for the site's origin (n8n Webhook node → Options → Allowed Origins). Otherwise the browser blocks the request.
 - Add basic spam protection before launch, such as a honeypot field or rate limiting in n8n, because the endpoint is public.
-- Suggested routing: volunteer → email the volunteer coordinator and add a row to a sheet; newsletter → add to your mailing list.
+- Suggested routing: newsletter → add to your mailing list.

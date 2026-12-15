@@ -16,6 +16,9 @@ WEBHOOK="${TVG_FORM_ENDPOINT:-}"
 case "$WEBHOOK" in */form/*) [ -n "$ASSIST" ] || ASSIST="$WEBHOOK"; WEBHOOK="" ;; esac
 [ -n "$ASSIST" ] || ASSIST="$DEFAULT_ASSIST"
 
+# Volunteer: TVG's hosted n8n form, embedded on the page.
+VOLUNTEER="${TVG_VOLUNTEER_FORM_URL:-https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d}"
+
 esc() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/</\\u003c/g'; }
 
 # DNS resolver for nginx (IPv4 nameservers from resolv.conf; fall back to public DNS)
@@ -53,6 +56,7 @@ window.TVG_CONFIG={
   "address":"$(esc "${TVG_ADDRESS:-}")",
   "formEndpoint":"$(esc "$WEBHOOK")",
   "assistFormUrl":"$(esc "$ASSIST")",
+  "volunteerFormUrl":"$(esc "$VOLUNTEER")",
   "calendars":$n
 };
 JS

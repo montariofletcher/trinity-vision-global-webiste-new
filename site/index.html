@@ -155,7 +155,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <p class="tax">Trinity Vision Global, Inc. is a registered 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law. EIN: <span class="fill" data-cfg="ein">add EIN</span></p>
 <div class="wish" id="goods">
 <h3>Give goods instead</h3>
-<p style="margin:0">These items are always on our wish list. Use the volunteer form below and choose "Donate goods" to arrange a drop-off.</p>
+<p style="margin:0">These items are always on our wish list. <a href="#contact" style="color:#fff;font-weight:700">Email or call us</a> to arrange a drop-off.</p>
 <div class="chips" id="wish"></div>
 </div>
 </div></section>
@@ -182,8 +182,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <div class="sponsor" id="sponsor">
 <h2 style="font-size:34px">Businesses: sponsor the community</h2>
 <p>Sponsor an outreach day, a holiday giveaway or one of the events on our calendar, or bring your team out for a service day. Sponsors are thanked at the event and across our channels.</p>
-<p><a class="btn red" href="#volunteer">Become a sponsor</a></p>
-<p style="margin-bottom:0;color:var(--mute)">Choose "Sponsor or partner" in the form.</p>
+<p style="margin-bottom:0"><a class="btn red" href="#contact">Contact us about sponsoring</a></p>
 </div>
 </div></section>
 
@@ -219,23 +218,25 @@ textarea{min-height:110px;resize:vertical}
 .msg{margin:0;font-weight:600;color:var(--red)}
 .helpbox{background:var(--deep);color:#fff;border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
 .helpbox .msg{color:var(--sun);font-weight:600;margin:0}
-.assist iframe{display:block;width:100%;height:1160px;border:0;border-radius:14px;background:#fff}
+.assist iframe{display:block;width:100%;height:1190px;border:0;border-radius:14px;background:#fff}
 .helpbox .alt{margin:0;font-size:15px}.helpbox .alt a{color:#fff;font-weight:700}
-@media(max-width:480px){.helpbox{padding:16px}.assist iframe{height:1260px}}
+.volbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px;align-content:start}
+.volbox .alt{margin:0;font-size:15px}.volbox .alt a{font-weight:700}
+.volbox .assist iframe{border:1px solid var(--line);height:1290px}
+@media(max-width:480px){.volbox{padding:16px}.volbox .assist iframe{height:1385px}}
+@media(max-width:480px){.helpbox{padding:16px}.assist iframe{height:1290px}}
 @media(max-width:860px){.fgrid{grid-template-columns:1fr}}
 @media(max-width:480px){.row{grid-template-columns:1fr}}
 </style>
 <section class="forms"><div class="wrap">
 <h2>Get involved, or get help</h2>
 <div class="fgrid">
-<form id="volunteer" data-kind="volunteer">
-<h3>Volunteer, give goods or partner</h3>
-<div class="row"><label>Full name<input name="name" required autocomplete="name"></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>I'd like to<select name="interest"><option>Volunteer at an outreach</option><option>Earn community service hours</option><option>Donate goods</option><option>Sponsor or partner</option><option>Bring a group or team</option></select></label>
-<label>Details<textarea name="details" placeholder="Your availability, what you'd like to donate, or your business name"></textarea></label>
-<button class="btn red" type="submit">Send</button><p class="msg" role="status"></p>
-</form>
+<div id="volunteer" class="volbox">
+<h3>Volunteer with us</h3>
+<p style="margin:0">Serve at an outreach, mentor a student, help at events or lend your skills behind the scenes. Tell us what you're interested in and when you're free.</p>
+<div class="assist"><iframe id="volIframe" src="https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d" title="Volunteer with Trinity Vision Global" loading="lazy"></iframe></div>
+<p class="alt">Form not showing? <a id="volLink" href="https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d" target="_blank" rel="noopener">Open the volunteer form in a new tab</a></p>
+</div>
 <div id="help" class="helpbox">
 <h3>Request assistance</h3>
 <p style="margin:0">Need food, clothing, toiletries, school supplies or help after a house fire or storm? Tell us what you need. Your request goes straight to our team and stays private.</p>
@@ -272,7 +273,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 <footer><div class="wrap">
 <div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
 <p>Serving Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta.</p></div>
-<div><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA">Find us on Google Maps</a></li></ul></div>
+<div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA">Find us on Google Maps</a></li></ul></div>
 <div><h3>Take action</h3><ul><li><a href="#donate">Donate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="#help">Request assistance</a></li></ul></div>
 <div><h3>Follow</h3><ul id="social"></ul></div>
 <p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/">Privacy policy</a></p>
@@ -400,9 +401,10 @@ document.querySelectorAll('[data-cfg]').forEach(el=>{
 const ENDPOINT=(cfg.formEndpoint||'').trim();
 // Request Assistance: TVG's n8n form is embedded directly in the HTML above, so it works on any
 // host without config. TVG_ASSISTANCE_FORM_URL (via config.js) can point it at a different form.
-{
-  const u=String(cfg.assistFormUrl||'').trim(),f=$('assistIframe');
-  if(/^https:\/\//.test(u)&&u!==f.src){f.src=u;$('assistLink').href=u}
+// The volunteer form works the same way (TVG_VOLUNTEER_FORM_URL).
+for(const [k,fid,lid] of [['assistFormUrl','assistIframe','assistLink'],['volunteerFormUrl','volIframe','volLink']]){
+  const u=String(cfg[k]||'').trim(),f=$(fid);
+  if(/^https:\/\//.test(u)&&u!==f.src){f.src=u;$(lid).href=u}
 }
 document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();
