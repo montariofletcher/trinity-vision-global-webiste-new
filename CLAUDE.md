@@ -19,7 +19,7 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 ## How the page is built
 
 - The shared CSS is in the `<style>` block in `<head>`: color tokens, type and buttons. Each section then has its own small `<style>` block right before its HTML. Keep that pattern, and put new section styles next to the section.
-- Repeated content is **data in arrays** in the `<script>` at the end of `<body>`, rendered with `map().join('')`. These arrays are `stats`, `prog`, `tiers`, `ways`, wish list, `sched` and social. To change a program, event, tier or link, edit the array, not the markup.
+- Repeated content is **data in arrays** in the `<script>` at the end of `<body>`, rendered with `map().join('')`. These arrays are `stats`, `prog`, `tiers`, `ways`, `eps` (recent Dr. Angie Speaks episodes, from the TVG Facebook page), wish list, `sched` and social. To change a program, event, tier or link, edit the array, not the markup.
 - The script is wrapped in `{ }` and must stay at the end of `<body>`. One script error blanks every rendered list, so test after every JS edit.
 - Light and dark themes both use `light-dark()` tokens. Check both.
 

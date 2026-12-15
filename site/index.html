@@ -37,7 +37,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 </style>
 <header><div class="wrap">
 <a href="#top" aria-label="Trinity Vision Global home"><img src="img/logo.png" alt="Trinity Vision Global"></a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#volunteer">Volunteer</a><a href="#help">Get help</a></nav>
+<nav aria-label="Main"><a href="#about">About</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#show">The show</a><a href="#volunteer">Volunteer</a><a href="#help">Get help</a></nav>
 <a class="btn red" href="#donate">Donate</a>
 </div></header>
 
@@ -57,7 +57,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <div>
 <span class="tag">501(c)(3) nonprofit · Serving since 2015</span>
 <h1>Real help for neighbors in Middle Georgia</h1>
-<p>Hot meals, clothing, haircuts, school supplies and holiday help for families in Warner Robins, Bonaire, Middle Georgia and metro Atlanta, every month of the year.</p>
+<p>Hot meals, clothing, haircuts, school supplies and holiday help for families in Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta, every month of the year.</p>
 <div class="ctas"><a class="btn sun" href="#donate">Give today</a><a class="btn ghost" href="#volunteer">Volunteer</a><a class="btn ghost" href="#help">Request help</a></div>
 </div>
 <figure><img src="img/haircuts.jpg" alt="A volunteer barber gives a free haircut to a boy at an outdoor outreach while neighbors wait nearby"><figcaption>Free haircuts at our monthly homeless outreach</figcaption></figure>
@@ -173,7 +173,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <section class="events" id="events"><div class="wrap">
 <div>
 <h2>Come to something</h2>
-<p class="lede">Most months bring a yard sale, a networking night, a roundtable and family fun. Everyone is welcome.</p>
+<p class="lede">Every week there's a live show, and most months bring a Rotary meeting, a yard sale, a networking night, a roundtable and family fun. Everyone is welcome.</p>
 <ul class="sched" id="sched"></ul>
 <p><a href="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FNew_York&showPrint=0&title=Trinity%20Vision%20Global%20Master%20Calendar&showCalendars=0&showDate=0&mode=AGENDA&showTabs=0&src=Y180Y2FiNGU3NGVmMGJjZDllYTY2MGYxMDA3YWY0YTg5N2Y4NmIyNjIyOGI5Y2U5OGQ0N2NlM2YyYmI0MzFkNTE0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20">Open the full calendar</a></p>
 </div>
@@ -183,6 +183,27 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <p><a class="btn red" href="https://charitygolftoday.com/event?e=17189&ce=e806e5">Golf tournament: register or sponsor</a></p>
 <p style="margin-bottom:0;color:var(--mute)">For other sponsorships, use the form below and choose "Sponsor or partner".</p>
 </div>
+</div></section>
+
+<style>
+.show{background:#141011;color:#f3eeee}
+.show .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.show .lede{color:#d8cccc}
+.eps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.eps li{background:#221a1b;border-radius:16px;padding:20px 22px}
+.eps b{display:block;font:600 19px/1.25 Archivo,sans-serif;margin-bottom:4px}
+.eps span{color:#d8cccc;font-size:16px}
+.show .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.show .btn.ghost{color:#fff}
+@media(max-width:860px){.show .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="show" id="show"><div class="wrap">
+<div>
+<h2>Dr. Angie Speaks: real talk for real life</h2>
+<p class="lede">Every Tuesday at 7:00 PM, Dr. Angie Eugene sits down with local experts to answer the community's questions about money, health, family and planning ahead. It's free, and you can watch live or catch up any time.</p>
+<div class="links"><a class="btn sun" href="https://www.youtube.com/c/Trinityvisionglobalinc">Watch on YouTube</a><a class="btn ghost" href="https://www.facebook.com/TrinityVisionGlobal">Follow on Facebook</a><a class="btn ghost" href="https://angiespeak.com">angiespeak.com</a></div>
+</div>
+<ul class="eps" id="eps"></ul>
 </div></section>
 
 <style>
@@ -232,7 +253,7 @@ textarea{min-height:110px;resize:vertical}
 .news .msg{color:var(--sun);flex-basis:100%}
 </style>
 <div class="news"><div class="wrap">
-<h2>Get outreach dates and stories by email</h2>
+<div><h2>Get outreach dates and stories by email</h2><p style="margin:6px 0 0;opacity:.85">Or follow along with 660+ neighbors on <a href="https://www.facebook.com/TrinityVisionGlobal">Facebook</a>.</p></div>
 <form id="updates" data-kind="newsletter"><input name="email" type="email" required placeholder="Your email" aria-label="Email" autocomplete="email"><button class="btn sun" type="submit">Sign up</button><p class="msg" role="status"></p></form>
 </div></div>
 
@@ -249,7 +270,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 </style>
 <footer><div class="wrap">
 <div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
-<p>Serving Warner Robins, Bonaire, Middle Georgia and metro Atlanta.</p></div>
+<p>Serving Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta.</p></div>
 <div><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA">Find us on Google Maps</a></li></ul></div>
 <div><h3>Take action</h3><ul><li><a href="#donate">Donate</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="#help">Request assistance</a></li></ul></div>
 <div><h3>Follow</h3><ul id="social"></ul></div>
@@ -264,7 +285,7 @@ const $=id=>document.getElementById(id);
 const stats=[["add #","meals served each year"],["add #","outreach days held"],["add #","backpacks given out"],["10+","years serving since 2015"]];
 $('stats').innerHTML=stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')+'<small>Yellow figures are placeholders until real numbers are added.</small>';
 
-const prog=[["Homeless outreach","Monthly meals, haircuts, toiletries, books and job placement help."],["Food and clothing","Free clothing, shoes and nonperishable groceries for families."],["School supplies","Back-to-school giveaways so every child starts the year ready."],["Literacy","Free books handed out at every outreach event."],["Health awareness","Cancer and lupus awareness, early detection and health education."],["Women's empowerment","Mentorship, leadership, self-care and hands-on workshops."],["Veterans","Recognition, awards and outreach for local veterans."],["Thanksgiving and Christmas","Holiday meals, groceries, gifts and toy giveaways."],["Emergency giveaways","Essentials for families hit by house fires and severe weather."],["Community service hours","Supervised service hours for school and court requirements."],["Mentorship and education","Motivational events, classes and youth mentoring."],["Community events","Yard sales, networking nights, roundtables and fundraisers."]];
+const prog=[["Homeless outreach","Monthly meals, haircuts, toiletries, books and job placement help."],["Food and clothing","Free clothing, shoes and nonperishable groceries for families."],["School supplies","Back-to-school giveaways so every child starts the year ready."],["Literacy","Free books handed out at every outreach event."],["Health awareness","Cancer and lupus awareness, early detection and health education."],["Women's empowerment","Mentorship, leadership, self-care and hands-on workshops."],["Veterans and military","Recognition and outreach for local veterans, and Christmas cards written for service members overseas."],["Thanksgiving and Christmas","Holiday meals, groceries, gifts and toy giveaways."],["Emergency giveaways","Essentials for families hit by house fires and severe weather."],["Community service hours","Supervised service hours for school and court requirements."],["Mentorship and education","Motivational events, classes and youth mentoring."],["Community events","Yard sales, networking nights, roundtables and fundraisers."]];
 $('prog').innerHTML=prog.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const pp='https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=';
@@ -274,9 +295,13 @@ $('tiers').innerHTML=tiers.map(([a,n,d,id])=>`<a class="tier" href="${pp+id}"><b
 const ways=[["Donate by card","Zeffy, no fees","https://www.zeffy.com/en-US/donation-form/empowering-middle-georgia-from-crisis-to-stability",1],["PayPal","Card or PayPal balance","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=TZSYCTMPKQPFE"],["Cash App","$trinityvision","https://cash.app/$trinityvision"],["PayPal.Me","TrinityVisionGlobal","https://www.paypal.com/paypalme/TrinityVisionGlobal"]];
 $('ways').innerHTML=ways.map(([t,s,u,m])=>`<a ${m?'class="main" ':''}href="${u}">${t}<span>${s}</span></a>`).join('');
 
+// Recent episodes, from the TVG Facebook page (Aug-Dec 2026). Update as new shows air.
+const eps=[["Buying a home in Middle Georgia","Broker Amber Cryer of Amber Cryer Realty Group on earnest money, inspections, appraisals, closing costs and rate buy-downs."],["Planning your own funeral","Keontae Leach of Leach Funeral Home & Cremations on why pre-planning saves families money and heartache."],["Where your food comes from","Why supporting local farmers and growing your own matters for your family's health."]];
+$('eps').innerHTML=eps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+
 $('wish').innerHTML=["Coats","Blankets","Socks","Gloves and hats","Toys and board games","Canned goods","Toiletries","Storage bins","Hangers","T-shirt printing","Storage space","A van","Office space"].map(w=>`<span>${w}</span>`).join('');
 
-const sched=[["Every Tuesday","Weekly community meeting","7:00 PM on Zoom","https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09","Join on Zoom"],["1st Saturday","Community Yard Sale","Vendor spaces are a $5 donation","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA","Reserve a space"],["1st Wednesday","Business After Hours","6:00 to 9:00 PM networking"],["2nd Tuesday","Males Let's Talk Roundtable","6:30 to 7:30 PM"],["2nd Sat & 3rd Tue","Rock for Fun","$5 adults, $3 children"],["Every year","Charity golf tournament","Teams and sponsors welcome","https://charitygolftoday.com/event?e=17189&ce=e806e5","Register"]];
+const sched=[["Every Tuesday","Dr. Angie Speaks","Live community talk show, 7:00 PM","#show","About the show"],["1st & 3rd Tuesday","Rotary meeting","7:30 PM on Zoom","https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09","Join on Zoom"],["1st Saturday","Community Yard Sale","Vendor spaces are a $5 donation","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA","Reserve a space"],["1st Wednesday","Business After Hours","6:00 to 9:00 PM networking"],["2nd Tuesday","Males Let's Talk Roundtable","6:30 to 7:30 PM"],["2nd Sat & 3rd Tue","Rock for Fun","$5 adults, $3 children"],["Every year","Charity golf tournament","Teams and sponsors welcome","https://charitygolftoday.com/event?e=17189&ce=e806e5","Register"]];
 $('sched').innerHTML=sched.map(([w,t,d,u,l])=>`<li><b>${w}</b><div><strong>${t}</strong><p>${d}${u?` · <a href="${u}">${l}</a>`:''}</p></div></li>`).join('');
 
 $('social').innerHTML=[["Facebook","https://www.facebook.com/TrinityVisionGlobal"],["YouTube","https://www.youtube.com/c/Trinityvisionglobalinc"],["LinkedIn","https://www.linkedin.com/company/trinity-vision-global-inc-"],["X (Twitter)","https://www.twitter.com/Trinity_Vision"]].map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
