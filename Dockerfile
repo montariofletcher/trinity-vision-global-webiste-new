@@ -10,7 +10,12 @@ COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx/cal-proxy.conf /etc/nginx/tvg-cal-proxy.conf
 
 # Generates /config.js from TVG_* environment variables at startup
-COPY --chmod=755 docker/40-tvg-config.sh /docker-entrypoint.d/40-tvg-config.sh
+COPY docker/40-tvg-config.sh /docker-entrypoint.d/40-tvg-config.sh
+# chmod as root, then back to the image's unprivileged nginx user (uid 101).
+# (Avoids COPY --chmod so the image also builds with Docker's classic builder, without buildx.)
+USER root
+RUN chmod 755 /docker-entrypoint.d/40-tvg-config.sh
+USER 101
 
 # Site files (staticwebapp.config.json is Azure-only; .dockerignore leaves it out)
 COPY site/ /usr/share/nginx/html/
