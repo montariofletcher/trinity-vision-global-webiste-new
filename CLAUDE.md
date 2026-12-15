@@ -42,8 +42,6 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 | Monthly $25 Advocate | PayPal plan P-3LU46844V73396224NE3ZWVI |
 | Monthly $50 Champion | PayPal plan P-60U119191R6564441NE3ZXQI |
 | Monthly $100 Visionary | PayPal plan P-1NJ630642C6444506NE3ZYEQ |
-| Yard sale vendor space ($5) | PayPal hosted_button_id=4EFNF8GD7CVLA |
-| Golf tournament | https://charitygolftoday.com/event?e=17189&ce=e806e5 |
 | TVG weekly meeting on Zoom (Tuesdays 7 PM ET) | https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09 |
 | Dr. Angie Speaks show | Thursdays 8 PM ET (not Tuesdays; an old Facebook post says otherwise) |
 
@@ -72,7 +70,7 @@ How it flows: `.env` → (Docker) `docker/40-tvg-config.sh` writes `/tmp/tvg-con
 
 ## Events (Google Calendar)
 
-The Events section lists upcoming events **only** from these two public Google Calendars. Never hard-code events in the page.
+The Events section lists upcoming events **only** from these two public Google Calendars. **Never put an event, a date or a meeting time anywhere else on the page**, including the show section, the sponsor box and program cards. If something should be listed, it goes on the calendar.
 
 - `c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4@group.calendar.google.com` (Trinity Vision Events)
 - `c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd@group.calendar.google.com` (Rotary)
@@ -81,7 +79,7 @@ How it works:
 - At startup, `docker/40-tvg-config.sh` writes one nginx location per calendar (`/cal/0.ics`, `/cal/1.ics`) that proxies the calendar's public iCal feed. Settings are in `nginx/cal-proxy.conf`: HTTP/1.1, large header buffers for Google, and a 15-minute cache served stale if Google is down. Only allow-listed IDs can be fetched; it is not an open proxy.
 - The page loads `site/vendor/ical-1.5.0.min.js` (self-hosted, pinned). `loadEvents()` expands repeating events for the next 60 days, lists each repeating event **once** (next date plus a label like "Every Tuesday"), skips cancelled ones, and shows up to 10.
 - All event text is inserted with `textContent`, never `innerHTML`, because it comes from outside.
-- Without Docker (serve scripts, Azure SWA) there is no proxy, so the list shows a message and the "Open the full calendar" link. That link embeds the same two calendars.
+- Without Docker (serve scripts, Azure SWA, any plain file host) there is no proxy, so `showEmbed()` puts Google's own agenda view of the same two calendars in an iframe instead. The section is never empty. The claude.ai preview page blocks both fetches and iframes, so it shows neither.
 - Whatever is on these calendars is public on the site, so keep internal items on a different calendar.
 
 ## Placeholders (must be filled before launch)

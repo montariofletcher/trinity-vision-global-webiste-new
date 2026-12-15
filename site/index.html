@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trinity Vision Global</title>
-<meta name="claude:search" content="A full nonprofit website for a community outreach charity in Middle Georgia, with a photo hero, programs, a donate section with one-time and monthly giving, volunteer and sponsor forms, a weekly event schedule and an assistance request form. Bold red and white design with real outreach photos. A charity homepage, donation landing page or community service organization site.">
+<meta name="claude:search" content="A full nonprofit website for a community outreach charity in Middle Georgia, with a photo hero, programs, a donate section with one-time and monthly giving, volunteer and sponsor forms, upcoming events from a live calendar and an assistance request form. Bold red and white design with real outreach photos. A charity homepage, donation landing page or community service organization site.">
 <meta name="description" content="Trinity Vision Global, Inc. is a 501(c)(3) nonprofit bringing food, clothing, school supplies and support to neighbors in Middle Georgia and metro Atlanta since 2015.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -166,6 +166,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 .sched li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .sched b{color:var(--red)}.sched p{margin:2px 0 0;color:var(--mute);font-size:16px}
 .sched a{font-weight:700}.sched li.msg{display:block;color:var(--mute)}
+#calFrame iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:16px}
 .sponsor{background:var(--soft);border-radius:20px;padding:28px}
 @media(max-width:860px){.events .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){.sched li{grid-template-columns:1fr;gap:2px}}
@@ -175,14 +176,14 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <h2>Come to something</h2>
 <p class="lede">Here's what's coming up in the next two months. Everyone is welcome.</p>
 <ul class="sched" id="sched" aria-live="polite"><li><b>Loading</b><div><p>Getting upcoming events from our calendar.</p></div></li></ul>
+<div id="calFrame"></div>
 <p><a id="calLink" href="https://calendar.google.com/calendar/embed?ctz=America%2FNew_York&mode=AGENDA&showPrint=0&showTabs=0&showCalendars=1&title=Trinity%20Vision%20Global%20Events&src=c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4%40group.calendar.google.com&src=c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd%40group.calendar.google.com">Open the full calendar</a></p>
 </div>
 <div class="sponsor" id="sponsor">
 <h2 style="font-size:34px">Businesses: sponsor the community</h2>
-<p>Sponsor our annual charity golf tournament, an outreach day or a holiday giveaway, or bring your team out for a service day. Sponsors are thanked at the event and across our channels.</p>
-<p><a class="btn red" href="https://charitygolftoday.com/event?e=17189&ce=e806e5">Golf tournament: register or sponsor</a></p>
-<p>Selling at our Community Yard Sale? Vendor spaces are a $5 donation. <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4EFNF8GD7CVLA">Reserve a space</a></p>
-<p style="margin-bottom:0;color:var(--mute)">For other sponsorships, use the form below and choose "Sponsor or partner".</p>
+<p>Sponsor an outreach day, a holiday giveaway or one of the events on our calendar, or bring your team out for a service day. Sponsors are thanked at the event and across our channels.</p>
+<p><a class="btn red" href="#volunteer">Become a sponsor</a></p>
+<p style="margin-bottom:0;color:var(--mute)">Choose "Sponsor or partner" in the form.</p>
 </div>
 </div></section>
 
@@ -201,7 +202,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}n
 <section class="show" id="show"><div class="wrap">
 <div>
 <h2>Dr. Angie Speaks: real talk for real life</h2>
-<p class="lede">Every Thursday at 8:00 PM, Dr. Angie Eugene sits down with local experts to answer the community's questions about money, health, family and planning ahead. It's free, and you can watch live or catch up any time.</p>
+<p class="lede">Dr. Angie Eugene sits down with local experts to answer the community's questions about money, health, family and planning ahead. It's free, and you can watch live or catch up any time.</p>
 <div class="links"><a class="btn sun" href="https://www.youtube.com/c/Trinityvisionglobalinc">Watch on YouTube</a><a class="btn ghost" href="https://www.facebook.com/TrinityVisionGlobal">Follow on Facebook</a><a class="btn ghost" href="https://angiespeak.com">angiespeak.com</a></div>
 </div>
 <ul class="eps" id="eps"></ul>
@@ -311,6 +312,13 @@ const fDayLocal=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',d
 const fTime=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
 function showMsg(t){const ul=$('sched');ul.replaceChildren(el('li',t,'msg'))}
+// Live feed unavailable (no Docker proxy, e.g. Azure or a plain file server): show Google's own
+// agenda view of the same two calendars instead, so the section is never empty.
+function showEmbed(){
+  const f=document.createElement('iframe');
+  f.src=$('calLink').href;f.title='Trinity Vision Global events calendar';f.loading='lazy';
+  $('calFrame').replaceChildren(f);$('sched').replaceChildren();
+}
 function renderEvents(list){
   const ul=$('sched');ul.replaceChildren();
   if(!list.length){showMsg('Nothing is scheduled in the next two months. Check back soon, or open the full calendar.');return}
@@ -340,9 +348,9 @@ function repeatText(r){
 }
 async function loadEvents(){
   const n=Math.min(+cfg.calendars||0,10);
-  if(!n||!window.ICAL){showMsg('See the full calendar for upcoming events.');return}
+  if(!n||!window.ICAL){showEmbed();return}
   const texts=await Promise.all(Array.from({length:n},(_,i)=>fetch('cal/'+i+'.ics').then(r=>r.ok?r.text():'').catch(()=>'')));
-  if(!texts.some(t=>t.includes('BEGIN:VCALENDAR'))){showMsg("Upcoming events couldn't load right now. Please open the full calendar.");return}
+  if(!texts.some(t=>t.includes('BEGIN:VCALENDAR'))){showEmbed();return}
   const now=new Date(),until=new Date(now.getTime()+DAYS*864e5),out=[],seen=new Set();
   const add=(item,s,e,allDay,rep)=>{
     if(e<now||s>until)return false;
