@@ -96,7 +96,7 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 
 ## Forms
 
-- **Request Assistance** is TVG's hosted n8n Form (`TVG_ASSISTANCE_FORM_URL`), shown in an iframe in `#help`, with an "open in a new tab" link. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
+- **Request Assistance** is TVG's hosted n8n Form, embedded as an `<iframe id="assistIframe">` written **directly in the HTML** of `#help` (so it works on any host, with no config and even without JavaScript), plus an always-visible "open in a new tab" link. `TVG_ASSISTANCE_FORM_URL` can override the URL at runtime. If the form URL changes permanently, update the iframe `src`, the link `href`, the default in `docker/40-tvg-config.sh` and both serve scripts. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
 - **Volunteer/goods/sponsor** and **newsletter** forms POST JSON to `TVG_FORM_ENDPOINT` (an n8n webhook) with a `kind` field of `volunteer` or `newsletter`. If it is empty, they show a preview message and send nothing. See `docs/forms.md`.
 - Assistance requests are sensitive. Never log them to analytics, put them in URLs or add scripts that read the iframe.
 

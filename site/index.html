@@ -239,8 +239,8 @@ textarea{min-height:110px;resize:vertical}
 <div id="help" class="helpbox">
 <h3>Request assistance</h3>
 <p style="margin:0">Need food, clothing, toiletries, school supplies or help after a house fire or storm? Tell us what you need. Your request goes straight to our team and stays private.</p>
-<div id="assistFrame" class="assist"><p class="msg">The request form is loading.</p></div>
-<p class="alt" id="assistAlt" hidden>Form not showing? <a id="assistLink" href="#">Open the request form in a new tab</a></p>
+<div id="assistFrame" class="assist"><iframe id="assistIframe" src="https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2" title="Request assistance from Trinity Vision Global" loading="lazy"></iframe></div>
+<p class="alt" id="assistAlt">Form not showing? <a id="assistLink" href="https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2" target="_blank" rel="noopener">Open the request form in a new tab</a></p>
 </div>
 </div>
 </div></section>
@@ -398,16 +398,11 @@ document.querySelectorAll('[data-cfg]').forEach(el=>{
 });
 // Each form posts JSON with a "kind" field to the n8n webhook (TVG_FORM_ENDPOINT).
 const ENDPOINT=(cfg.formEndpoint||'').trim();
-// Assistance requests use TVG's hosted n8n form (TVG_ASSISTANCE_FORM_URL), embedded here.
+// Request Assistance: TVG's n8n form is embedded directly in the HTML above, so it works on any
+// host without config. TVG_ASSISTANCE_FORM_URL (via config.js) can point it at a different form.
 {
-  const u=String(cfg.assistFormUrl||'').trim(),box=$('assistFrame');
-  if(/^https:\/\//.test(u)){
-    const f=document.createElement('iframe');
-    f.src=u;f.title='Request assistance from Trinity Vision Global';f.loading='lazy';
-    box.replaceChildren(f);$('assistLink').href=u;$('assistAlt').hidden=false;
-  }else{
-    box.replaceChildren(el('p','Online requests are not available right now. Please call or email us using the contact details at the bottom of this page.','msg'));
-  }
+  const u=String(cfg.assistFormUrl||'').trim(),f=$('assistIframe');
+  if(/^https:\/\//.test(u)&&u!==f.src){f.src=u;$('assistLink').href=u}
 }
 document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('submit',async e=>{
   e.preventDefault();
