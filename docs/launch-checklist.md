@@ -1,0 +1,21 @@
+# Launch checklist
+
+## Content (owner: TVG)
+- [ ] EIN added in the Donate section and the footer
+- [ ] Contact email, phone and mailing address added in the footer
+- [ ] Three real impact figures added to the `stats` array (meals per year, outreach days, backpacks, or better ones)
+- [ ] Monthly tier impact examples confirmed or rewritten
+- [ ] Rights to all photos and the logo confirmed (they came from the third-party proposal's files)
+- [ ] Decide whether to add an opioid prevention / health education program card
+- [ ] Remove the "Yellow figures are placeholders" note and the "Impact examples are suggestions" note once filled
+
+## Technical
+- [ ] `ENDPOINT` set to the n8n webhook; each form tested end to end (see `docs/forms.md`)
+- [ ] CORS and spam protection set on the webhook
+- [ ] Each payment link tested: Zeffy, PayPal one-time, Cash App, PayPal.Me, all four monthly plans, yard sale vendor button
+- [ ] Zoom, golf tournament and calendar links still current
+- [ ] Privacy policy link points to a live page on the new host
+- [ ] Zero console errors; layout checked at 360 / 768 / 1280px in light and dark mode
+- [ ] Favicon and social preview image (og:image) added
+- [ ] Analytics added, if wanted (never on form contents)
+- [ ] DNS for www.trinityvisionglobal.com moved, plus redirects from old WordPress URLs (/donate-join/, /request-assistance/, /mission-statement/ and so on)

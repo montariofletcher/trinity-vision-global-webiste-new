@@ -1,0 +1,84 @@
+# Trinity Vision Global website
+
+Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit founded in 2015 by Dr. Angie Eugene, serving Warner Robins, Bonaire, Middle Georgia and metro Atlanta. The site replaces the WordPress site at www.trinityvisionglobal.com. It combines the best parts of that site and a third-party proposal (trinity-vision-global.ddsites.co).
+
+**The site has one job: turn visitors into donors, volunteers and sponsors.** Judge every change by whether it makes giving clearer, easier or more trustworthy.
+
+## Stack and layout
+
+- Static site, no build step, no framework. Plain HTML, CSS and vanilla JS (ES2017+).
+- `site/index.html` is the whole site: one page with hash anchors (`#about`, `#programs`, `#donate`, `#events`, `#sponsor`, `#volunteer`, `#help`, `#goods`).
+- `site/img/` holds photos (JPEG, max 1400px wide, quality ~78) and `logo.png`.
+- `site/staticwebapp.config.json` is the Azure Static Web Apps config (headers, 404 fallback).
+- `scripts/serve.ps1` serves `site/` locally on Windows. `scripts/serve.sh` does the same on macOS/Linux.
+- `docs/forms.md` describes the form → n8n webhook contract.
+- `docs/launch-checklist.md` lists what must be done before go-live.
+
+## How the page is built
+
+- The shared CSS is in the `<style>` block in `<head>`: color tokens, type and buttons. Each section then has its own small `<style>` block right before its HTML. Keep that pattern, and put new section styles next to the section.
+- Repeated content is **data in arrays** in the `<script>` at the end of `<body>`, rendered with `map().join('')`. These arrays are `stats`, `prog`, `tiers`, `ways`, wish list, `sched` and social. To change a program, event, tier or link, edit the array, not the markup.
+- The script is wrapped in `{ }` and must stay at the end of `<body>`. One script error blanks every rendered list, so test after every JS edit.
+- Light and dark themes both use `light-dark()` tokens. Check both.
+
+## Brand
+
+- Colors: red `--red #d7232e` (dominant), deep red `--deep #8e0f19` (bands), sun `--sun #ffc93c` (main call to action and highlights), ink `#1d1a1a`.
+- Fonts: Archivo 600/800 for headings, Source Sans 3 for body (Google Fonts).
+- The logo is red script on white. Always show it on a white background.
+- Tone: warm, plain, neighborly. Use no jargon and no slogans.
+
+## Payment and external links (these are live; never change them without being asked)
+
+| Purpose | URL |
+|---|---|
+| Card donations (primary) | https://www.zeffy.com/en-US/donation-form/empowering-middle-georgia-from-crisis-to-stability |
+| PayPal one-time | https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=TZSYCTMPKQPFE |
+| Cash App | https://cash.app/$trinityvision |
+| PayPal.Me | https://www.paypal.com/paypalme/TrinityVisionGlobal |
+| Monthly $10 Supporter | PayPal plan P-2FH34446AJ198070LNE3ZV6Y |
+| Monthly $25 Advocate | PayPal plan P-3LU46844V73396224NE3ZWVI |
+| Monthly $50 Champion | PayPal plan P-60U119191R6564441NE3ZXQI |
+| Monthly $100 Visionary | PayPal plan P-1NJ630642C6444506NE3ZYEQ |
+| Yard sale vendor space ($5) | PayPal hosted_button_id=4EFNF8GD7CVLA |
+| Golf tournament | https://charitygolftoday.com/event?e=17189&ce=e806e5 |
+| Weekly Zoom (Tue 7 PM ET) | https://zoom.us/j/99493001035?pwd=YU1uaXZSbUI4QTJvQmVlVUxRVjhsUT09 |
+
+Every "Donate" button must go to `#donate`. Do not add a second donation processor without being asked.
+
+## Placeholders (must be filled before launch)
+
+Placeholders are marked with `class="fill"` (yellow highlight) or the text `add #` / `add EIN` / `add email` and so on. Find them all with:
+
+```
+grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/index.html
+```
+
+- **Never invent** impact numbers, testimonials, partner names, board members, credentials or financial figures. Ask the user for real values, or leave the placeholder.
+- The impact examples on the monthly tiers ("Hot meals for a family" and the rest) are suggestions and still need confirming.
+
+## Forms
+
+The volunteer/goods/sponsor form, the assistance request form and the newsletter form all POST JSON to the `ENDPOINT` constant in the script (an n8n webhook). The payload includes `kind`, which is `volunteer`, `assistance` or `newsletter`. If `ENDPOINT` is empty, forms show a preview message and send nothing. See `docs/forms.md`.
+
+- Assistance requests are sensitive. Never log them to analytics, put them in URLs or send them anywhere except the webhook.
+
+## Accessibility and quality rules
+
+- Every `<img>` needs meaningful alt text that describes what's actually in the photo.
+- Tap targets are at least 44px, inputs use a 16px font, and focus outlines stay visible.
+- The layout must not scroll sideways at 360px wide.
+- Keep images under ~250 KB each. Resize new photos before adding them.
+- Respect `prefers-reduced-motion`.
+
+## Testing
+
+No test suite. After any change:
+1. Run `scripts/serve.ps1` (or `serve.sh`) and open http://localhost:8080.
+2. Check the browser console for zero errors.
+3. Check the layout at 360px, 768px and 1280px wide, in light and dark mode.
+4. Click every Donate button and confirm it lands on `#donate` and the payment links open.
+
+## Deploy
+
+Azure Static Web Apps, with app location `site`, no API and no build (`skip_app_build: true`). Any static host works as well, since it's just the contents of `site/`.
