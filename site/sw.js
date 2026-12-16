@@ -6,7 +6,7 @@
  * - Everything else cross-origin (n8n forms, Google Calendar, PayPal, Zeffy...) is never touched.
  * Bump VERSION when you change any precached file so visitors get the update.
  */
-const VERSION = 'tvg-v3';
+const VERSION = 'tvg-v4';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
 const PRECACHE = [

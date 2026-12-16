@@ -37,18 +37,48 @@ section{padding:80px 0}.lede{font-size:19px;color:var(--mute);max-width:640px}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background:#141011;color:#f3eeee;border-bottom:1px solid #2c2324}
+header{position:sticky;top:0;z-index:50;background:#141011;color:#f3eeee;border-bottom:1px solid #2c2324}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
 header img{height:60px;width:auto;display:block}
-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;color:#f3eeee}nav a:hover{background:#2c2324;color:#fff}
-@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;color:#f3eeee}.nav a:hover{background:#2c2324;color:#fff}
+/* Mobile menu: hamburger + slide-in panel from the right, modeled on the proposed site */
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin:0 -8px 0 auto;padding:0;background:none;border:0;color:#fff;cursor:pointer;border-radius:10px}
+.burger span{display:block;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.burger:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mbd{position:fixed;inset:0;z-index:39;background:rgba(8,8,10,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mbd.open{opacity:1;visibility:visible}
+.mnav{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(88vw,420px);background:#141011;color:#fff;padding:96px 24px 40px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
+.mnav.open{transform:none;visibility:visible}
+.mnav .ml{display:flex;align-items:center;min-height:58px;font:700 30px/1 Archivo,system-ui,sans-serif;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.mnav .ml:hover,.mnav .ml[aria-current=true]{color:#ff6b71}
+.mnav .ml:focus-visible,.mnav .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mnav .btn{margin-top:32px;width:100%;flex:none}
+body.lock{overflow:hidden}
+@media(max-width:959px){.nav,header .wrap>.btn{display:none}.burger{display:flex}}
+@media(min-width:960px){.mbd,.mnav{display:none}}
 </style>
 <header><div class="wrap">
 <a href="#top" aria-label="Trinity Vision Global home"><img src="img/logo.png" alt="Trinity Vision Global"></a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#show">The show</a><a href="#volunteer">Volunteer</a><a href="#help">Get help</a></nav>
+<nav class="nav" aria-label="Main"><a href="#about">About</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#show">The show</a><a href="#volunteer">Volunteer</a><a href="#help">Get help</a></nav>
 <a class="btn red" href="#donate">Donate</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile" aria-hidden="true">
+<a class="ml" href="#top">Home</a>
+<a class="ml" href="#about">About</a>
+<a class="ml" href="#programs">Programs</a>
+<a class="ml" href="#events">Events</a>
+<a class="ml" href="#show">The show</a>
+<a class="ml" href="#volunteer">Volunteer</a>
+<a class="ml" href="#help">Get help</a>
+<a class="ml" href="#faq">Common questions</a>
+<a class="btn red" href="#donate">Donate</a>
+</nav>
+<div class="mbd" id="mbd"></div>
 
 <style>
 /* Hero: full-bleed background slider (crossfade + slow zoom), from the proposed site */
@@ -539,6 +569,28 @@ window.addEventListener('appinstalled',()=>{$('installBox').hidden=true});
   pb.addEventListener('click',()=>pause(!hx.classList.contains('paused')));
   if(document.readyState==='complete')load();else addEventListener('load',load);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hx.classList.add('paused');else if(pb.getAttribute('aria-pressed')!=='true')hx.classList.remove('paused')});
+}
+// Mobile menu (below 960px): hamburger opens a panel from the right over a dimmed backdrop.
+// Closes on a link, the backdrop, Esc, or when the screen widens to desktop.
+{
+  const b=document.querySelector('.burger'),m=$('mnav'),bd=$('mbd');
+  const set=(o,noFocus)=>{
+    b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');
+    m.classList.toggle('open',o);bd.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);
+    document.body.classList.toggle('lock',o);
+    if(o)setTimeout(()=>m.querySelector('a').focus(),60);else if(!noFocus)b.focus();
+  };
+  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+  bd.addEventListener('click',()=>set(false));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false,true)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true')set(false)});
+  matchMedia('(min-width:960px)').addEventListener('change',e=>{if(e.matches&&m.classList.contains('open'))set(false,true)});
+  // Highlight the section in view, like the proposed site's current-page link
+  const links=[...m.querySelectorAll('.ml')],byId=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if('IntersectionObserver' in window){
+    const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));byId.get(e.target.id)?.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+    byId.forEach((_,id)=>{const sec=document.getElementById(id);if(sec)spy.observe(sec)});
+  }
 }
 }
 </script>
