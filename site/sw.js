@@ -6,7 +6,13 @@
  * - Everything else cross-origin (n8n forms, Google Calendar, PayPal, Zeffy...) is never touched.
  * Bump VERSION when you change any precached file so visitors get the update.
  */
-const VERSION = 'tvg-v4';
+// OneSignal web push (v16). Its handlers live in this same worker, as OneSignal's docs
+// describe for sites that already have a service worker. If the CDN can't be reached
+// (offline install), the site's caching still works; push just isn't available until next update.
+try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); }
+catch (e) { console.warn('OneSignal service worker not loaded:', e); }
+
+const VERSION = 'tvg-v5';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
 const PRECACHE = [

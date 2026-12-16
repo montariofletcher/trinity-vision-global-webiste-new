@@ -363,10 +363,12 @@ textarea{min-height:110px;resize:vertical}
 .news h2{font-size:30px;margin:0}
 .news form{background:none;border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap;flex:1 1 420px;max-width:560px}
 .news input{flex:1 1 220px;background:#fff;color:#1d1a1a;border:0}
+.news .push{margin:0;flex:none}.news .push .btn{color:#fff;border-color:#ffffffb3}
 .news .msg{color:var(--sun);flex-basis:100%}
 </style>
 <div class="news"><div class="wrap">
 <div><h2>Get outreach dates and stories by email</h2><p style="margin:6px 0 0;opacity:.85">Or follow along with 660+ neighbors on <a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a>.</p></div>
+<p class="push" id="pushBox" hidden><button class="btn ghost" id="pushBtn" type="button">Get alerts on this device</button></p>
 <form id="updates" data-kind="newsletter"><input name="email" type="email" required placeholder="Your email" aria-label="Email" autocomplete="email"><button class="btn sun" type="submit">Sign up</button><p class="msg" role="status"></p></form>
 </div></div>
 
@@ -591,6 +593,41 @@ window.addEventListener('appinstalled',()=>{$('installBox').hidden=true});
     const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));byId.get(e.target.id)?.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
     byId.forEach((_,id)=>{const sec=document.getElementById(id);if(sec)spy.observe(sec)});
   }
+}
+// Google Analytics 4 (TVG_GA_ID). Loaded only when a valid Measurement ID is configured.
+// Enhanced measurement (in GA) records outbound clicks and scrolls; donate_click adds which
+// payment option or monthly tier was used. Never send form contents or assistance details.
+const GA=String(cfg.gaId||'').trim();
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);
+  document.head.append(sc);
+  gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('#ways a,#tiers a');if(!a)return;
+    const tier=a.closest('#tiers');
+    gtag('event','donate_click',{method:tier?'monthly':(a.firstChild?.textContent||'').trim(),value:tier?parseFloat((a.querySelector('b')?.textContent||'').replace(/[^\d.]/g,''))||undefined:undefined,currency:tier?'USD':undefined});
+  },true);
+}
+
+// OneSignal web push (TVG_ONESIGNAL_APP_ID). Uses this site's own service worker (sw.js),
+// which imports OneSignal's worker code. Needs https (localhost allowed for testing).
+const OS=String(cfg.oneSignalAppId||'').trim();
+if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(OS)&&'serviceWorker' in navigator&&window.isSecureContext){
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  const sc=document.createElement('script');sc.defer=true;sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+  document.head.append(sc);
+  OneSignalDeferred.push(async OneSignal=>{
+    try{
+      await OneSignal.init({appId:OS,serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},allowLocalhostAsSecureOrigin:true});
+    }catch(err){console.warn('OneSignal init failed:',err);return}
+    const box=$('pushBox'),btn=$('pushBtn');
+    const refresh=()=>{box.hidden=!OneSignal.Notifications.isPushSupported()||OneSignal.Notifications.permission===true||OneSignal.Notifications.permissionNative==='denied'};
+    refresh();
+    OneSignal.Notifications.addEventListener('permissionChange',()=>{refresh();if(OneSignal.Notifications.permission)gtag('event','push_subscribe')});
+    btn.addEventListener('click',()=>OneSignal.Slidedown.promptPush({force:true}).catch(()=>OneSignal.Notifications.requestPermission()));
+  });
 }
 }
 </script>

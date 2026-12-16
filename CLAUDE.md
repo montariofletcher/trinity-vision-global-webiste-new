@@ -49,6 +49,12 @@ At 960px and wider the header shows the `.nav` links and the Donate button. Belo
 
 `#faq` is a `<details>` accordion (works without JavaScript), adapted from the proposed site's two FAQ lists. A `FAQPage` JSON-LD block right after the section mirrors the same questions for search engines. **When you add, edit or remove a question, update both the `<details>` items and the JSON-LD** (the JSON-LD answers are plain text, without links). Answers about events or dates must point to `#events`, never state a date.
 
+## Analytics and push notifications
+
+- **Google Analytics 4** loads only when `TVG_GA_ID` matches `G-…`. It's the standard `gtag.js` tag with `anonymize_ip`. A click listener sends `donate_click` (`method`: Zeffy, PayPal and so on, or `monthly` with `value`/`currency`) for `#ways` and `#tiers`, plus `push_subscribe` when someone allows notifications. Turn on Enhanced measurement in GA for outbound clicks and scrolls. **Never send form contents, names or anything from the assistance or volunteer forms to GA.**
+- **OneSignal web push (v16)** loads only when `TVG_ONESIGNAL_APP_ID` is a UUID and the page is a secure context. OneSignal's worker code is pulled into our own `site/sw.js` with `importScripts(...)` (wrapped in try/catch so offline installs still work), and `OneSignal.init` is told `serviceWorkerPath: 'sw.js'`, `scope: '/'`. **Never add a separate `OneSignalSDKWorker.js` at the root**: two workers can't share the `/` scope. The "Get alerts on this device" button in the email band shows only when push is supported and not yet granted or denied, and it opens OneSignal's slidedown prompt.
+- In the OneSignal dashboard (Web configuration): Site URL `https://trinityvisionglobal.com`, **Custom Code** setup. Send notifications from the dashboard.
+
 ## Hero slider
 
 The hero (`#top`) is a full-bleed background slider modeled on the proposed site: four photos (`img/hero-*.jpg`, max 1800px wide) crossfade every 7 seconds with a slow zoom under a dark gradient. Progress bars double as buttons, the caption updates with each photo, and there's a pause button. The first photo loads immediately (`fetchpriority="high"`); the others use `data-src` and load after page load. The slider pauses when the tab is hidden, and with reduced motion it doesn't auto-advance. Timing is the `fill` animation (7s) on `.hero-dot.on span::after`, and the next slide starts on its `animationend`. To add a photo, add an `<img class="hero-img" data-src=…>` **and** a matching `.hero-dot` with `data-cap`, then add the image to `PRECACHE` in `sw.js` and bump `VERSION`.
@@ -90,6 +96,8 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_ASSISTANCE_FORM_URL` | TVG's hosted n8n **Form** for Request Assistance, embedded in an iframe (defaults to the current form) |
 | `TVG_VOLUNTEER_FORM_URL` | TVG's hosted n8n **Form** for volunteers, embedded in an iframe (defaults to the current form) |
 | `TVG_FORM_ENDPOINT` | n8n **webhook** for the email signup form (an n8n `/form/` URL here is treated as the assistance form) |
+| `TVG_GA_ID` | Google Analytics 4 Measurement ID (`G-…`). Blank = GA not loaded |
+| `TVG_ONESIGNAL_APP_ID` | OneSignal web push App ID (UUID). Blank = OneSignal not loaded |
 | `TVG_CALENDAR_IDS` | Google Calendar IDs for the Events list (blank = the two TVG calendars) |
 | `TVG_PORT` | Host port for Docker Compose |
 

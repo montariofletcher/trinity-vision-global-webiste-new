@@ -21,6 +21,8 @@ $cfg = [ordered]@{
     formEndpoint = "$($vars['TVG_FORM_ENDPOINT'])"
     assistFormUrl = "$($vars['TVG_ASSISTANCE_FORM_URL'])"
     volunteerFormUrl = "$($vars['TVG_VOLUNTEER_FORM_URL'])"
+    gaId = "$($vars['TVG_GA_ID'])"
+    oneSignalAppId = "$($vars['TVG_ONESIGNAL_APP_ID'])"
 }
 # An n8n Form URL (/form/...) in TVG_FORM_ENDPOINT is the assistance form, not a webhook
 if ($cfg.formEndpoint -like '*/form/*') {

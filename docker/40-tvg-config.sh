@@ -57,6 +57,8 @@ window.TVG_CONFIG={
   "formEndpoint":"$(esc "$WEBHOOK")",
   "assistFormUrl":"$(esc "$ASSIST")",
   "volunteerFormUrl":"$(esc "$VOLUNTEER")",
+  "gaId":"$(esc "${TVG_GA_ID:-}")",
+  "oneSignalAppId":"$(esc "${TVG_ONESIGNAL_APP_ID:-}")",
   "calendars":$n
 };
 JS

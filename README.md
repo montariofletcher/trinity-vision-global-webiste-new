@@ -26,6 +26,10 @@ docker compose down               # stop
 - The image is `nginxinc/nginx-unprivileged:1.27-alpine`. It runs as a non-root user with a read-only filesystem, and its health check is `/healthz`.
 - Old WordPress URLs (`/donate-join/`, `/request-assistance/` and others) redirect to the matching section. The redirects are in `nginx/default.conf`.
 
+## Analytics and push notifications
+
+Set `TVG_GA_ID` (Google Analytics 4) and `TVG_ONESIGNAL_APP_ID` (OneSignal web push) in `.env`, then run `docker compose up -d`. Both stay off until set. See "Analytics and push notifications" in `CLAUDE.md`.
+
 ## Progressive web app
 
 The site can be installed on phones and computers (Chrome or Edge: the install icon in the address bar or the footer button; iPhone: Share → Add to Home Screen), and it keeps working offline with the last content it loaded. It needs https in production. See "Progressive web app" in `CLAUDE.md`.
