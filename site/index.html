@@ -418,17 +418,24 @@ body.lock{overflow:hidden}
 
 <style>
 .news{background:var(--deep);color:#fff;padding:48px 0}
-.news .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:20px 48px;align-items:center}
 .news h2{font-size:30px;margin:0}
-.news form{background:none;border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap;flex:1 1 420px;max-width:560px}
-.news input{flex:1 1 220px;background:#fff;color:#1d1a1a;border:0}
-.news .push{margin:0;flex:none}.news .push .btn{color:#fff;border-color:#ffffffb3}
-.news .msg{color:var(--sun);flex-basis:100%}
+.news .side{display:grid;gap:14px}
+.news form{background:none;border:0;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.news input{flex:1 1 220px;min-height:48px;padding:0 20px;border-radius:999px;background:#fff;color:#1d1a1a;border:0;font:400 17px "Source Sans 3",sans-serif}
+.news .msg{color:var(--sun);flex-basis:100%;margin:0}.news .msg:empty{display:none}
+.news .push{margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;opacity:.95}
+.news .push[hidden]{display:none}
+.news .push .btn{color:#fff;border-color:#ffffffb3;min-height:44px;padding:0 18px;font-size:16px}
+.news .push .btn:hover{background:#ffffff1a}
+@media(max-width:860px){.news .wrap{grid-template-columns:1fr}}
 </style>
 <div class="news"><div class="wrap">
 <div><h2>Get outreach dates and stories by email</h2><p style="margin:6px 0 0;opacity:.85">Or follow along with 660+ neighbors on <a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a>.</p></div>
-<p class="push" id="pushBox" hidden><button class="btn ghost" id="pushBtn" type="button">Get alerts on this device</button></p>
+<div class="side">
 <form id="updates" data-kind="newsletter"><input name="email" type="email" required placeholder="Your email" aria-label="Email" autocomplete="email"><button class="btn sun" type="submit">Sign up</button><p class="msg" role="status"></p></form>
+<p class="push" id="pushBox" hidden><span>Prefer instant notifications?</span><button class="btn ghost" id="pushBtn" type="button">🔔 Get alerts on this device</button></p>
+</div>
 </div></div>
 
 <!-- shared:footer -->
