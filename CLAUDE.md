@@ -45,6 +45,14 @@ The site is an installable PWA.
 
 At 960px and wider the header shows the `.nav` links and the Donate button. Below 960px they're hidden and a hamburger (`.burger`) opens `#mnav`: a dark panel that slides in from the right over a dimmed backdrop (`#mbd`), modeled on the proposed site. It has big Archivo links, the section in view highlighted in `#ff6b71`, and a full-width Donate button. It closes on a link, the backdrop, Esc or a resize to desktop, and the page can't scroll while it's open (`body.lock`). **Keep the desktop `.nav` and the mobile `.ml` links in sync** when sections are added or renamed.
 
+## Representing everyone TVG serves
+
+TVG serves people of every age, race, culture, faith and background: children and students, families, seniors, veterans and military families, first responders, women, and neighbors experiencing homelessness. Photos and copy must reflect that range.
+
+- **Hero slider** (6 photos) and the **`#welcome` gallery** ("Everyone is welcome here", 10 captioned tiles in `.mosaic`; a `.w` tile spans two columns, and each row must add up to 4 columns) were chosen for that variety from user-provided photos, the old WordPress media library and the public TVG Facebook page.
+- When adding or swapping photos, keep the mix varied. Use only TVG's own photos (never stock, and never photos credited to someone else), give every image specific alt text, and don't name people other than Dr. Angie Eugene.
+- `#year` lists the annual initiatives (heritage months, military appreciation, giveaways). `#prog` lists 14 year-round programs.
+
 ## Common questions (FAQ)
 
 `#faq` is a `<details>` accordion (works without JavaScript), adapted from the proposed site's two FAQ lists. A `FAQPage` JSON-LD block right after the section mirrors the same questions for search engines. **When you add, edit or remove a question, update both the `<details>` items and the JSON-LD** (the JSON-LD answers are plain text, without links). Answers about events or dates must point to `#events`, never state a date.
@@ -110,7 +118,7 @@ How it flows: `.env` → (Docker) `docker/40-tvg-config.sh` writes `/tmp/tvg-con
 
 ## Events (Google Calendar)
 
-The Events section lists upcoming events **only** from these two public Google Calendars. **Never put an event, a date or a meeting time anywhere else on the page**, including the show section, the sponsor box and program cards. If something should be listed, it goes on the calendar.
+The Events section lists upcoming events **only** from these two public Google Calendars. **Never put an event, a date or a meeting time anywhere else on the page**, including the show section, the sponsor box and program cards. If something should be listed, it goes on the calendar. The one exception is `#year` ("A year of service"): TVG's recurring annual initiatives by **month only**, from Dr. Angie's initiatives list. Never add specific dates, times or places there; it points to `#events` for those.
 
 - `c_27d2c16210ec7e1d5d7c9ee1207d0fcca307dbf27ab4646bca06485d3f7448b4@group.calendar.google.com` (Trinity Vision Events)
 - `c_c238e636cb33d53147c4b5d9966cc7bf2f51657f3cb2337a23f0ea3cc4f7c9cd@group.calendar.google.com` (Rotary)
