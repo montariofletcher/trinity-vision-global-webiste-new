@@ -78,7 +78,7 @@ TVG serves people of every age, race, culture, faith and background: children an
 
 - **Google Analytics 4** loads only when `TVG_GA_ID` matches `G-…`. It's the standard `gtag.js` tag with `anonymize_ip`. A click listener sends `donate_click` (`method`: Zeffy, PayPal and so on, or `monthly` with `value`/`currency`) for `#ways` and `#tiers`, plus `push_subscribe` when someone allows notifications. Turn on Enhanced measurement in GA for outbound clicks and scrolls. **Never send form contents, names or anything from the assistance or volunteer forms to GA.**
 - **OneSignal web push (v16)** loads only when `TVG_ONESIGNAL_APP_ID` is a UUID and the page is a secure context. OneSignal's worker code is pulled into our own `site/sw.js` with `importScripts(...)` (wrapped in try/catch so offline installs still work), and `OneSignal.init` is told `serviceWorkerPath: 'sw.js'`, `scope: '/'`. **Never add a separate `OneSignalSDKWorker.js` at the root**: two workers can't share the `/` scope. The "Get alerts on this device" button in the email band shows only when push is supported and not yet granted or denied, and it opens OneSignal's slidedown prompt.
-- In the OneSignal dashboard (Web configuration): Site URL `https://trinityvisionglobal.com`, **Custom Code** setup. Send notifications from the dashboard.
+- In the OneSignal dashboard (Web configuration): Site URL `https://tvgcares.org`, **Custom Code** setup. Don't paste OneSignal's suggested snippet: the site already loads the SDK and calls `init` with our service worker; the Safari Web ID from that snippet goes in `TVG_ONESIGNAL_SAFARI_WEB_ID`. We use our own "Get alerts" button, not OneSignal's bell (`notifyButton`). Send notifications from the dashboard.
 
 ## Hero slider
 
@@ -123,6 +123,7 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_FORM_ENDPOINT` | n8n **webhook** for the email signup form (an n8n `/form/` URL here is treated as the assistance form) |
 | `TVG_GA_ID` | Google Analytics 4 Measurement ID (`G-…`). Blank = GA not loaded |
 | `TVG_ONESIGNAL_APP_ID` | OneSignal web push App ID (UUID). Blank = OneSignal not loaded |
+| `TVG_ONESIGNAL_SAFARI_WEB_ID` | OneSignal Safari Web ID (`web.onesignal.auto....`), for Safari on Mac. Optional |
 | `TVG_CALENDAR_IDS` | Google Calendar IDs for the Events list (blank = the two TVG calendars) |
 | `TVG_PORT` | Host port for Docker Compose |
 

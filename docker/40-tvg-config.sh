@@ -59,6 +59,7 @@ window.TVG_CONFIG={
   "volunteerFormUrl":"$(esc "$VOLUNTEER")",
   "gaId":"$(esc "${TVG_GA_ID:-}")",
   "oneSignalAppId":"$(esc "${TVG_ONESIGNAL_APP_ID:-}")",
+  "oneSignalSafariWebId":"$(esc "${TVG_ONESIGNAL_SAFARI_WEB_ID:-}")",
   "calendars":$n
 };
 JS

@@ -25,6 +25,6 @@
 - [ ] Site served over https (required for the installable app and offline mode)
 - [ ] Test install on Android/Chrome and iPhone (Share → Add to Home Screen)
 - [ ] Google Analytics 4: property and web stream created, `TVG_GA_ID` set on the server, Enhanced measurement on, and a visit shows in Realtime
-- [ ] OneSignal: web app created (Custom Code setup, Site URL = the https domain), `TVG_ONESIGNAL_APP_ID` set on the server, test notification received on desktop and Android
+- [ ] OneSignal: web app created (Custom Code setup, Site URL = https://tvgcares.org), `TVG_ONESIGNAL_APP_ID` and `TVG_ONESIGNAL_SAFARI_WEB_ID` set on the server, test notification received on desktop and Android
 - [ ] Privacy policy updated to mention Google Analytics and push notifications
 - [ ] DNS for www.trinityvisionglobal.com moved, plus redirects from old WordPress URLs (/donate-join/, /request-assistance/, /mission-statement/ and so on)

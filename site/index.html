@@ -680,7 +680,9 @@ if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(OS)&&'
   document.head.append(sc);
   OneSignalDeferred.push(async OneSignal=>{
     try{
-      await OneSignal.init({appId:OS,serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},allowLocalhostAsSecureOrigin:true});
+      const opts={appId:OS,serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},allowLocalhostAsSecureOrigin:true};
+      const SW=String(cfg.oneSignalSafariWebId||'').trim();if(/^web\.[\w.-]+$/.test(SW))opts.safari_web_id=SW;
+      await OneSignal.init(opts);
     }catch(err){console.warn('OneSignal init failed:',err);return}
     const box=$('pushBox'),btn=$('pushBtn');
     const refresh=()=>{box.hidden=!OneSignal.Notifications.isPushSupported()||OneSignal.Notifications.permission===true||OneSignal.Notifications.permissionNative==='denied'};
