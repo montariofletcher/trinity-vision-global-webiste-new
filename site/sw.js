@@ -2,7 +2,7 @@
  * - Pages and config: network first, cached copy when offline, offline.html as last resort.
  * - Calendar feeds (/cal/*.ics): network first, last copy when offline.
  * - Images, icons, vendor JS: cache first.
- * - Google Fonts: stale-while-revalidate.
+ * - Fonts are self-hosted in /fonts (cache first).
  * - Everything else cross-origin (n8n forms, Google Calendar, PayPal, Zeffy...) is never touched.
  * Bump VERSION when you change any precached file so visitors get the update.
  */
@@ -12,14 +12,16 @@
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); }
 catch (e) { console.warn('OneSignal service worker not loaded:', e); }
 
-const VERSION = 'tvg-v14';
+const VERSION = 'tvg-v15';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
+// Keep the install light: only the app shell. Pages and photos are cached as they're visited,
+// so a first visit doesn't download every page and slider photo in the background.
 const PRECACHE = [
-  '/', '/index.html', '/about.html', '/volunteer.html', '/get-help.html', '/js/common.js', '/offline.html', '/manifest.webmanifest',
-  '/vendor/ical-1.5.0.min.js',
-  '/img/logo.png', '/img/hero-haircuts.jpg', '/img/hero-christmas.jpg', '/img/hero-backtoschool.jpg', '/img/hero-readers.jpg', '/img/hero-meals.jpg', '/img/hero-heritage.jpg', '/img/hero-toys.jpg', '/img/meal.jpg', '/img/about-angie.jpg', '/img/about-awards.jpg', '/img/about-leaders.jpg', '/img/about-ball.jpg',
-  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/favicon.ico'
+  '/', '/offline.html', '/js/common.js', '/manifest.webmanifest', '/img/logo.webp',
+  '/fonts/archivo-latin-600-normal.woff2', '/fonts/archivo-latin-800-normal.woff2',
+  '/fonts/source-sans-3-latin-400-normal.woff2', '/fonts/source-sans-3-latin-600-normal.woff2', '/fonts/source-sans-3-latin-700-normal.woff2',
+  '/icons/icon-192.png', '/favicon.ico'
 ];
 
 self.addEventListener('install', e => {
@@ -72,12 +74,9 @@ self.addEventListener('fetch', e => {
     if (req.mode === 'navigate') return e.respondWith(networkFirst(req, '/offline.html'));
     if (url.pathname === '/config.js' || url.pathname.startsWith('/cal/')) return e.respondWith(networkFirst(req));
     if (url.pathname === '/healthz' || url.pathname === '/sw.js') return;
-    if (/^\/(img|icons|vendor)\/|\.(png|jpg|jpeg|webp|svg|ico|js|webmanifest)$/.test(url.pathname)) return e.respondWith(cacheFirst(req));
+    if (/^\/(img|icons|vendor|fonts)\/|\.(png|jpg|jpeg|webp|svg|ico|js|woff2|webmanifest)$/.test(url.pathname)) return e.respondWith(cacheFirst(req));
     return e.respondWith(networkFirst(req));
   }
 
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    return e.respondWith(staleWhileRevalidate(req));
-  }
   // Any other site: let the browser handle it normally.
 });

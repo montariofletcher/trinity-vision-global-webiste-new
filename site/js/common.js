@@ -44,6 +44,9 @@ document.querySelectorAll('[data-cfg]').forEach(el=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true')set(false)});
   matchMedia('(min-width:960px)').addEventListener('change',e=>{if(e.matches&&m.classList.contains('open'))set(false,true)});
   }
+// Run non-essential work after the page has loaded and the browser is idle, so it never
+// competes with the first paint (analytics, push, service worker).
+const afterLoad=(fn,ms=0)=>{const run=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:3000}):fn()),ms);if(document.readyState==='complete')run();else addEventListener('load',run,{once:true})};
 // Google Analytics 4 (TVG_GA_ID). Loaded only when a valid Measurement ID is configured.
 // Enhanced measurement (in GA) records outbound clicks and scrolls; donate_click adds which
 // payment option or monthly tier was used. Never send form contents or assistance details.
@@ -51,8 +54,7 @@ const GA=String(cfg.gaId||'').trim();
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
 if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
-  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);
-  document.head.append(sc);
+  afterLoad(()=>{const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);document.head.append(sc)});
   gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('#ways a,#tiers a');if(!a)return;
@@ -64,7 +66,7 @@ if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
 // Progressive web app: register the service worker (needs https or localhost) and offer
 // an install button when the browser supports it.
 if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)));
+  afterLoad(()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)),3000);
 }
 
 // n8n forms embedded on this page (volunteer, get-help): TVG_*_FORM_URL can override the URL.

@@ -8,7 +8,7 @@ Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit 
 
 - Static site, no build step, no framework. Plain HTML, CSS and vanilla JS (ES2017+).
 - `site/index.html` is the whole site: one page with hash anchors (`#about`, `#programs`, `#donate`, `#events`, `#sponsor`, `#volunteer`, `#help`, `#goods`).
-- `site/img/` holds photos (JPEG, max 1400px wide, quality ~78) and `logo.png`.
+- `site/img/` holds photos as **WebP** (max 1800px wide, quality ~70–74), `logo.webp` (shown on the site), `logo.png` (for search engines) and `og.jpg` (1200×630 social share image). See "Performance" below.
 - `site/staticwebapp.config.json` is the Azure Static Web Apps config (headers, 404 fallback). `.dockerignore` keeps it out of the image.
 - **Redirects for old WordPress URLs live in two places:** `site/staticwebapp.config.json` (Azure) and `nginx/default.conf` (Docker). Keep them in sync.
 - `Dockerfile` + `nginx/default.conf` build an nginx-unprivileged image (port 8080, non-root, read-only filesystem, `/healthz`). `docker-compose.yml` runs it, and `docker-compose.dev.yml` live-mounts `site/` for editing.
@@ -33,10 +33,11 @@ The site is an installable PWA.
 - `site/sw.js` is the service worker:
   - pages, `config.js` and calendar feeds: network first, falling back to the cached copy
   - images, icons and vendor JS: cache first
-  - Google Fonts: stale-while-revalidate
+  - fonts (`/fonts/`, self-hosted): cache first
   - other sites (n8n forms, Google Calendar, PayPal, Zeffy): never intercepted
   - `site/offline.html`: shown for pages never visited while offline
-- **When you change any file in `PRECACHE` (index.html, images, vendor JS, icons), bump `VERSION` in `sw.js`.** Otherwise returning visitors keep the old copy until the next network-first refresh. Add new images to `PRECACHE`.
+- `PRECACHE` is deliberately small (home page, offline page, `js/common.js`, logo, fonts, one icon). Other pages and photos are cached as they're visited, so a first visit doesn't download everything. Don't add photos to it.
+- **When you change any precached or cache-first file (index.html, `js/common.js`, images, fonts, vendor JS, icons), bump `VERSION` in `sw.js`.** Otherwise returning visitors keep the old copy until the next network-first refresh. Add new images to `PRECACHE`.
 - nginx serves `sw.js` and the manifest with `no-cache`, and the manifest as `application/manifest+json`. The Azure config does the same.
 - Service workers need https (or localhost). The page registers it only in a secure context.
 - An "Install the Trinity Vision app" button appears in the footer only when the browser fires `beforeinstallprompt` (Chrome, Edge, Android). On iPhone, people use Share → Add to Home Screen.
@@ -50,7 +51,7 @@ TVG is a **global** organization. Lead with global reach ("here and around the w
 - `site/index.html` is the home page. Subpages: `about.html`, `volunteer.html` (n8n volunteer form) and `get-help.html` (n8n assistance form, what we help with, how it works, an FAQ subset). Old `#volunteer` and `#help` anchors on the home page land on the two cards that link to these pages.
 - **Shared blocks:** `index.html` is the source of truth for the head styles, header and mobile menu, and footer, marked `<!-- shared:base|header|footer --> … <!-- /shared:… -->`. **After editing any of them in `index.html`, run `python scripts/sync_pages.py`.** It copies them into every subpage that has the same markers, rewrites `#section` links to `/#section`, and marks the current page in the nav. Never edit those blocks directly in a subpage.
 - Subpages load `config.js` and then `js/common.js` (external links, contact/EIN fill-in, mobile menu, n8n form URL overrides, Google Analytics, service worker). The home page keeps its own inline script, so a behavior change there may need the same change in `js/common.js`.
-- New subpage: copy `volunteer.html`, keep the empty marker blocks, run the sync script, add it to `PRECACHE` in `sw.js`, and link it from the nav in `index.html`.
+- New subpage: copy `volunteer.html`, keep the empty marker blocks, run the sync script, add it to `sitemap.xml`, and link it from the nav in `index.html`.
 
 ## About page (`site/about.html`)
 
@@ -82,12 +83,24 @@ TVG serves people of every age, race, culture, faith and background: children an
 
 ## Hero slider
 
-The hero (`#top`) is a full-bleed background slider modeled on the proposed site: four photos (`img/hero-*.jpg`, max 1800px wide) crossfade every 7 seconds with a slow zoom under a dark gradient. Progress bars double as buttons, the caption updates with each photo, and there's a pause button. The first photo loads immediately (`fetchpriority="high"`); the others use `data-src` and load after page load. The slider pauses when the tab is hidden, and with reduced motion it doesn't auto-advance. Timing is the `fill` animation (7s) on `.hero-dot.on span::after`, and the next slide starts on its `animationend`. To add a photo, add an `<img class="hero-img" data-src=…>` **and** a matching `.hero-dot` with `data-cap`, then add the image to `PRECACHE` in `sw.js` and bump `VERSION`.
+The hero (`#top`) is a full-bleed background slider modeled on the proposed site: seven photos (`img/hero-*.webp`, max 1800px wide, plus a portrait `hero-*-m.webp` crop served to phones through `<picture>`) crossfade every 7 seconds with a slow zoom under a dark gradient. Progress bars double as buttons, the caption updates with each photo, and there's a pause button. The first photo loads immediately (`fetchpriority="high"`); the others use `data-src` and load after page load. The slider pauses when the tab is hidden, and with reduced motion it doesn't auto-advance. Timing is the `fill` animation (7s) on `.hero-dot.on span::after`, and the next slide starts on its `animationend`. To add a photo, add an `<img class="hero-img" data-src=…>` **and** a matching `.hero-dot` with `data-cap`, then add the image to `PRECACHE` in `sw.js` and bump `VERSION`.
+
+## Performance (PageSpeed Insights)
+
+Dec 2026 baseline on tvgcares.org: mobile 91, desktop 99. Keep these in place:
+
+- **Images:** WebP only. New photo → resize (max 1800px wide) and save as WebP at quality ~70–74 with `method=6`. Gallery (`.mosaic`) tiles wider than 700px also get a `-640.webp` copy and a `srcset`/`sizes`. A new slider photo also needs a portrait `-m.webp` crop (2:3, max 1200px tall) in its `<picture><source media="(max-width:700px)">`.
+- **Slider:** only the first photo loads with the page; each next photo loads while the current one shows (`load(i)` in the slider script). Don't go back to loading all of them on page load.
+- **Deferred work:** `afterLoad(fn, ms)` (top of the home page script and in `js/common.js`) runs code after `load` when the browser is idle. Google Analytics, OneSignal (+2s) and the service worker (+3s) use it. Anything else non-essential should too.
+- **Events:** `vendor/ical-1.5.0.min.js` and the calendar feeds load only when `#events` is within 1200px of the screen (IntersectionObserver).
+- **Caching (nginx):** `/fonts/` and `/vendor/` are `immutable` for a year (version their file names if they ever change); `/img/` and `/icons/` 30 days; HTML, `sw.js`, `config.js` `no-cache`.
+- **SEO files:** `robots.txt`, `sitemap.xml` (add new pages), `llms.txt`. Unknown URLs return a real **404** (`404.html`), not the home page. Each page has a canonical URL and Open Graph tags pointing at `https://tvgcares.org`.
+- **Host nginx:** serve HTTPS with HTTP/2 (`http2 on;`) — see `deploy/nginx/tvg-website.conf`.
 
 ## Brand
 
 - Colors: red `--red #d7232e` (dominant), deep red `--deep #8e0f19` (bands), sun `--sun #ffc93c` (main call to action and highlights), ink `#1d1a1a`.
-- Fonts: Archivo 600/800 for headings, Source Sans 3 for body (Google Fonts).
+- Fonts: Archivo 600/800 for headings, Source Sans 3 for body, **self-hosted** in `site/fonts/` (latin subset woff2, OFL licenses alongside). The `@font-face` rules and two `<link rel=preload>` tags are in each page's `<head>`. Don't go back to Google Fonts: it blocked the first render by ~750 ms.
 - The logo is red script on white. Always show it on a white background.
 - Tone: warm, plain, neighborly. Use no jargon and no slogans.
 
@@ -174,7 +187,7 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 - Every `<img>` needs meaningful alt text that describes what's actually in the photo.
 - Tap targets are at least 44px, inputs use a 16px font, and focus outlines stay visible.
 - The layout must not scroll sideways at 360px wide.
-- Keep images under ~250 KB each. Resize new photos before adding them.
+- Keep images under ~200 KB each. Add new photos as WebP (see "Performance").
 - Respect `prefers-reduced-motion`.
 
 ## Testing

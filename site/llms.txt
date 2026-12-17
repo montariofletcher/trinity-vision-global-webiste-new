@@ -1,0 +1,9 @@
+# Trinity Vision Global
+
+> Trinity Vision Global, Inc. is a 501(c)(3) nonprofit founded in 2015 by Dr. Angie Eugene. It serves communities locally and globally from its home in Warner Robins, Bonaire, Middle Georgia and metro Atlanta, with food, clothing, school supplies, holiday help and outreach.
+
+- [Home](https://tvgcares.org/): programs, a year of service, upcoming events, ways to give, common questions
+- [About](https://tvgcares.org/about.html): story, mission, Dr. Angie Eugene, recognition and milestones
+- [Volunteer](https://tvgcares.org/volunteer.html): ways to help and the volunteer sign-up form (community service hours available)
+- [Get help](https://tvgcares.org/get-help.html): what TVG can help with and the request form
+- [Donate](https://tvgcares.org/#donate): one-time and monthly giving

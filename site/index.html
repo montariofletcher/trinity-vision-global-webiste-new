@@ -6,7 +6,17 @@
 <title>Trinity Vision Global</title>
 <meta name="claude:search" content="A full nonprofit website for a global community outreach charity based in Middle Georgia, with a photo hero, programs, a donate section with one-time and monthly giving, volunteer and sponsor forms, upcoming events from a live calendar and an assistance request form. Bold red and white design with real outreach photos. A charity homepage, donation landing page or community service organization site.">
 <meta name="description" content="Trinity Vision Global, Inc. is a 501(c)(3) nonprofit serving communities globally from its home in Middle Georgia and metro Atlanta, bringing food, clothing, school supplies and support to neighbors in need since 2015.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Trinity Vision Global, Inc.", "url": "https://www.trinityvisionglobal.com/", "logo": "https://www.trinityvisionglobal.com/img/logo.png", "foundingDate": "2015", "founder": {"@type": "Person", "name": "Dr. Angie Eugene"}, "address": {"@type": "PostalAddress", "addressLocality": "Warner Robins", "addressRegion": "GA", "addressCountry": "US"}, "areaServed": ["Worldwide", {"@type": "AdministrativeArea", "name": "Middle Georgia"}, {"@type": "City", "name": "Atlanta, GA"}]}</script>
+<link rel="canonical" href="https://tvgcares.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trinity Vision Global">
+<meta property="og:title" content="Trinity Vision Global">
+<meta property="og:description" content="Trinity Vision Global, Inc. is a 501(c)(3) nonprofit serving communities globally from its home in Middle Georgia and metro Atlanta, bringing food, clothing, school supplies and support to neighbors in need since 2015.">
+<meta property="og:url" content="https://tvgcares.org/">
+<meta property="og:image" content="https://tvgcares.org/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A volunteer barber gives a free haircut to a boy at a Trinity Vision Global outreach">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Trinity Vision Global, Inc.", "url": "https://tvgcares.org/", "logo": "https://tvgcares.org/img/logo.png", "foundingDate": "2015", "founder": {"@type": "Person", "name": "Dr. Angie Eugene"}, "address": {"@type": "PostalAddress", "addressLocality": "Warner Robins", "addressRegion": "GA", "addressCountry": "US"}, "areaServed": ["Worldwide", {"@type": "AdministrativeArea", "name": "Middle Georgia"}, {"@type": "City", "name": "Atlanta, GA"}]}</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#141011">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,8 +26,15 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/archivo-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/archivo-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+</style>
 <!-- shared:base -->
 <style>
 :root{color-scheme:light dark;--red:#d7232e;--deep:#8e0f19;--ink:light-dark(#1d1a1a,#f3eeee);--bg:light-dark(#fff,#151213);--soft:light-dark(#fbf1f1,#221a1b);--line:light-dark(#ecdcdc,#3a2e2f);--sun:#ffc93c;--mute:light-dark(#5d5353,#bdb1b1)}
@@ -69,7 +86,7 @@ body.lock{overflow:hidden}
 @media(min-width:960px){.mbd,.mnav{display:none}}
 </style>
 <header><div class="wrap">
-<a href="#top" aria-label="Trinity Vision Global home"><img src="img/logo.png" alt="Trinity Vision Global"></a>
+<a href="#top" aria-label="Trinity Vision Global home"><img src="img/logo.webp" alt="Trinity Vision Global" width="189" height="128"></a>
 <nav class="nav" aria-label="Main"><a href="/about.html">About</a><a href="#programs">Programs</a><a href="#year">Our year</a><a href="#events">Events</a><a href="#show">The show</a><a href="/volunteer.html">Volunteer</a><a href="/get-help.html">Get help</a></nav>
 <a class="btn red" href="#donate">Donate</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -130,13 +147,13 @@ body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hero-img{animation:none}.hero-dot.on span::after{animation:none;transform:scaleX(1)}.hero-pause{display:none}}
 </style>
 <section class="hero" id="top">
-<img class="hero-img on" src="img/hero-haircuts.jpg" alt="A volunteer barber gives a free haircut to a boy at an outdoor outreach while neighbors wait nearby" width="1620" height="1080" fetchpriority="high">
-<img class="hero-img" data-src="img/hero-christmas.jpg" alt="A mother, father and young daughter sharing Christmas dinner with Dr. Angie Eugene at a decorated table" width="1620" height="1080" style="object-position:50% 18%">
-<img class="hero-img" data-src="img/hero-backtoschool.jpg" alt="Children and parents holding new school supplies at an outdoor back-to-school giveaway" width="1620" height="1080" style="object-position:40% 30%">
-<img class="hero-img" data-src="img/hero-readers.jpg" alt="A class of young students holding the new books they received, with Dr. Angie Eugene" width="1130" height="584" style="object-position:50% 60%">
-<img class="hero-img" data-src="img/hero-meals.jpg" alt="Trinity Vision Global volunteers serving a hot meal from a buffet line" width="1800" height="1194" style="object-position:60% 40%">
-<img class="hero-img" data-src="img/hero-heritage.jpg" alt="Neighbors in Día de los Muertos dress and face paint gathered with local police officers at a Hispanic heritage celebration" width="2048" height="739" style="object-position:50% 40%">
-<img class="hero-img" data-src="img/hero-toys.jpg" alt="Tables covered with donated teddy bears and wrapped gifts ready for the holiday toy giveaway" width="1128" height="1131" style="object-position:50% 55%">
+<picture><source media="(max-width:700px)" srcset="img/hero-haircuts-m.webp"><img class="hero-img on" src="img/hero-haircuts.webp" alt="A volunteer barber gives a free haircut to a boy at an outdoor outreach while neighbors wait nearby" width="1620" height="1080" fetchpriority="high"></picture>
+<picture><source media="(max-width:700px)" data-srcset="img/hero-christmas-m.webp"><img class="hero-img" data-src="img/hero-christmas.webp" alt="A mother, father and young daughter sharing Christmas dinner with Dr. Angie Eugene at a decorated table" width="1620" height="1080" style="object-position:50% 18%"></picture>
+<picture><source media="(max-width:700px)" data-srcset="img/hero-backtoschool-m.webp"><img class="hero-img" data-src="img/hero-backtoschool.webp" alt="Children and parents holding new school supplies at an outdoor back-to-school giveaway" width="1620" height="1080" style="object-position:40% 30%"></picture>
+<picture><source media="(max-width:700px)" data-srcset="img/hero-readers-m.webp"><img class="hero-img" data-src="img/hero-readers.webp" alt="A class of young students holding the new books they received, with Dr. Angie Eugene" width="1130" height="584" style="object-position:50% 60%"></picture>
+<picture><source media="(max-width:700px)" data-srcset="img/hero-meals-m.webp"><img class="hero-img" data-src="img/hero-meals.webp" alt="Trinity Vision Global volunteers serving a hot meal from a buffet line" width="1800" height="1194" style="object-position:60% 40%"></picture>
+<picture><source media="(max-width:700px)" data-srcset="img/hero-heritage-m.webp"><img class="hero-img" data-src="img/hero-heritage.webp" alt="Neighbors in Día de los Muertos dress and face paint gathered with local police officers at a Hispanic heritage celebration" width="2048" height="739" style="object-position:50% 40%"></picture>
+<picture><source media="(max-width:700px)" data-srcset="img/hero-toys-m.webp"><img class="hero-img" data-src="img/hero-toys.webp" alt="Tables covered with donated teddy bears and wrapped gifts ready for the holiday toy giveaway" width="1128" height="1131" style="object-position:50% 55%"></picture>
 <div class="hero-scrim"></div>
 <div class="wrap hero-in">
 <span class="tag">501(c)(3) nonprofit · Local roots, global reach · Since 2015</span>
@@ -178,7 +195,7 @@ body.lock{overflow:hidden}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:32px}}
 </style>
 <section class="about" id="about"><div class="wrap">
-<img src="img/meal.jpg" alt="Volunteers serving food to guests at an outdoor meal">
+<img src="img/meal.webp" alt="Volunteers serving food to guests at an outdoor meal">
 <div>
 <h2>Local roots, global reach</h2>
 <p>Dr. Angie Eugene founded Trinity Vision Global, Inc. in 2015 in the Warner Robins and Bonaire area of Houston County, and global is in our name for a reason: we're dedicated to making a difference locally and globally. Our mission is to improve the lives of underserved individuals and families through essential resources, educational opportunities, community outreach and personal empowerment.</p>
@@ -209,21 +226,21 @@ body.lock{overflow:hidden}
 <h2>Everyone is welcome here</h2>
 <p class="lede">Children and seniors, veterans and first responders, families of every background and neighbors without a home. Whoever you are, there's a place for you at our table.</p>
 <div class="mosaic">
-<figure class="w"><img src="img/g-readers.jpg" alt="A class of young students holding new books, with Dr. Angie Eugene" loading="lazy" style="object-position:50% 55%"><figcaption>Free books for young readers</figcaption></figure>
-<figure><img src="img/g-christmas.jpg" alt="A family sharing Christmas dinner at a decorated table" loading="lazy" style="object-position:45% 40%"><figcaption>Christmas dinner with local families</figcaption></figure>
-<figure><img src="img/g-veterans.jpg" alt="Two veterans in yellow shirts standing with Dr. Angie Eugene at an awards backdrop" loading="lazy" style="object-position:50% 30%"><figcaption>Honoring our veterans</figcaption></figure>
-<figure class="w"><img src="img/g-heritage.jpg" alt="Neighbors in Día de los Muertos dress and face paint gathered with local police officers in a decorated gym" loading="lazy" style="object-position:50% 45%"><figcaption>Celebrating Hispanic heritage</figcaption></figure>
-<figure><img src="img/g-festival.jpg" alt="Dr. Angie Eugene with four local police officers in front of an American flag at a street festival" loading="lazy" style="object-position:50% 35%"><figcaption>Community festival with local officers</figcaption></figure>
-<figure><img src="img/g-partners.jpg" alt="Older community members talking around a table at a meeting" loading="lazy" style="object-position:50% 50%"><figcaption>Serving alongside community partners</figcaption></figure>
-<figure class="w"><img src="img/g-crowd.jpg" alt="A large crowd of neighbors browsing donated clothing and shoes under pop-up tents" loading="lazy" style="object-position:50% 50%"><figcaption>Hundreds of neighbors at a community giveaway</figcaption></figure>
-<figure><img src="img/g-park.jpg" alt="A barber cutting a boy's hair while neighbors gather at an outdoor outreach" loading="lazy" style="object-position:50% 40%"><figcaption>Neighbors at our park outreach</figcaption></figure>
-<figure><img src="img/g-officers.jpg" alt="Dr. Angie Eugene in a fall costume with local police officers at an evening event" loading="lazy" style="object-position:50% 40%"><figcaption>Fall festival with local police officers</figcaption></figure>
-<figure class="w"><img src="img/g-womengroup.jpg" alt="A large group of women of different ages and backgrounds with Dr. Angie Eugene in front of a Trinity Vision backdrop" loading="lazy" style="object-position:50% 45%"><figcaption>All are welcome at our table</figcaption></figure>
-<figure><img src="img/g-women.jpg" alt="Five women of different backgrounds smiling together in front of a Trinity Vision backdrop" loading="lazy" style="object-position:50% 35%"><figcaption>Women supporting women</figcaption></figure>
-<figure><img src="img/g-serving.jpg" alt="Two volunteers serving food in a kitchen" loading="lazy" style="object-position:50% 40%"><figcaption>Volunteers serving a holiday meal</figcaption></figure>
-<figure class="w"><img src="img/g-elders.jpg" alt="A large group of older community members posing together in a meeting hall" loading="lazy" style="object-position:50% 45%"><figcaption>Honoring our elders</figcaption></figure>
-<figure><img src="img/g-bikes.jpg" alt="A volunteer in a Santa hat sitting on one of many new bikes for children" loading="lazy" style="object-position:50% 50%"><figcaption>Bikes for kids at Christmas</figcaption></figure>
-<figure><img src="img/g-foodboxes.jpg" alt="Volunteers and neighbors of different backgrounds handing out food boxes outside a building" loading="lazy" style="object-position:50% 50%"><figcaption>Food boxes at a veterans outreach</figcaption></figure>
+<figure class="w"><img src="img/g-readers.webp" srcset="img/g-readers-640.webp 640w, img/g-readers.webp 1100w" sizes="(max-width:900px) 100vw, 50vw" alt="A class of young students holding new books, with Dr. Angie Eugene" loading="lazy" style="object-position:50% 55%"><figcaption>Free books for young readers</figcaption></figure>
+<figure><img src="img/g-christmas.webp" srcset="img/g-christmas-640.webp 640w, img/g-christmas.webp 900w" sizes="(max-width:900px) 50vw, 25vw" alt="A family sharing Christmas dinner at a decorated table" loading="lazy" style="object-position:45% 40%"><figcaption>Christmas dinner with local families</figcaption></figure>
+<figure><img src="img/g-veterans.webp" alt="Two veterans in yellow shirts standing with Dr. Angie Eugene at an awards backdrop" loading="lazy" style="object-position:50% 30%"><figcaption>Honoring our veterans</figcaption></figure>
+<figure class="w"><img src="img/g-heritage.webp" srcset="img/g-heritage-640.webp 640w, img/g-heritage.webp 1200w" sizes="(max-width:900px) 100vw, 50vw" alt="Neighbors in Día de los Muertos dress and face paint gathered with local police officers in a decorated gym" loading="lazy" style="object-position:50% 45%"><figcaption>Celebrating Hispanic heritage</figcaption></figure>
+<figure><img src="img/g-festival.webp" srcset="img/g-festival-640.webp 640w, img/g-festival.webp 900w" sizes="(max-width:900px) 50vw, 25vw" alt="Dr. Angie Eugene with four local police officers in front of an American flag at a street festival" loading="lazy" style="object-position:50% 35%"><figcaption>Community festival with local officers</figcaption></figure>
+<figure><img src="img/g-partners.webp" srcset="img/g-partners-640.webp 640w, img/g-partners.webp 900w" sizes="(max-width:900px) 50vw, 25vw" alt="Older community members talking around a table at a meeting" loading="lazy" style="object-position:50% 50%"><figcaption>Serving alongside community partners</figcaption></figure>
+<figure class="w"><img src="img/g-crowd.webp" srcset="img/g-crowd-640.webp 640w, img/g-crowd.webp 960w" sizes="(max-width:900px) 100vw, 50vw" alt="A large crowd of neighbors browsing donated clothing and shoes under pop-up tents" loading="lazy" style="object-position:50% 50%"><figcaption>Hundreds of neighbors at a community giveaway</figcaption></figure>
+<figure><img src="img/g-park.webp" srcset="img/g-park-640.webp 640w, img/g-park.webp 900w" sizes="(max-width:900px) 50vw, 25vw" alt="A barber cutting a boy's hair while neighbors gather at an outdoor outreach" loading="lazy" style="object-position:50% 40%"><figcaption>Neighbors at our park outreach</figcaption></figure>
+<figure><img src="img/g-officers.webp" alt="Dr. Angie Eugene in a fall costume with local police officers at an evening event" loading="lazy" style="object-position:50% 40%"><figcaption>Fall festival with local police officers</figcaption></figure>
+<figure class="w"><img src="img/g-womengroup.webp" srcset="img/g-womengroup-640.webp 640w, img/g-womengroup.webp 1200w" sizes="(max-width:900px) 100vw, 50vw" alt="A large group of women of different ages and backgrounds with Dr. Angie Eugene in front of a Trinity Vision backdrop" loading="lazy" style="object-position:50% 45%"><figcaption>All are welcome at our table</figcaption></figure>
+<figure><img src="img/g-women.webp" srcset="img/g-women-640.webp 640w, img/g-women.webp 900w" sizes="(max-width:900px) 50vw, 25vw" alt="Five women of different backgrounds smiling together in front of a Trinity Vision backdrop" loading="lazy" style="object-position:50% 35%"><figcaption>Women supporting women</figcaption></figure>
+<figure><img src="img/g-serving.webp" srcset="img/g-serving-640.webp 640w, img/g-serving.webp 1100w" sizes="(max-width:900px) 50vw, 25vw" alt="Two volunteers serving food in a kitchen" loading="lazy" style="object-position:50% 40%"><figcaption>Volunteers serving a holiday meal</figcaption></figure>
+<figure class="w"><img src="img/g-elders.webp" srcset="img/g-elders-640.webp 640w, img/g-elders.webp 960w" sizes="(max-width:900px) 100vw, 50vw" alt="A large group of older community members posing together in a meeting hall" loading="lazy" style="object-position:50% 45%"><figcaption>Honoring our elders</figcaption></figure>
+<figure><img src="img/g-bikes.webp" srcset="img/g-bikes-640.webp 640w, img/g-bikes.webp 763w" sizes="(max-width:900px) 50vw, 25vw" alt="A volunteer in a Santa hat sitting on one of many new bikes for children" loading="lazy" style="object-position:50% 50%"><figcaption>Bikes for kids at Christmas</figcaption></figure>
+<figure><img src="img/g-foodboxes.webp" srcset="img/g-foodboxes-640.webp 640w, img/g-foodboxes.webp 900w" sizes="(max-width:900px) 50vw, 25vw" alt="Volunteers and neighbors of different backgrounds handing out food boxes outside a building" loading="lazy" style="object-position:50% 50%"><figcaption>Food boxes at a veterans outreach</figcaption></figure>
 </div>
 </div></section>
 
@@ -279,7 +296,7 @@ body.lock{overflow:hidden}
 
 <style>
 .donate{background:var(--red);color:#fff}
-.donate .lede{color:#fff;opacity:.92}
+.donate .lede{color:#fff}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:32px}
 .panel{background:#fff;color:#1d1a1a;border-radius:20px;padding:28px}
 .panel h3{margin-bottom:6px}.panel .note{color:#5d5353;font-size:15px;margin:0 0 18px}
@@ -387,8 +404,8 @@ body.lock{overflow:hidden}
 <section class="paths"><div class="wrap">
 <h2>Get involved, or get help</h2>
 <div class="pgrid">
-<a class="path" id="volunteer" href="/volunteer.html"><img src="img/g-serving.jpg" alt="Two volunteers serving food in a kitchen" loading="lazy"><div><h3>Volunteer with us</h3><p>Serve at an outreach, mentor a young reader, help at events or lend your skills behind the scenes. Students and court-ordered volunteers can earn community service hours.</p><span class="go">Volunteer sign-up →</span></div></a>
-<a class="path dark" id="help" href="/get-help.html"><img src="img/g-crowd.jpg" alt="Neighbors browsing donated clothing and shoes at a community giveaway" loading="lazy"><div><h3>Need help?</h3><p>Food, clothing, toiletries, school supplies or help after a house fire or storm. Tell us what you need; your request goes straight to our team and stays private.</p><span class="go">Request assistance →</span></div></a>
+<a class="path" id="volunteer" href="/volunteer.html"><img src="img/g-serving.webp" alt="Two volunteers serving food in a kitchen" loading="lazy"><div><h3>Volunteer with us</h3><p>Serve at an outreach, mentor a young reader, help at events or lend your skills behind the scenes. Students and court-ordered volunteers can earn community service hours.</p><span class="go">Volunteer sign-up →</span></div></a>
+<a class="path dark" id="help" href="/get-help.html"><img src="img/g-crowd.webp" alt="Neighbors browsing donated clothing and shoes at a community giveaway" loading="lazy"><div><h3>Need help?</h3><p>Food, clothing, toiletries, school supplies or help after a house fire or storm. Tell us what you need; your request goes straight to our team and stays private.</p><span class="go">Request assistance →</span></div></a>
 </div>
 </div></section>
 
@@ -452,14 +469,14 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(
 footer h3{font-size:16px;color:var(--sun)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
-footer .logo{background:#fff;border-radius:12px;padding:8px;display:inline-block}footer .logo img{height:56px;display:block}
+footer .logo{background:#fff;border-radius:12px;padding:8px;display:inline-block}footer .logo img{height:56px;width:auto;display:block}
 footer .install{grid-column:1/-1;margin:0}
 footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#aaa;font-size:14px}
 @media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
 </style>
 <footer><div class="wrap">
-<div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
+<div><span class="logo"><img src="img/logo.webp" alt="Trinity Vision Global" width="189" height="128"></span>
 <p>A global nonprofit rooted in Middle Georgia. Serving Warner Robins, Bonaire, Fort Valley, Macon, metro Atlanta and communities globally.</p></div>
 <div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA" target="_blank" rel="noopener">Find us on Google Maps</a></li></ul></div>
 <div><h3>Take action</h3><ul><li><a href="#donate">Donate</a></li><li><a href="/volunteer.html">Volunteer</a></li><li><a href="#sponsor">Sponsor</a></li><li><a href="/get-help.html">Request assistance</a></li><li><a href="#faq">Common questions</a></li><li><a href="/about.html">About us</a></li></ul></div>
@@ -470,8 +487,10 @@ footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#
 <!-- /shared:footer -->
 
 <script src="config.js"></script>
-<script src="vendor/ical-1.5.0.min.js"></script>
 <script>
+// Run non-essential work after the page has loaded and the browser is idle, so it never
+// competes with the first paint (analytics, push, service worker).
+const afterLoad=(fn,ms=0)=>{const run=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(fn,{timeout:3000}):fn()),ms);if(document.readyState==='complete')run();else addEventListener('load',run,{once:true})};
 {
 const $=id=>document.getElementById(id);
 // Replace each "add" value with the real figure before launch.
@@ -538,8 +557,11 @@ function repeatText(r){
 }
 async function loadEvents(){
   const n=Math.min(+cfg.calendars||0,10);
-  if(!n||!window.ICAL){showEmbed();return}
+  if(!n){showEmbed();return}
+  // The iCal parser is loaded only when the Events section is about to be seen.
+  const ical=window.ICAL?null:new Promise(res=>{const sc=document.createElement('script');sc.src='vendor/ical-1.5.0.min.js';sc.onload=sc.onerror=res;document.head.append(sc)});
   const texts=await Promise.all(Array.from({length:n},(_,i)=>fetch('cal/'+i+'.ics').then(r=>r.ok?r.text():'').catch(()=>'')));
+  await ical;if(!window.ICAL){showEmbed();return}
   if(!texts.some(t=>t.includes('BEGIN:VCALENDAR'))){showEmbed();return}
   const now=new Date(),until=new Date(now.getTime()+DAYS*864e5),out=[],seen=new Set();
   const add=(item,s,e,allDay,rep)=>{
@@ -611,11 +633,12 @@ document.querySelectorAll('form[data-kind]').forEach(f=>f.addEventListener('subm
     if(!r.ok)throw 0;msg.textContent='Thank you! We received it and will be in touch.';f.reset()}
   catch{msg.textContent='Something went wrong. Please try again or contact us directly.'}
 }));
-loadEvents();
+// Fetch calendars only when the Events section gets close to the screen.
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadEvents()}},{rootMargin:'1200px 0px'});io.observe($('events'))}else loadEvents();
 // Progressive web app: register the service worker (needs https or localhost) and offer
 // an install button when the browser supports it.
 if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)));
+  afterLoad(()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)),3000);
 }
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBox').hidden=false});
@@ -629,21 +652,25 @@ window.addEventListener('appinstalled',()=>{$('installBox').hidden=true});
 // other photos after page load, pauses when the tab is hidden or the pause button is pressed.
 {
   const hx=document.querySelector('.hero'),sl=[...hx.querySelectorAll('.hero-img')],dots=[...hx.querySelectorAll('.hero-dot')];
-  const cap=hx.querySelector('.hero-cap'),pb=hx.querySelector('.hero-pause');let si=0,loaded=false;
-  const load=()=>{if(loaded)return;loaded=true;sl.forEach(im=>{if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}})};
+  const cap=hx.querySelector('.hero-cap'),pb=hx.querySelector('.hero-pause');let si=0;
+  // Load photos one at a time: the next slide's photo is fetched while the current one shows,
+  // so the first visit doesn't download all seven at once.
+  const load=i=>{const im=sl[(i+sl.length)%sl.length];if(!im||!im.dataset.src)return;const so=im.previousElementSibling;if(so&&so.dataset.srcset){so.srcset=so.dataset.srcset;so.removeAttribute('data-srcset')}im.src=im.dataset.src;im.removeAttribute('data-src')};
   const go=n=>{
     sl[si].classList.remove('on');dots[si].classList.remove('on');dots[si].removeAttribute('aria-current');
     si=(n+sl.length)%sl.length;
     sl[si].classList.add('on');void dots[si].offsetWidth;dots[si].classList.add('on');dots[si].setAttribute('aria-current','true');
     cap.textContent=dots[si].dataset.cap;
+    load(si+1);
   };
   dots.forEach((bt,i)=>{
-    bt.addEventListener('click',()=>{load();go(i)});
+    bt.addEventListener('click',()=>{load(i);go(i)});
     bt.querySelector('span').addEventListener('animationend',()=>{if(bt.classList.contains('on'))go(si+1)});
   });
   const pause=p=>{hx.classList.toggle('paused',p);pb.setAttribute('aria-pressed',p);pb.setAttribute('aria-label',p?'Play slideshow':'Pause slideshow')};
   pb.addEventListener('click',()=>pause(!hx.classList.contains('paused')));
-  if(document.readyState==='complete')load();else addEventListener('load',load);
+  const first=()=>setTimeout(()=>load(1),1500);
+  if(document.readyState==='complete')first();else addEventListener('load',first);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hx.classList.add('paused');else if(pb.getAttribute('aria-pressed')!=='true')hx.classList.remove('paused')});
 }
 // Mobile menu (below 960px): hamburger opens a panel from the right over a dimmed backdrop.
@@ -675,8 +702,7 @@ const GA=String(cfg.gaId||'').trim();
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
 if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
-  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);
-  document.head.append(sc);
+  afterLoad(()=>{const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);document.head.append(sc)});
   gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});
   document.addEventListener('click',e=>{
     const a=e.target.closest&&e.target.closest('#ways a,#tiers a');if(!a)return;
@@ -690,8 +716,7 @@ if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
 const OS=String(cfg.oneSignalAppId||'').trim();
 if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(OS)&&'serviceWorker' in navigator&&window.isSecureContext){
   window.OneSignalDeferred=window.OneSignalDeferred||[];
-  const sc=document.createElement('script');sc.defer=true;sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-  document.head.append(sc);
+  afterLoad(()=>{const sc=document.createElement('script');sc.defer=true;sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';document.head.append(sc)},2000);
   OneSignalDeferred.push(async OneSignal=>{
     try{
       const opts={appId:OS,serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},allowLocalhostAsSecureOrigin:true};
