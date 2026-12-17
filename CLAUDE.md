@@ -41,10 +41,16 @@ The site is an installable PWA.
 - Service workers need https (or localhost). The page registers it only in a secure context.
 - An "Install the Trinity Vision app" button appears in the footer only when the browser fires `beforeinstallprompt` (Chrome, Edge, Android). On iPhone, people use Share → Add to Home Screen.
 
+## Pages and shared blocks
+
+- `site/index.html` is the home page. Subpages: `about.html`, `volunteer.html` (n8n volunteer form) and `get-help.html` (n8n assistance form, what we help with, how it works, an FAQ subset). Old `#volunteer` and `#help` anchors on the home page land on the two cards that link to these pages.
+- **Shared blocks:** `index.html` is the source of truth for the head styles, header and mobile menu, and footer, marked `<!-- shared:base|header|footer --> … <!-- /shared:… -->`. **After editing any of them in `index.html`, run `python scripts/sync_pages.py`.** It copies them into every subpage that has the same markers, rewrites `#section` links to `/#section`, and marks the current page in the nav. Never edit those blocks directly in a subpage.
+- Subpages load `config.js` and then `js/common.js` (external links, contact/EIN fill-in, mobile menu, n8n form URL overrides, Google Analytics, service worker). The home page keeps its own inline script, so a behavior change there may need the same change in `js/common.js`.
+- New subpage: copy `volunteer.html`, keep the empty marker blocks, run the sync script, add it to `PRECACHE` in `sw.js`, and link it from the nav in `index.html`.
+
 ## About page (`site/about.html`)
 
-A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. It reuses the home page's head styles, header, mobile menu and footer by **copying** them, and its links point back to home sections as `/#section`. Its script is a trimmed copy of the home page's: config fill-in, external links, mobile menu, Google Analytics and service worker.
-- **When you change the header, menu, footer or those scripts in `index.html`, make the same change in `about.html`.**
+A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. Its header, menu and footer come from `scripts/sync_pages.py`, and it uses `js/common.js`.
 - Dr. Angie's bio is based on her published bio, updated to the present. Don't add personal or family details, anything about political plans, or her businesses (no Naturally Enhancing Health or Melaleuca). Recognition entries must say who received them only when that's known.
 - Old WordPress URLs `/dr-angie-eugene/`, `/mission-statement/` and `/about/` redirect here (nginx and Azure config), and `/about` works too.
 
@@ -150,8 +156,8 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 
 ## Forms
 
-- **Request Assistance** is TVG's hosted n8n Form, embedded as an `<iframe id="assistIframe">` written **directly in the HTML** of `#help` (so it works on any host, with no config and even without JavaScript), plus an always-visible "open in a new tab" link. `TVG_ASSISTANCE_FORM_URL` can override the URL at runtime. If the form URL changes permanently, update the iframe `src`, the link `href`, the default in `docker/40-tvg-config.sh` and both serve scripts. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
-- **Volunteer** is TVG's hosted n8n Form, embedded the same way (`<iframe id="volIframe">` in `#volunteer`, overridable by `TVG_VOLUNTEER_FORM_URL`). It has no goods or sponsor options, so the wish list and sponsor box link to `#contact` (the footer) instead.
+- **Request Assistance** is TVG's hosted n8n Form, embedded as an `<iframe id="assistIframe">` written **directly in the HTML** of `get-help.html` (so it works on any host, with no config and even without JavaScript), plus an always-visible "open in a new tab" link. `TVG_ASSISTANCE_FORM_URL` can override the URL at runtime. If the form URL changes permanently, update the iframe `src`, the link `href`, the default in `docker/40-tvg-config.sh` and both serve scripts. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
+- **Volunteer** is TVG's hosted n8n Form, embedded the same way (`<iframe id="volIframe">` in `volunteer.html`, overridable by `TVG_VOLUNTEER_FORM_URL`). It has no goods or sponsor options, so the wish list and sponsor box link to `#contact` (the footer) instead.
 - Iframe heights are set in CSS to fit each n8n form with no inner scrollbar (`.assist iframe`, `.volbox .assist iframe`, plus phone sizes). If fields are added in n8n, re-measure and raise the heights.
 - The **email signup** POSTs JSON to `TVG_FORM_ENDPOINT` (an n8n webhook) with `kind: "newsletter"`. If it is empty, it shows a preview message and sends nothing. See `docs/forms.md`.
 - Assistance requests are sensitive. Never log them to analytics, put them in URLs or add scripts that read the iframe.

@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- shared:base -->
 <style>
 :root{color-scheme:light dark;--red:#d7232e;--deep:#8e0f19;--ink:light-dark(#1d1a1a,#f3eeee);--bg:light-dark(#fff,#151213);--soft:light-dark(#fbf1f1,#221a1b);--line:light-dark(#ecdcdc,#3a2e2f);--sun:#ffc93c;--mute:light-dark(#5d5353,#bdb1b1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,17 +27,19 @@ a{color:inherit}.wrap{max-width:1432px;margin:0 auto;padding:0 20px}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 section{padding:80px 0}.lede{font-size:19px;color:var(--mute);max-width:640px}
 .fill{background:var(--sun);color:#1d1a1a;border-radius:4px;padding:0 6px;font-weight:700}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<!-- /shared:base -->
 </head>
 <body>
 
+<!-- shared:header -->
 <style>
 header{position:sticky;top:0;z-index:50;background:#141011;color:#f3eeee;border-bottom:1px solid #2c2324}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
 header img{height:60px;width:auto;display:block}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;color:#f3eeee}.nav a:hover{background:#2c2324;color:#fff}
+.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;color:#f3eeee}.nav a:hover{background:#2c2324;color:#fff}.nav a[aria-current=page]{color:var(--sun)}
 /* Mobile menu: hamburger + slide-in panel from the right, modeled on the proposed site */
 .burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin:0 -8px 0 auto;padding:0;background:none;border:0;color:#fff;cursor:pointer;border-radius:10px}
 .burger span{display:block;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
@@ -53,12 +56,12 @@ header img{height:60px;width:auto;display:block}
 .mnav .ml:focus-visible,.mnav .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .mnav .btn{margin-top:32px;width:100%;flex:none}
 body.lock{overflow:hidden}
-@media(max-width:959px){.nav,header .wrap>.btn{display:none}.burger{display:flex}
-@media(min-width:960px){.mbd,.mnav{display:none}
+@media(max-width:959px){.nav,header .wrap>.btn{display:none}.burger{display:flex}}
+@media(min-width:960px){.mbd,.mnav{display:none}}
 </style>
 <header><div class="wrap">
 <a href="/" aria-label="Trinity Vision Global home"><img src="img/logo.png" alt="Trinity Vision Global"></a>
-<nav class="nav" aria-label="Main"><a href="/about.html" aria-current="page">About</a><a href="/#programs">Programs</a><a href="/#year">Our year</a><a href="/#events">Events</a><a href="/#show">The show</a><a href="/#volunteer">Volunteer</a><a href="/#help">Get help</a></nav>
+<nav class="nav" aria-label="Main"><a href="/about.html" aria-current="page">About</a><a href="/#programs">Programs</a><a href="/#year">Our year</a><a href="/#events">Events</a><a href="/#show">The show</a><a href="/volunteer.html">Volunteer</a><a href="/get-help.html">Get help</a></nav>
 <a class="btn red" href="/#donate">Donate</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div></header>
@@ -69,12 +72,13 @@ body.lock{overflow:hidden}
 <a class="ml" href="/#year">A year of service</a>
 <a class="ml" href="/#events">Events</a>
 <a class="ml" href="/#show">The show</a>
-<a class="ml" href="/#volunteer">Volunteer</a>
-<a class="ml" href="/#help">Get help</a>
+<a class="ml" href="/volunteer.html">Volunteer</a>
+<a class="ml" href="/get-help.html">Get help</a>
 <a class="ml" href="/#faq">Common questions</a>
 <a class="btn red" href="/#donate">Donate</a>
 </nav>
 <div class="mbd" id="mbd"></div>
+<!-- /shared:header -->
 
 <style>
 .ahero{position:relative;background:#141011;color:#fff;overflow:hidden;isolation:isolate}
@@ -232,9 +236,10 @@ body.lock{overflow:hidden}
 </style>
 <section class="cta"><div class="wrap">
 <h2>Be part of the next chapter</h2>
-<div class="btns"><a class="btn sun" href="/#donate">Give today</a><a class="btn ghost" href="/#volunteer">Volunteer</a><a class="btn ghost" href="/#help">Request help</a></div>
+<div class="btns"><a class="btn sun" href="/#donate">Give today</a><a class="btn ghost" href="/volunteer.html">Volunteer</a><a class="btn ghost" href="/get-help.html">Request help</a></div>
 </div></section>
 
+<!-- shared:footer -->
 <style>
 footer{background:#141011;color:#eee;padding:56px 0 32px;font-size:16px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
@@ -244,85 +249,20 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer .logo{background:#fff;border-radius:12px;padding:8px;display:inline-block}footer .logo img{height:56px;display:block}
 footer .install{grid-column:1/-1;margin:0}
 footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#aaa;font-size:14px}
-@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}
-@media(max-width:480px){footer .wrap{grid-template-columns:1fr}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
 </style>
 <footer><div class="wrap">
 <div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
 <p>Serving Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta.</p></div>
 <div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA" target="_blank" rel="noopener">Find us on Google Maps</a></li></ul></div>
-<div><h3>Take action</h3><ul><li><a href="/#donate">Donate</a></li><li><a href="/#volunteer">Volunteer</a></li><li><a href="/#sponsor">Sponsor</a></li><li><a href="/#help">Request assistance</a></li><li><a href="/#faq">Common questions</a></li></ul></div>
+<div><h3>Take action</h3><ul><li><a href="/#donate">Donate</a></li><li><a href="/volunteer.html">Volunteer</a></li><li><a href="/#sponsor">Sponsor</a></li><li><a href="/get-help.html">Request assistance</a></li><li><a href="/#faq">Common questions</a></li><li><a href="/about.html" aria-current="page">About us</a></li></ul></div>
 <div><h3>Follow</h3><ul id="social"><li><a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/c/Trinityvisionglobalinc" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/trinity-vision-global-inc-" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.twitter.com/Trinity_Vision" target="_blank" rel="noopener">X (Twitter)</a></li></ul></div>
 <p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
 </div></footer>
+<!-- /shared:footer -->
 
 <script src="config.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id);
-// External links open in a new window. Links in the HTML already carry target="_blank";
-// this also covers links the script builds (tiers, payment options, social, calendar).
-document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('a[href]');
-  if(!a||a.target)return;
-  let u;try{u=new URL(a.href,location.href)}catch{return}
-  if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';a.rel='noopener'}
-},true);
-const cfg=window.TVG_CONFIG||{};
-// External links open in a new window. Links in the HTML already carry target="_blank";
-// this also covers links the script builds (tiers, payment options, social, calendar).
-document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('a[href]');
-  if(!a||a.target)return;
-  let u;try{u=new URL(a.href,location.href)}catch{return}
-  if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';a.rel='noopener'}
-},true);
-document.querySelectorAll('[data-cfg]').forEach(el=>{
-  const v=(cfg[el.dataset.cfg]||'').trim();if(!v)return;
-  let node=el;
-  if(el.dataset.cfg==='email'){node=document.createElement('a');node.href='mailto:'+v}
-  if(el.dataset.cfg==='phone'){node=document.createElement('a');node.href='tel:'+v.replace(/[^\d+]/g,'')}
-  node.textContent=v;if(node!==el)el.replaceWith(node);else el.classList.remove('fill');
-});
-// Mobile menu (below 960px): hamburger opens a panel from the right over a dimmed backdrop.
-// Closes on a link, the backdrop, Esc, or when the screen widens to desktop.
-{
-  const b=document.querySelector('.burger'),m=$('mnav'),bd=$('mbd');
-  const set=(o,noFocus)=>{
-    b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');
-    m.classList.toggle('open',o);bd.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);
-    document.body.classList.toggle('lock',o);
-    if(o)setTimeout(()=>m.querySelector('a').focus(),60);else if(!noFocus)b.focus();
-  };
-  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
-  bd.addEventListener('click',()=>set(false));
-  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false,true)));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true')set(false)});
-  matchMedia('(min-width:960px)').addEventListener('change',e=>{if(e.matches&&m.classList.contains('open'))set(false,true)});
-  }
-// Google Analytics 4 (TVG_GA_ID). Loaded only when a valid Measurement ID is configured.
-// Enhanced measurement (in GA) records outbound clicks and scrolls; donate_click adds which
-// payment option or monthly tier was used. Never send form contents or assistance details.
-const GA=String(cfg.gaId||'').trim();
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
-if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
-  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);
-  document.head.append(sc);
-  gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});
-  document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('#ways a,#tiers a');if(!a)return;
-    const tier=a.closest('#tiers');
-    gtag('event','donate_click',{method:tier?'monthly':(a.firstChild?.textContent||'').trim(),value:tier?parseFloat((a.querySelector('b')?.textContent||'').replace(/[^\d.]/g,''))||undefined:undefined,currency:tier?'USD':undefined});
-  },true);
-}
-
-// Progressive web app: register the service worker (needs https or localhost) and offer
-// an install button when the browser supports it.
-if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)));
-}
-}
-</script>
+<script src="js/common.js"></script>
 </body>
 </html>

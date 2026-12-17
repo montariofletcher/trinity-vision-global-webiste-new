@@ -12,11 +12,11 @@
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); }
 catch (e) { console.warn('OneSignal service worker not loaded:', e); }
 
-const VERSION = 'tvg-v9';
+const VERSION = 'tvg-v10';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
 const PRECACHE = [
-  '/', '/index.html', '/about.html', '/offline.html', '/manifest.webmanifest',
+  '/', '/index.html', '/about.html', '/volunteer.html', '/get-help.html', '/js/common.js', '/offline.html', '/manifest.webmanifest',
   '/vendor/ical-1.5.0.min.js',
   '/img/logo.png', '/img/hero-haircuts.jpg', '/img/hero-christmas.jpg', '/img/hero-backtoschool.jpg', '/img/hero-readers.jpg', '/img/hero-meals.jpg', '/img/hero-heritage.jpg', '/img/hero-toys.jpg', '/img/meal.jpg', '/img/about-angie.jpg', '/img/about-awards.jpg', '/img/about-leaders.jpg', '/img/about-ball.jpg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/favicon.ico'

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get help from Trinity Vision Global</title>
+<meta name="description" content="Request assistance from Trinity Vision Global: food, clothing, toiletries, school supplies, holiday help and support after a house fire or storm in Middle Georgia and metro Atlanta.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#141011">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- shared:base -->
+<style>
+:root{color-scheme:light dark;--red:#d7232e;--deep:#8e0f19;--ink:light-dark(#1d1a1a,#f3eeee);--bg:light-dark(#fff,#151213);--soft:light-dark(#fbf1f1,#221a1b);--line:light-dark(#ecdcdc,#3a2e2f);--sun:#ffc93c;--mute:light-dark(#5d5353,#bdb1b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:21px;line-height:1.2}
+a{color:inherit}.wrap{max-width:1432px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 17px "Source Sans 3",sans-serif}
+.btn.sun{background:var(--sun);color:#1d1a1a}.btn.red{background:var(--red);color:#fff}.btn.ghost{border-color:currentColor;background:none;color:inherit}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:80px 0}.lede{font-size:19px;color:var(--mute);max-width:640px}
+.fill{background:var(--sun);color:#1d1a1a;border-radius:4px;padding:0 6px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<!-- /shared:base -->
+</head>
+<body>
+
+<!-- shared:header -->
+<style>
+header{position:sticky;top:0;z-index:50;background:#141011;color:#f3eeee;border-bottom:1px solid #2c2324}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+header img{height:60px;width:auto;display:block}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;color:#f3eeee}.nav a:hover{background:#2c2324;color:#fff}.nav a[aria-current=page]{color:var(--sun)}
+/* Mobile menu: hamburger + slide-in panel from the right, modeled on the proposed site */
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin:0 -8px 0 auto;padding:0;background:none;border:0;color:#fff;cursor:pointer;border-radius:10px}
+.burger span{display:block;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.burger:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mbd{position:fixed;inset:0;z-index:39;background:rgba(8,8,10,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mbd.open{opacity:1;visibility:visible}
+.mnav{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(88vw,420px);background:#141011;color:#fff;padding:96px 24px 40px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
+.mnav.open{transform:none;visibility:visible}
+.mnav .ml{display:flex;align-items:center;min-height:58px;font:700 30px/1 Archivo,system-ui,sans-serif;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.mnav .ml:hover,.mnav .ml[aria-current=true]{color:#ff6b71}
+.mnav .ml:focus-visible,.mnav .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mnav .btn{margin-top:32px;width:100%;flex:none}
+body.lock{overflow:hidden}
+@media(max-width:959px){.nav,header .wrap>.btn{display:none}.burger{display:flex}}
+@media(min-width:960px){.mbd,.mnav{display:none}}
+</style>
+<header><div class="wrap">
+<a href="/" aria-label="Trinity Vision Global home"><img src="img/logo.png" alt="Trinity Vision Global"></a>
+<nav class="nav" aria-label="Main"><a href="/about.html">About</a><a href="/#programs">Programs</a><a href="/#year">Our year</a><a href="/#events">Events</a><a href="/#show">The show</a><a href="/volunteer.html">Volunteer</a><a href="/get-help.html" aria-current="page">Get help</a></nav>
+<a class="btn red" href="/#donate">Donate</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile" aria-hidden="true">
+<a class="ml" href="/">Home</a>
+<a class="ml" href="/about.html">About</a>
+<a class="ml" href="/#programs">Programs</a>
+<a class="ml" href="/#year">A year of service</a>
+<a class="ml" href="/#events">Events</a>
+<a class="ml" href="/#show">The show</a>
+<a class="ml" href="/volunteer.html">Volunteer</a>
+<a class="ml" href="/get-help.html" aria-current="true">Get help</a>
+<a class="ml" href="/#faq">Common questions</a>
+<a class="btn red" href="/#donate">Donate</a>
+</nav>
+<div class="mbd" id="mbd"></div>
+<!-- /shared:header -->
+
+<style>
+.phero{position:relative;background:#141011;color:#fff;overflow:hidden;isolation:isolate}
+.phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,13,15,.9) 0,rgba(13,13,15,.72) 45%,rgba(13,13,15,.25) 100%)}
+.phero .wrap{padding-block:110px 80px}
+.phero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;max-width:16ch}
+.phero p{font-size:20px;max-width:46ch;margin:14px 0 0;color:#ffffffe6}
+.phero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.phero .btn.ghost{color:#fff;border-color:#ffffffb3}
+.crumb{display:inline-block;margin-bottom:16px;font-weight:600;color:var(--sun);text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cards .c{background:var(--soft);border-radius:18px;padding:22px}
+.cards .c h3{margin-bottom:8px}
+.cards .c p{margin:0;color:var(--mute);font-size:16px}
+.assist iframe{display:block;width:100%;border:0;border-radius:14px;background:#fff}
+.formwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.formwrap .side{position:sticky;top:96px;display:grid;gap:16px}
+.formwrap .alt{margin:10px 0 0;font-size:15px}.formwrap .alt a{font-weight:700}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.formwrap{grid-template-columns:1fr}.formwrap .side{position:static}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.phero .wrap{padding-block:72px 56px}}
+</style>
+<section class="phero" id="top">
+<img src="img/hero-meals.jpg" alt="Trinity Vision Global volunteers serving a hot meal from a buffet line" fetchpriority="high" style="object-position:60% 40%">
+<div class="wrap">
+<a class="crumb" href="/">← Home</a>
+<h1>Get help</h1>
+<p>Food, clothing, toiletries, school supplies, holiday help and support after a house fire or storm. Everyone is welcome to ask.</p>
+<div class="ctas"><a class="btn sun" href="#request">Request assistance</a></div>
+</div>
+</section>
+
+<style>
+.alertbar{background:#fff4d6;color:#1d1a1a;padding:14px 0;font-size:16px}
+.alertbar b{color:#8e0f19}
+</style>
+<div class="alertbar"><div class="wrap"><b>In an emergency, call 911.</b> This form is for non-emergency help, and requests are answered by our team as they're reviewed.</div></div>
+
+<section class="can"><div class="wrap">
+<h2>What we can help with</h2>
+<p class="lede">Our help comes mainly through donated goods, services and community resources rather than cash. Tell us what you need and we'll share what's available.</p>
+<div class="cards">
+<div class="c"><h3>Food and groceries</h3><p>Our monthly food pantry, hot meals at outreach days and Thanksgiving turkeys through Feed the City.</p></div>
+<div class="c"><h3>Clothing, coats and shoes</h3><p>Clothing and shoes year-round, plus coats, hats and socks every January.</p></div>
+<div class="c"><h3>Toiletries and essentials</h3><p>Blessing Bags with everyday essentials for neighbors who need them.</p></div>
+<div class="c"><h3>School supplies</h3><p>Backpacks and school supplies at our back-to-school giveaways.</p></div>
+<div class="c"><h3>Holiday help</h3><p>Toys for children and holiday meals for families each Thanksgiving and Christmas.</p></div>
+<div class="c"><h3>After a fire or storm</h3><p>Essentials for families hit by house fires and severe weather.</p></div>
+</div>
+</div></section>
+
+<style>
+.steps{background:var(--soft)}
+.steps ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{background:var(--bg);border-radius:18px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 36px/1 Archivo,sans-serif;color:var(--red);margin-bottom:10px}
+.steps li p{margin:6px 0 0;color:var(--mute);font-size:16px}
+@media(max-width:760px){.steps ol{grid-template-columns:1fr}}
+</style>
+<section class="steps"><div class="wrap">
+<h2>How it works</h2>
+<ol>
+<li><h3>Tell us what you need</h3><p>Fill out the request form below. It takes a few minutes and goes straight to our team.</p></li>
+<li><h3>We review your request</h3><p>Your request stays private. Our team reviews it and contacts you about what's available.</p></li>
+<li><h3>Watch for giveaways</h3><p>Many items are handed out at outreach days and giveaways. Check our <a href="/#events" style="color:var(--red);font-weight:600">events</a> and <a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">Facebook</a> for dates.</p></li>
+</ol>
+</div></section>
+
+<section class="request" id="request"><div class="wrap formwrap">
+<div class="side">
+<h2>Request assistance</h2>
+<p>Share your name, how to reach you, your city and what kind of help you need. Only our team sees your request.</p>
+<p>Prefer to talk? Call <span class="fill" data-cfg="phone">add phone</span> or email <span class="fill" data-cfg="email">add email</span>.</p>
+</div>
+<div>
+<div class="assist"><iframe id="assistIframe" src="https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2" title="Request assistance from Trinity Vision Global" style="height:1190px;border:1px solid var(--line)"></iframe></div>
+<p class="alt">Form not showing? <a id="assistLink" href="https://n8n.techsolutionsmadeeasy.com/form/ce0f0685-0931-4ff8-a8a5-98afbd79c3b2" target="_blank" rel="noopener">Open the request form in a new tab</a></p>
+</div>
+</div></section>
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px;align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;min-height:44px;font:600 19px/1.3 Archivo,system-ui,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--red);font:700 22px/1 "Source Sans 3",sans-serif;transition:transform .2s}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:hover{color:var(--red)}
+.faq summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.faq details p{margin:0;padding:0 4px 22px;color:var(--mute);max-width:68ch}
+.faq details a{color:var(--red);font-weight:600}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:24px}.faq summary{font-size:17px}}
+</style>
+<section class="faq" id="faq"><div class="wrap">
+<div>
+<h2>Common questions</h2>
+<p class="lede">More answers on our <a href="/#faq" style="color:var(--red);font-weight:600">home page</a>.</p>
+</div>
+<div>
+<details><summary>Does Trinity Vision Global give cash assistance or pay bills?</summary><p>Our help comes mainly through donated goods, services and community resources, not direct financial assistance. <a href="#request">Send a request</a> and we will share what is available.</p></details>
+<details><summary>Who can ask for help?</summary><p>Everyone is welcome, whatever their age, race, culture, faith or background. We serve individuals and families facing difficult circumstances, including people experiencing homelessness, low-income families, veterans, seniors, women and children.</p></details>
+<details><summary>Where do you serve?</summary><p>We are based in the Warner Robins and Bonaire area of Houston County, Georgia, and serve Fort Valley, Macon and communities throughout Middle Georgia and the greater Atlanta area.</p></details>
+<details><summary>How do I hear about giveaways and events?</summary><p>Check <a href="/#events">upcoming events</a>, follow us on <a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a>, or <a href="/#updates">sign up for email updates</a>.</p></details>
+</div>
+</div></section>
+
+<!-- shared:footer -->
+<style>
+footer{background:#141011;color:#eee;padding:56px 0 32px;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h3{font-size:16px;color:var(--sun)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .logo{background:#fff;border-radius:12px;padding:8px;display:inline-block}footer .logo img{height:56px;display:block}
+footer .install{grid-column:1/-1;margin:0}
+footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#aaa;font-size:14px}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+<div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
+<p>Serving Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta.</p></div>
+<div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA" target="_blank" rel="noopener">Find us on Google Maps</a></li></ul></div>
+<div><h3>Take action</h3><ul><li><a href="/#donate">Donate</a></li><li><a href="/volunteer.html">Volunteer</a></li><li><a href="/#sponsor">Sponsor</a></li><li><a href="/get-help.html" aria-current="page">Request assistance</a></li><li><a href="/#faq">Common questions</a></li><li><a href="/about.html">About us</a></li></ul></div>
+<div><h3>Follow</h3><ul id="social"><li><a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/c/Trinityvisionglobalinc" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/trinity-vision-global-inc-" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.twitter.com/Trinity_Vision" target="_blank" rel="noopener">X (Twitter)</a></li></ul></div>
+<p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
+</div></footer>
+<!-- /shared:footer -->
+
+<script src="config.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>

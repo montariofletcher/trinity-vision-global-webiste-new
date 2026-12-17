@@ -20,7 +20,7 @@
   "shortcuts": [
     { "name": "Donate", "url": "/#donate", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Upcoming events", "url": "/#events", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Volunteer", "url": "/#volunteer", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Request assistance", "url": "/#help", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Volunteer", "url": "/volunteer.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Request assistance", "url": "/get-help.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

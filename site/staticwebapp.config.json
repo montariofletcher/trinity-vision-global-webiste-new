@@ -25,12 +25,12 @@
     },
     {
       "route": "/join-the-movement/",
-      "redirect": "/#volunteer",
+      "redirect": "/volunteer.html",
       "statusCode": 301
     },
     {
       "route": "/request-assistance/",
-      "redirect": "/#help",
+      "redirect": "/get-help.html",
       "statusCode": 301
     },
     {
