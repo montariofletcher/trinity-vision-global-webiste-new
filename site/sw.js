@@ -12,7 +12,7 @@
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); }
 catch (e) { console.warn('OneSignal service worker not loaded:', e); }
 
-const VERSION = 'tvg-v12';
+const VERSION = 'tvg-v13';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
 const PRECACHE = [
