@@ -51,7 +51,7 @@ The site is an installable PWA.
 ## About page (`site/about.html`)
 
 A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. Its header, menu and footer come from `scripts/sync_pages.py`, and it uses `js/common.js`.
-- Dr. Angie's bio follows her official bio (supplied by Montario, Dec 2026), lightly edited for the web. It includes TriUnity Global and Trinity Global Works and her adult children's names. Leave out: Naturally Enhancing Health and Melaleuca, her past run for public office and local politics (TVG is a 501(c)(3)), and her grandson's name. Recognition entries must say who received them only when that's known.
+- Dr. Angie's bio follows her official bio (supplied by Montario, Dec 2026), lightly edited for the web. It includes TriUnity Global and Trinity Global Works and her adult children's names. Leave out: Naturally Enhancing Health and Melaleuca, the United Nations Ambassador title, her past run for public office and local politics (TVG is a 501(c)(3)), and her grandson's name. Recognition entries must say who received them only when that's known.
 - Old WordPress URLs `/dr-angie-eugene/`, `/mission-statement/` and `/about/` redirect here (nginx and Azure config), and `/about` works too.
 
 ## Header and mobile menu
