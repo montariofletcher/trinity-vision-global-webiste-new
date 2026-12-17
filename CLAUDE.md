@@ -126,6 +126,7 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_ONESIGNAL_SAFARI_WEB_ID` | OneSignal Safari Web ID (`web.onesignal.auto....`), for Safari on Mac. Optional |
 | `TVG_CALENDAR_IDS` | Google Calendar IDs for the Events list (blank = the two TVG calendars) |
 | `TVG_PORT` | Host port for Docker Compose |
+| `TVG_BIND` | Host address the port is published on (keep `127.0.0.1` behind the nginx proxy) |
 
 How it flows: `.env` → (Docker) `docker/40-tvg-config.sh` writes `/tmp/tvg-config.js` at container start and nginx serves it as `/config.js`, or → (no Docker) `scripts/serve.ps1` / `serve.sh` writes `site/config.js` (git-ignored). The page loads `config.js` first, and the main script fills every element with `data-cfg="<key>"`. A blank value leaves the yellow placeholder.
 
