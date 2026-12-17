@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Trinity Vision Global and Dr. Angie Eugene</title>
+<meta name="description" content="The story, mission and recognition of Trinity Vision Global, Inc., a 501(c)(3) nonprofit founded in 2015 by Dr. Angie Eugene to serve neighbors in Middle Georgia and metro Atlanta.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#141011">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#d7232e;--deep:#8e0f19;--ink:light-dark(#1d1a1a,#f3eeee);--bg:light-dark(#fff,#151213);--soft:light-dark(#fbf1f1,#221a1b);--line:light-dark(#ecdcdc,#3a2e2f);--sun:#ffc93c;--mute:light-dark(#5d5353,#bdb1b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:21px;line-height:1.2}
+a{color:inherit}.wrap{max-width:1432px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:700 17px "Source Sans 3",sans-serif}
+.btn.sun{background:var(--sun);color:#1d1a1a}.btn.red{background:var(--red);color:#fff}.btn.ghost{border-color:currentColor;background:none;color:inherit}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:80px 0}.lede{font-size:19px;color:var(--mute);max-width:640px}
+.fill{background:var(--sun);color:#1d1a1a;border-radius:4px;padding:0 6px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:50;background:#141011;color:#f3eeee;border-bottom:1px solid #2c2324}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+header img{height:60px;width:auto;display:block}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;color:#f3eeee}.nav a:hover{background:#2c2324;color:#fff}
+/* Mobile menu: hamburger + slide-in panel from the right, modeled on the proposed site */
+.burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin:0 -8px 0 auto;padding:0;background:none;border:0;color:#fff;cursor:pointer;border-radius:10px}
+.burger span{display:block;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.burger:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mbd{position:fixed;inset:0;z-index:39;background:rgba(8,8,10,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mbd.open{opacity:1;visibility:visible}
+.mnav{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(88vw,420px);background:#141011;color:#fff;padding:96px 24px 40px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
+.mnav.open{transform:none;visibility:visible}
+.mnav .ml{display:flex;align-items:center;min-height:58px;font:700 30px/1 Archivo,system-ui,sans-serif;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.mnav .ml:hover,.mnav .ml[aria-current=true]{color:#ff6b71}
+.mnav .ml:focus-visible,.mnav .btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mnav .btn{margin-top:32px;width:100%;flex:none}
+body.lock{overflow:hidden}
+@media(max-width:959px){.nav,header .wrap>.btn{display:none}.burger{display:flex}
+@media(min-width:960px){.mbd,.mnav{display:none}
+</style>
+<header><div class="wrap">
+<a href="/" aria-label="Trinity Vision Global home"><img src="img/logo.png" alt="Trinity Vision Global"></a>
+<nav class="nav" aria-label="Main"><a href="/about.html" aria-current="page">About</a><a href="/#programs">Programs</a><a href="/#year">Our year</a><a href="/#events">Events</a><a href="/#show">The show</a><a href="/#volunteer">Volunteer</a><a href="/#help">Get help</a></nav>
+<a class="btn red" href="/#donate">Donate</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile" aria-hidden="true">
+<a class="ml" href="/">Home</a>
+<a class="ml" href="/about.html" aria-current="true">About</a>
+<a class="ml" href="/#programs">Programs</a>
+<a class="ml" href="/#year">A year of service</a>
+<a class="ml" href="/#events">Events</a>
+<a class="ml" href="/#show">The show</a>
+<a class="ml" href="/#volunteer">Volunteer</a>
+<a class="ml" href="/#help">Get help</a>
+<a class="ml" href="/#faq">Common questions</a>
+<a class="btn red" href="/#donate">Donate</a>
+</nav>
+<div class="mbd" id="mbd"></div>
+
+<style>
+.ahero{position:relative;background:#141011;color:#fff;overflow:hidden;isolation:isolate}
+.ahero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:-2}
+.ahero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,13,15,.9) 0,rgba(13,13,15,.7) 45%,rgba(13,13,15,.25) 100%)}
+.ahero .wrap{padding-block:110px 80px}
+.ahero h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;max-width:16ch}
+.ahero p{font-size:20px;max-width:46ch;margin:14px 0 0;color:#ffffffe6}
+.crumb{display:inline-block;margin-bottom:16px;font-weight:600;color:var(--sun);text-decoration:none}
+@media(max-width:600px){.ahero .wrap{padding-block:72px 56px}
+</style>
+<section class="ahero" id="top">
+<img src="img/g-women.jpg" alt="Women of different backgrounds smiling together at a Trinity Vision Global event" fetchpriority="high">
+<div class="wrap">
+<a class="crumb" href="/">← Home</a>
+<h1>About Trinity Vision Global</h1>
+<p>A Houston County nonprofit built on service. Since 2015 we've met neighbors with essentials, education and real encouragement, and everyone is welcome.</p>
+</div>
+</section>
+
+<style>
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.mission{background:var(--red);color:#fff;border-radius:20px;padding:30px}
+.mission h3{color:var(--sun);font-size:15px;letter-spacing:0;margin-bottom:10px}
+.mission blockquote{margin:0;font:700 clamp(21px,2.3vw,27px)/1.3 Archivo,sans-serif}
+.mission p{margin:16px 0 0;opacity:.92}
+@media(max-width:860px){.story .wrap{grid-template-columns:1fr;gap:28px}
+</style>
+<section class="story" id="story"><div class="wrap">
+<div>
+<h2>Started by one founder, carried by many</h2>
+<p>Dr. Angie Eugene founded Trinity Vision Global, Inc. in 2015 as a 501(c)(3) nonprofit organization. From the Warner Robins and Bonaire area of Houston County, the work now reaches Fort Valley, Macon and communities throughout Middle Georgia and the greater Atlanta area.</p>
+<p>We're dedicated to making a difference locally as well as globally. Our help comes mainly through donated goods, services and community resources, with volunteers, local businesses and nonprofit partners showing up all year long. Members of the community support the work by giving their time, funds and items of need, and together we've helped thousands of individuals since 2015.</p>
+<p>We serve people experiencing homelessness, low-income families, veterans and military families, seniors, women, children and students. Everyone is welcome, whatever their age, race, culture, faith or background.</p>
+</div>
+<aside class="mission">
+<h3>Our mission</h3>
+<blockquote>To improve the lives of underserved individuals and families through essential resources, educational opportunities, community outreach and personal empowerment.</blockquote>
+<p>We provide resources and services to individuals, families and the people who support them, along with self-management and empowerment skills that last beyond a single outreach day.</p>
+</aside>
+</div></section>
+
+<style>
+.how{background:var(--soft)}
+.how .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.how .card3{background:var(--bg);border-radius:18px;padding:26px;border:1px solid var(--line)}
+.how .card3 b{display:block;font:800 40px/1 Archivo,sans-serif;color:var(--red);margin-bottom:12px}
+.how .card3 p{margin:0;color:var(--mute)}
+@media(max-width:860px){.how .grid3{grid-template-columns:1fr}
+</style>
+<section class="how"><div class="wrap">
+<h2>How we work</h2>
+<p class="lede">A grassroots approach that tackles several community needs at once, through hands-on service.</p>
+<div class="grid3">
+<div class="card3"><b>1</b><h3>Meet the need today</h3><p>Food, clothing, school supplies and essential items for people facing a hard season, shared mainly through donated goods and community resources.</p></div>
+<div class="card3"><b>2</b><h3>Open a door forward</h3><p>Education, literacy and empowerment programs give people tools for personal development, not just a one-time handout.</p></div>
+<div class="card3"><b>3</b><h3>Do it together</h3><p>Local businesses, volunteers and nonprofit partners join forces so one outreach day can meet many needs at once.</p></div>
+</div>
+</div></section>
+
+<style>
+.angie .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.angie .photo{position:sticky;top:96px}
+.angie .photo img{width:100%;border-radius:20px;display:block;aspect-ratio:2/3;object-fit:cover;object-position:50% 20%}
+.angie .photo figcaption{margin-top:10px;color:var(--mute);font-size:14px}
+.angie .role{font-weight:700;color:var(--red);margin:-6px 0 18px;font-size:18px}
+.facts{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts li{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.angie .inline{width:100%;border-radius:16px;display:block;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;margin-top:8px}
+@media(max-width:860px){.angie .wrap{grid-template-columns:1fr;gap:28px}.angie .photo{position:static;max-width:420px}.facts{grid-template-columns:1fr}
+</style>
+<section class="angie" id="angie"><div class="wrap">
+<figure class="photo" style="margin:0"><img src="img/about-angie.jpg" alt="Dr. Angie Eugene smiling in a black dress at the Trinity Vision Awards" loading="lazy"><figcaption>Dr. Angie Eugene at the Trinity Vision Awards</figcaption></figure>
+<div>
+<h2>Meet Dr. Angie Eugene</h2>
+<p class="role">Founder and Chief Executive Officer</p>
+<p>Dr. Angie Eugene founded Trinity Vision Global in 2015 with a simple conviction: neighbors in need deserve real help and real encouragement. A native of Trinidad and Tobago who has made Warner Robins, Georgia, her home, she leads the organization's outreach, giveaways, awards and community partnerships across Middle Georgia and metro Atlanta.</p>
+<p>Before Trinity Vision Global, Dr. Angie built more than two decades of experience as an entrepreneur and business leader. She served in management roles with hospitality and restaurant companies including Marriott, Applebee's and Logan's Roadhouse, where her operational expertise helped grow customer bases and revenue, and she founded Naturally Enhancing Health, a health and wellness company.</p>
+<p>She holds a bachelor's degree in business management from American InterContinental University in Atlanta and earned her real estate pre-license certification at Macon State College. Over the years she has served her community as chairwoman of the Warner Robins chapter of Simply United Together Global, as treasurer of a local Toastmasters chapter, and as a volunteer with the American Red Cross and the Ronald McDonald House.</p>
+<p>Today she also hosts <a href="/#show" style="color:var(--red);font-weight:600">Dr. Angie Speaks</a>, a community talk show where local experts answer neighbors' questions about money, health, family and planning ahead, and she is a featured author in <em>Voices of the Crown</em>.</p>
+<ul class="facts">
+<li><b>Role</b>Founder and CEO, Trinity Vision Global</li>
+<li><b>Show</b>Host, Dr. Angie Speaks</li>
+<li><b>Author</b>Featured author, <em>Voices of the Crown</em> (2026)</li>
+<li><b>Education</b>B.A., Business Management, American InterContinental University</li>
+<li><b>Roots</b>Native of Trinidad and Tobago</li>
+<li><b>Home</b>Warner Robins, Georgia</li>
+</ul>
+<img class="inline" src="img/about-speaking.jpg" alt="Dr. Angie Eugene speaking to an audience with a microphone" loading="lazy">
+</div>
+</div></section>
+
+<style>
+.recog{background:#141011;color:#f3eeee}
+.recog .lede{color:#d8cccc}
+.recog .wrap>img{width:100%;border-radius:20px;display:block;aspect-ratio:21/9;object-fit:cover;object-position:50% 45%;margin:28px 0}
+.awards2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.awards2 div{background:#221a1b;border-radius:16px;padding:20px}
+.awards2 span{display:block;color:var(--sun);font:800 15px Archivo,sans-serif;margin-bottom:6px}
+.awards2 b{display:block;font:700 19px/1.25 Archivo,sans-serif;color:#fff}
+.awards2 p{margin:6px 0 0;color:#d8cccc;font-size:15px}
+@media(max-width:860px){.awards2{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.awards2{grid-template-columns:1fr}
+</style>
+<section class="recog" id="recognition"><div class="wrap">
+<h2>Recognized for the work</h2>
+<p class="lede">The community has noticed what volunteers and partners build together. Each year we return the favor with the Trinity Vision Awards, honoring people who give back.</p>
+<img src="img/about-awards.jpg" alt="Honorees of the 2022 Trinity Vision Awards, Women Empowering Women, gathered on stage" loading="lazy">
+<div class="awards2">
+<div><span>2023</span><b>President's Lifetime Achievement Award</b></div>
+<div><span>2023</span><b>Best of Georgia nominee</b><p>Georgia Business Journal</p></div>
+<div><span>2025</span><b>Founders Vanguard Award nominee</b><p>RICE Awards (Rising In Community Excellence), Dr. Angie Eugene</p></div>
+<div><span>2016</span><b>Nonprofit Trinity Awards Achievement Award</b><p>Dr. Angie Eugene</p></div>
+<div><span>2016</span><b>RICE Health and Wellness Award nominee</b><p>Dr. Angie Eugene</p></div>
+<div><b>Community Service Award</b><p>Presented to Trinity Vision Global by Khicks Entertainment</p></div>
+</div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:28px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 28px}
+.tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.tl b{display:block;font:800 20px Archivo,sans-serif;color:var(--red)}
+.tl p{margin:4px 0 0;max-width:65ch}
+</style>
+<section class="milestones" id="milestones"><div class="wrap">
+<h2>Milestones</h2>
+<ol class="tl">
+<li><b>2015</b><p>Dr. Angie Eugene founds Trinity Vision Global, Inc. in the Warner Robins and Bonaire area of Houston County.</p></li>
+<li><b>2016</b><p>Dr. Angie receives the Nonprofit Trinity Awards Achievement Award.</p></li>
+<li><b>2022</b><p>The Trinity Vision Awards, themed “Women Empowering Women,” honor more than 30 women for their service and achievements.</p></li>
+<li><b>2023</b><p>Trinity Vision Global is named a Best of Georgia nominee by Georgia Business Journal. The same year brings the President's Lifetime Achievement Award.</p></li>
+<li><b>2025</b><p>Dr. Angie is nominated for the RICE Awards Founders Vanguard Award.</p></li>
+<li><b>2026</b><p>Dr. Angie is a featured author in <em>Voices of the Crown</em>.</p></li>
+<li><b>Today</b><p>Feed the City gives out over 1,000 turkeys with all the trimmings each November, and the December toy giveaway serves over 300 families.</p></li>
+</ol>
+</div></section>
+
+<style>
+.cta{background:var(--red);color:#fff;padding:64px 0}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0;max-width:22ch}
+.cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn.ghost{color:#fff}
+</style>
+<section class="cta"><div class="wrap">
+<h2>Be part of the next chapter</h2>
+<div class="btns"><a class="btn sun" href="/#donate">Give today</a><a class="btn ghost" href="/#volunteer">Volunteer</a><a class="btn ghost" href="/#help">Request help</a></div>
+</div></section>
+
+<style>
+footer{background:#141011;color:#eee;padding:56px 0 32px;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h3{font-size:16px;color:var(--sun)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .logo{background:#fff;border-radius:12px;padding:8px;display:inline-block}footer .logo img{height:56px;display:block}
+footer .install{grid-column:1/-1;margin:0}
+footer .base{grid-column:1/-1;border-top:1px solid #333;padding-top:20px;color:#aaa;font-size:14px}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}
+@media(max-width:480px){footer .wrap{grid-template-columns:1fr}
+</style>
+<footer><div class="wrap">
+<div><span class="logo"><img src="img/logo.png" alt="Trinity Vision Global"></span>
+<p>Serving Warner Robins, Bonaire, Fort Valley, Macon and metro Atlanta.</p></div>
+<div id="contact"><h3>Contact</h3><ul><li>Email: <span class="fill" data-cfg="email">add email</span></li><li>Phone: <span class="fill" data-cfg="phone">add phone</span></li><li>Mail: <span class="fill" data-cfg="address">add mailing address</span></li><li><a href="https://www.google.com/maps/search/Trinity+Vision+Global+Inc+Warner+Robins+GA" target="_blank" rel="noopener">Find us on Google Maps</a></li></ul></div>
+<div><h3>Take action</h3><ul><li><a href="/#donate">Donate</a></li><li><a href="/#volunteer">Volunteer</a></li><li><a href="/#sponsor">Sponsor</a></li><li><a href="/#help">Request assistance</a></li><li><a href="/#faq">Common questions</a></li></ul></div>
+<div><h3>Follow</h3><ul id="social"><li><a href="https://www.facebook.com/TrinityVisionGlobal" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/c/Trinityvisionglobalinc" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/trinity-vision-global-inc-" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.twitter.com/Trinity_Vision" target="_blank" rel="noopener">X (Twitter)</a></li></ul></div>
+<p class="base">© 2026 Trinity Vision Global, Inc., a 501(c)(3) nonprofit. EIN <span class="fill" data-cfg="ein">add EIN</span> · <a href="https://www.trinityvisionglobal.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// External links open in a new window. Links in the HTML already carry target="_blank";
+// this also covers links the script builds (tiers, payment options, social, calendar).
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.target)return;
+  let u;try{u=new URL(a.href,location.href)}catch{return}
+  if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';a.rel='noopener'}
+},true);
+const cfg=window.TVG_CONFIG||{};
+// External links open in a new window. Links in the HTML already carry target="_blank";
+// this also covers links the script builds (tiers, payment options, social, calendar).
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.target)return;
+  let u;try{u=new URL(a.href,location.href)}catch{return}
+  if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';a.rel='noopener'}
+},true);
+document.querySelectorAll('[data-cfg]').forEach(el=>{
+  const v=(cfg[el.dataset.cfg]||'').trim();if(!v)return;
+  let node=el;
+  if(el.dataset.cfg==='email'){node=document.createElement('a');node.href='mailto:'+v}
+  if(el.dataset.cfg==='phone'){node=document.createElement('a');node.href='tel:'+v.replace(/[^\d+]/g,'')}
+  node.textContent=v;if(node!==el)el.replaceWith(node);else el.classList.remove('fill');
+});
+// Mobile menu (below 960px): hamburger opens a panel from the right over a dimmed backdrop.
+// Closes on a link, the backdrop, Esc, or when the screen widens to desktop.
+{
+  const b=document.querySelector('.burger'),m=$('mnav'),bd=$('mbd');
+  const set=(o,noFocus)=>{
+    b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');
+    m.classList.toggle('open',o);bd.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);
+    document.body.classList.toggle('lock',o);
+    if(o)setTimeout(()=>m.querySelector('a').focus(),60);else if(!noFocus)b.focus();
+  };
+  b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));
+  bd.addEventListener('click',()=>set(false));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false,true)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true')set(false)});
+  matchMedia('(min-width:960px)').addEventListener('change',e=>{if(e.matches&&m.classList.contains('open'))set(false,true)});
+  }
+// Google Analytics 4 (TVG_GA_ID). Loaded only when a valid Measurement ID is configured.
+// Enhanced measurement (in GA) records outbound clicks and scrolls; donate_click adds which
+// payment option or monthly tier was used. Never send form contents or assistance details.
+const GA=String(cfg.gaId||'').trim();
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+if(/^G-[A-Z0-9]{4,20}$/.test(GA)){
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA);
+  document.head.append(sc);
+  gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('#ways a,#tiers a');if(!a)return;
+    const tier=a.closest('#tiers');
+    gtag('event','donate_click',{method:tier?'monthly':(a.firstChild?.textContent||'').trim(),value:tier?parseFloat((a.querySelector('b')?.textContent||'').replace(/[^\d.]/g,''))||undefined:undefined,currency:tier?'USD':undefined});
+  },true);
+}
+
+// Progressive web app: register the service worker (needs https or localhost) and offer
+// an install button when the browser supports it.
+if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)));
+}
+}
+</script>
+</body>
+</html>

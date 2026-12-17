@@ -41,6 +41,13 @@ The site is an installable PWA.
 - Service workers need https (or localhost). The page registers it only in a secure context.
 - An "Install the Trinity Vision app" button appears in the footer only when the browser fires `beforeinstallprompt` (Chrome, Edge, Android). On iPhone, people use Share → Add to Home Screen.
 
+## About page (`site/about.html`)
+
+A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. It reuses the home page's head styles, header, mobile menu and footer by **copying** them, and its links point back to home sections as `/#section`. Its script is a trimmed copy of the home page's: config fill-in, external links, mobile menu, Google Analytics and service worker.
+- **When you change the header, menu, footer or those scripts in `index.html`, make the same change in `about.html`.**
+- Dr. Angie's bio is based on her published bio, updated to the present. Don't add personal or family details, or anything about political plans. Recognition entries must say who received them only when that's known.
+- Old WordPress URLs `/dr-angie-eugene/`, `/mission-statement/` and `/about/` redirect here (nginx and Azure config), and `/about` works too.
+
 ## Header and mobile menu
 
 At 960px and wider the header shows the `.nav` links and the Donate button. Below 960px they're hidden and a hamburger (`.burger`) opens `#mnav`: a dark panel that slides in from the right over a dimmed backdrop (`#mbd`), modeled on the proposed site. It has big Archivo links, the section in view highlighted in `#ff6b71`, and a full-width Donate button. It closes on a link, the backdrop, Esc or a resize to desktop, and the page can't scroll while it's open (`body.lock`). **Keep the desktop `.nav` and the mobile `.ml` links in sync** when sections are added or renamed.

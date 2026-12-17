@@ -35,12 +35,12 @@
     },
     {
       "route": "/mission-statement/",
-      "redirect": "/#about",
+      "redirect": "/about.html",
       "statusCode": 301
     },
     {
       "route": "/dr-angie-eugene/",
-      "redirect": "/#about",
+      "redirect": "/about.html#angie",
       "statusCode": 301
     },
     {
@@ -61,6 +61,16 @@
     {
       "route": "/golf/",
       "redirect": "/#sponsor",
+      "statusCode": 301
+    },
+    {
+      "route": "/about",
+      "redirect": "/about.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/about/",
+      "redirect": "/about.html",
       "statusCode": 301
     }
   ],
