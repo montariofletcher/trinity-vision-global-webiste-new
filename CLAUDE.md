@@ -45,7 +45,7 @@ The site is an installable PWA.
 
 A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. It reuses the home page's head styles, header, mobile menu and footer by **copying** them, and its links point back to home sections as `/#section`. Its script is a trimmed copy of the home page's: config fill-in, external links, mobile menu, Google Analytics and service worker.
 - **When you change the header, menu, footer or those scripts in `index.html`, make the same change in `about.html`.**
-- Dr. Angie's bio is based on her published bio, updated to the present. Don't add personal or family details, or anything about political plans. Recognition entries must say who received them only when that's known.
+- Dr. Angie's bio is based on her published bio, updated to the present. Don't add personal or family details, anything about political plans, or her businesses (no Naturally Enhancing Health or Melaleuca). Recognition entries must say who received them only when that's known.
 - Old WordPress URLs `/dr-angie-eugene/`, `/mission-statement/` and `/about/` redirect here (nginx and Azure config), and `/about` works too.
 
 ## Header and mobile menu
