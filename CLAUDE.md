@@ -56,7 +56,7 @@ At 960px and wider the header shows the `.nav` links and the Donate button. Belo
 
 TVG serves people of every age, race, culture, faith and background: children and students, families, seniors, veterans and military families, first responders, women, and neighbors experiencing homelessness. Photos and copy must reflect that range.
 
-- **Hero slider** (6 photos) and the **`#welcome` gallery** ("Everyone is welcome here", 10 captioned tiles in `.mosaic`; a `.w` tile spans two columns, and each row must add up to 4 columns) were chosen for that variety from user-provided photos, the old WordPress media library and the public TVG Facebook page.
+- **Hero slider** (7 photos) and the **`#welcome` gallery** ("Everyone is welcome here", 15 captioned tiles in `.mosaic`; a `.w` tile spans two columns, and tiles must add up to a multiple of 4 columns) were chosen for that variety from user-provided photos, the old WordPress media library and the public TVG Facebook page.
 - When adding or swapping photos, keep the mix varied. Use only TVG's own photos (never stock, and never photos credited to someone else), give every image specific alt text, and don't name people other than Dr. Angie Eugene.
 - `#year` lists the annual initiatives (heritage months, military appreciation, giveaways). `#prog` lists 14 year-round programs.
 

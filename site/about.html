@@ -144,6 +144,11 @@ body.lock{overflow:hidden}
 .facts{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .facts li{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px}
 .facts b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.angie .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.angie .duo figure{margin:0}
+.angie .duo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:16px;display:block}
+.angie .duo figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+@media(max-width:520px){.angie .duo{grid-template-columns:1fr}}
 .angie .inline{width:100%;border-radius:16px;display:block;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;margin-top:8px}
 @media(max-width:860px){.angie .wrap{grid-template-columns:1fr;gap:28px}.angie .photo{position:static;max-width:420px}.facts{grid-template-columns:1fr}
 </style>
@@ -164,9 +169,11 @@ body.lock{overflow:hidden}
 <li><b>Education</b>B.A., Business Management, American InterContinental University</li>
 <li><b>Literacy</b>Elementary school reading program with Rotary International</li>
 <li><b>Roots</b>Native of Trinidad and Tobago</li>
-<li><b>Home</b>Warner Robins, Georgia</li>
 </ul>
-<img class="inline" src="img/about-speaking.jpg" alt="Dr. Angie Eugene speaking to an audience with a microphone" loading="lazy">
+<div class="duo">
+<figure><img src="img/about-leaders.jpg" alt="Dr. Angie Eugene, wearing a crown and sash, seated with a group of women leaders" loading="lazy"><figcaption>With fellow women leaders</figcaption></figure>
+<figure><img src="img/about-ball.jpg" alt="Dr. Angie Eugene in a crown and sash with the flag of Trinidad and Tobago, seated with women from across the Caribbean and Africa at the Global Sisters Speak Network International Ball" loading="lazy"><figcaption>Representing Trinidad and Tobago at the Global Sisters Speak Network International Ball</figcaption></figure>
+</div>
 </div>
 </div></section>
 
