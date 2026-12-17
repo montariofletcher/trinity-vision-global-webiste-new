@@ -1,6 +1,6 @@
 # Trinity Vision Global website
 
-A static, single-page site for Trinity Vision Global, Inc., a 501(c)(3) nonprofit serving Middle Georgia and metro Atlanta.
+A static, single-page site for Trinity Vision Global, Inc., a 501(c)(3) global nonprofit based in Middle Georgia and metro Atlanta.
 
 ## Quick start (Windows)
 

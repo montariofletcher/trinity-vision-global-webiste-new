@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Trinity Vision Global",
   "short_name": "Trinity Vision",
-  "description": "Real help for neighbors in Middle Georgia: give, volunteer, request assistance and see upcoming events.",
+  "description": "Real help for neighbors here and around the world: give, volunteer, request assistance and see upcoming events.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

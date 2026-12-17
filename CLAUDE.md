@@ -1,6 +1,6 @@
 # Trinity Vision Global website
 
-Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit founded in 2015 by Dr. Angie Eugene, serving Warner Robins, Bonaire, Middle Georgia and metro Atlanta. The site replaces the WordPress site at www.trinityvisionglobal.com. It combines the best parts of that site and a third-party proposal (trinity-vision-global.ddsites.co).
+Public website for **Trinity Vision Global, Inc.** (TVG), a 501(c)(3) nonprofit founded in 2015 by Dr. Angie Eugene, serving communities locally and globally from its home in Warner Robins, Bonaire, Middle Georgia and metro Atlanta. The site replaces the WordPress site at www.trinityvisionglobal.com. It combines the best parts of that site and a third-party proposal (trinity-vision-global.ddsites.co).
 
 **The site has one job: turn visitors into donors, volunteers and sponsors.** Judge every change by whether it makes giving clearer, easier or more trustworthy.
 
@@ -40,6 +40,10 @@ The site is an installable PWA.
 - nginx serves `sw.js` and the manifest with `no-cache`, and the manifest as `application/manifest+json`. The Azure config does the same.
 - Service workers need https (or localhost). The page registers it only in a secure context.
 - An "Install the Trinity Vision app" button appears in the footer only when the browser fires `beforeinstallprompt` (Chrome, Edge, Android). On iPhone, people use Share → Add to Home Screen.
+
+## Global identity
+
+TVG is a **global** organization. Lead with global reach ("here and around the world", "local roots, global reach") and name Warner Robins, Bonaire, Fort Valley, Macon, Middle Georgia and metro Atlanta as home base. Don't describe TVG as only a Middle Georgia or Houston County nonprofit. Don't invent specific countries, partners or international programs; add them only when Montario supplies them.
 
 ## Pages and shared blocks
 
