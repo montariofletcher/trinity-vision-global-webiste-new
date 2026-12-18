@@ -18,6 +18,7 @@ case "$WEBHOOK" in */form/*) [ -n "$ASSIST" ] || ASSIST="$WEBHOOK"; WEBHOOK="" ;
 
 # Volunteer: TVG's hosted n8n form, embedded on the page.
 VOLUNTEER="${TVG_VOLUNTEER_FORM_URL:-https://n8n.techsolutionsmadeeasy.com/form/a5e308a3-5f1b-4902-87f3-17f179aaa99d}"
+SPONSOR="${TVG_SPONSOR_FORM_URL:-https://n8n.techsolutionsmadeeasy.com/form/eed71248-95bb-44c5-96e9-a42c673557d3}"
 
 esc() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/</\\u003c/g'; }
 
@@ -57,6 +58,7 @@ window.TVG_CONFIG={
   "formEndpoint":"$(esc "$WEBHOOK")",
   "assistFormUrl":"$(esc "$ASSIST")",
   "volunteerFormUrl":"$(esc "$VOLUNTEER")",
+  "sponsorFormUrl":"$(esc "$SPONSOR")",
   "gaId":"$(esc "${TVG_GA_ID:-}")",
   "oneSignalAppId":"$(esc "${TVG_ONESIGNAL_APP_ID:-}")",
   "oneSignalSafariWebId":"$(esc "${TVG_ONESIGNAL_SAFARI_WEB_ID:-}")",

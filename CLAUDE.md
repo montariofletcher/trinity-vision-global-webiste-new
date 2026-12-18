@@ -48,7 +48,7 @@ TVG is a **global** organization. Lead with global reach ("here and around the w
 
 ## Pages and shared blocks
 
-- `site/index.html` is the home page. Subpages: `about.html`, `volunteer.html` (n8n volunteer form) and `get-help.html` (n8n assistance form, what we help with, how it works, an FAQ subset). Old `#volunteer` and `#help` anchors on the home page land on the two cards that link to these pages.
+- `site/index.html` is the home page. Subpages: `about.html`, `volunteer.html` (n8n volunteer form), `get-help.html` (n8n assistance form, what we help with, how it works, an FAQ subset) and `sponsor.html` (ways to partner, impact stats, n8n sponsorship inquiry form). The home page's `#sponsor` box, the footer and the FAQ link to `sponsor.html`. Old `#volunteer` and `#help` anchors on the home page land on the two cards that link to these pages.
 - **Shared blocks:** `index.html` is the source of truth for the head styles, header and mobile menu, and footer, marked `<!-- shared:base|header|footer --> … <!-- /shared:… -->`. **After editing any of them in `index.html`, run `python scripts/sync_pages.py`.** It copies them into every subpage that has the same markers, rewrites `#section` links to `/#section`, and marks the current page in the nav. Never edit those blocks directly in a subpage.
 - Subpages load `config.js` and then `js/common.js` (external links, contact/EIN fill-in, mobile menu, n8n form URL overrides, Google Analytics, service worker). The home page keeps its own inline script, so a behavior change there may need the same change in `js/common.js`.
 - New subpage: copy `volunteer.html`, keep the empty marker blocks, run the sync script, add it to `sitemap.xml`, and link it from the nav in `index.html`.
@@ -133,6 +133,7 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 | `TVG_ADDRESS` | Footer mailing address |
 | `TVG_ASSISTANCE_FORM_URL` | TVG's hosted n8n **Form** for Request Assistance, embedded in an iframe (defaults to the current form) |
 | `TVG_VOLUNTEER_FORM_URL` | TVG's hosted n8n **Form** for volunteers, embedded in an iframe (defaults to the current form) |
+| `TVG_SPONSOR_FORM_URL` | TVG's hosted n8n **Form** for sponsorship inquiries, embedded on `sponsor.html` (defaults to the current form) |
 | `TVG_FORM_ENDPOINT` | n8n **webhook** for the email signup form (an n8n `/form/` URL here is treated as the assistance form) |
 | `TVG_GA_ID` | Google Analytics 4 Measurement ID (`G-…`). Blank = GA not loaded |
 | `TVG_ONESIGNAL_APP_ID` | OneSignal web push App ID (UUID). Blank = OneSignal not loaded |
@@ -176,7 +177,8 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 ## Forms
 
 - **Request Assistance** is TVG's hosted n8n Form, embedded as an `<iframe id="assistIframe">` written **directly in the HTML** of `get-help.html` (so it works on any host, with no config and even without JavaScript), plus an always-visible "open in a new tab" link. `TVG_ASSISTANCE_FORM_URL` can override the URL at runtime. If the form URL changes permanently, update the iframe `src`, the link `href`, the default in `docker/40-tvg-config.sh` and both serve scripts. The fields are defined in n8n, not in this repo: to change them, edit the form in n8n. Never rebuild that form in the page.
-- **Volunteer** is TVG's hosted n8n Form, embedded the same way (`<iframe id="volIframe">` in `volunteer.html`, overridable by `TVG_VOLUNTEER_FORM_URL`). It has no goods or sponsor options, so the wish list and sponsor box link to `#contact` (the footer) instead.
+- **Volunteer** is TVG's hosted n8n Form, embedded the same way (`<iframe id="volIframe">` in `volunteer.html`, overridable by `TVG_VOLUNTEER_FORM_URL`). It has no goods or sponsor options; sponsors use the sponsorship form below.
+- **Sponsorship inquiry** is TVG's hosted n8n Form, embedded the same way (`<iframe id="sponsorIframe">` in `sponsor.html`, overridable by `TVG_SPONSOR_FORM_URL`). Fields: business or organization, contact name, phone (optional), email, interested in (event sponsorship, in-kind donation, team service day, something else), message (optional).
 - Iframe heights are set in CSS to fit each n8n form with no inner scrollbar (`.assist iframe`, `.volbox .assist iframe`, plus phone sizes). If fields are added in n8n, re-measure and raise the heights.
 - The **email signup** POSTs JSON to `TVG_FORM_ENDPOINT` (an n8n webhook) with `kind: "newsletter"`. If it is empty, it shows a preview message and sends nothing. See `docs/forms.md`.
 - Assistance requests are sensitive. Never log them to analytics, put them in URLs or add scripts that read the iframe.

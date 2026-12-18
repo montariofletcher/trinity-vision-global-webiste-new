@@ -69,8 +69,8 @@ if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(locati
   afterLoad(()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Service worker not registered:',err)),3000);
 }
 
-// n8n forms embedded on this page (volunteer, get-help): TVG_*_FORM_URL can override the URL.
-for(const [k,fid,lid] of [['assistFormUrl','assistIframe','assistLink'],['volunteerFormUrl','volIframe','volLink']]){
+// n8n forms embedded on this page (volunteer, get-help, sponsor): TVG_*_FORM_URL can override the URL.
+for(const [k,fid,lid] of [['assistFormUrl','assistIframe','assistLink'],['volunteerFormUrl','volIframe','volLink'],['sponsorFormUrl','sponsorIframe','sponsorLink']]){
   const u=String(cfg[k]||'').trim(),f=$(fid);
   if(f&&/^https:\/\//.test(u)&&u!==f.src){f.src=u;$(lid).href=u}
 }

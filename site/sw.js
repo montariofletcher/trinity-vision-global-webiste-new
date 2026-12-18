@@ -12,7 +12,7 @@
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); }
 catch (e) { console.warn('OneSignal service worker not loaded:', e); }
 
-const VERSION = 'tvg-v15';
+const VERSION = 'tvg-v16';
 const STATIC = VERSION + '-static';
 const RUNTIME = VERSION + '-runtime';
 // Keep the install light: only the app shell. Pages and photos are cached as they're visited,

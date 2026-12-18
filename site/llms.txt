@@ -6,4 +6,5 @@
 - [About](https://tvgcares.org/about.html): story, mission, Dr. Angie Eugene, recognition and milestones
 - [Volunteer](https://tvgcares.org/volunteer.html): ways to help and the volunteer sign-up form (community service hours available)
 - [Get help](https://tvgcares.org/get-help.html): what TVG can help with and the request form
+- [Sponsor](https://tvgcares.org/sponsor.html): ways for businesses to partner and the sponsorship inquiry form
 - [Donate](https://tvgcares.org/#donate): one-time and monthly giving

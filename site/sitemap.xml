@@ -3,5 +3,6 @@
   <url><loc>https://tvgcares.org/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://tvgcares.org/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tvgcares.org/volunteer.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tvgcares.org/sponsor.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tvgcares.org/get-help.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
