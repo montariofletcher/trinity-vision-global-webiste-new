@@ -12,7 +12,7 @@ if os.path.exists('.env'):
             k, val = line.split('=', 1)
             v[k.strip()] = val.strip().strip('"').strip("'")
 cfg = {k: v.get('TVG_' + e, '') for k, e in
-       [('ein', 'EIN'), ('email', 'EMAIL'), ('phone', 'PHONE'), ('address', 'ADDRESS'), ('formEndpoint', 'FORM_ENDPOINT')]}
+       [('ein', 'EIN'), ('duns', 'DUNS'), ('samUei', 'SAM_UEI'), ('cage', 'CAGE'), ('email', 'EMAIL'), ('phone', 'PHONE'), ('address', 'ADDRESS'), ('formEndpoint', 'FORM_ENDPOINT')]}
 assist = v.get('TVG_ASSISTANCE_FORM_URL', '')
 if '/form/' in cfg['formEndpoint']:          # an n8n Form URL is the assistance form, not a webhook
     assist = assist or cfg['formEndpoint']; cfg['formEndpoint'] = ''

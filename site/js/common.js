@@ -21,6 +21,8 @@ document.addEventListener('click',e=>{
   let u;try{u=new URL(a.href,location.href)}catch{return}
   if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target='_blank';a.rel='noopener'}
 },true);
+// Rows marked data-cfg-show="key" stay hidden unless that setting has a value (D-U-N-S, SAM UEI, CAGE).
+document.querySelectorAll('[data-cfg-show]').forEach(el=>{if((cfg[el.dataset.cfgShow]||'').trim())el.hidden=false});
 document.querySelectorAll('[data-cfg]').forEach(el=>{
   const v=(cfg[el.dataset.cfg]||'').trim();if(!v)return;
   let node=el;

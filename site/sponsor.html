@@ -118,6 +118,9 @@ body.lock{overflow:hidden}
 .formwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
 .formwrap .side{position:sticky;top:96px;display:grid;gap:16px}
 .formwrap .alt{margin:10px 0 0;font-size:15px}.formwrap .alt a{font-weight:700}
+.ids{background:var(--soft);border-radius:16px;padding:18px 20px}
+.ids dl{margin:0;display:grid;gap:6px}.ids dl>div{display:grid;grid-template-columns:96px 1fr;gap:10px}.ids dl>div[hidden]{display:none}
+.ids dt{font-weight:700}.ids dd{margin:0;font-variant-numeric:tabular-nums;word-break:break-all}
 @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.formwrap{grid-template-columns:1fr}.formwrap .side{position:static}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.phero .wrap{padding-block:72px 56px}}
 </style>
@@ -139,6 +142,32 @@ body.lock{overflow:hidden}
 <div class="c"><h3>Donate goods or services</h3><p>Food, coats, toiletries, school supplies, toys, printing, venues and professional services all stretch our reach.</p></div>
 <div class="c"><h3>Bring your team</h3><p>Plan a team service day at an outreach or giveaway. It's a meaningful way for your staff to give back together.</p></div>
 </div>
+</div></section>
+
+<style>
+.radio{background:#141011;color:#f3eeee;padding:56px 0}
+.radio .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.radio h2{margin:0 0 12px;font-size:clamp(28px,3.4vw,40px)}
+.radio p{color:#d8cccc;margin:0 0 12px;max-width:62ch}
+.radio .tag{display:inline-block;margin-bottom:14px;color:var(--sun);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.radio ul{list-style:none;margin:0;padding:24px;display:grid;gap:12px;background:#221a1b;border-radius:18px}
+.radio li{display:flex;gap:10px;align-items:baseline}.radio li::before{content:"\2713";color:var(--sun);font-weight:800}
+@media(max-width:860px){.radio .wrap{grid-template-columns:1fr}}
+</style>
+<section class="radio" id="radio"><div class="wrap">
+<div>
+<span class="tag">Only at Trinity Vision Global</span>
+<h2>Get your business on the air</h2>
+<p>Dr. Angie Eugene hosts <b>Dr. Angie Speaks</b>, a live radio show with an international audience that includes listeners in Africa, Japan and the Caribbean. Businesses that donate to Trinity Vision Global can receive advertising on the station.</p>
+<p>It's a way to support your community and make your products and services visible to new customers at the same time. Mention it in the form below and we'll talk through the options.</p>
+<p style="margin:18px 0 0"><a class="btn sun" href="#inquiry">Ask about radio advertising</a> <a class="btn ghost" href="/#show" style="color:#fff;border-color:#ffffffb3;margin-left:6px">About the show</a></p>
+</div>
+<ul>
+<li>Support neighbors in need with your donation</li>
+<li>Advertising on Dr. Angie's live radio show</li>
+<li>Reach an international audience of listeners</li>
+<li>Thanked at events and across our channels</li>
+</ul>
 </div></section>
 
 <style>
@@ -165,7 +194,15 @@ body.lock{overflow:hidden}
 <div class="side">
 <h2>Sponsorship inquiry</h2>
 <p>Tell us about your business or organization and how you'd like to partner. Our team will reach out to talk through the options.</p>
-<p>Trinity Vision Global, Inc. is a 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law. EIN <span class="fill" data-cfg="ein">add EIN</span>.</p>
+<div class="ids">
+<p style="margin:0 0 8px">Trinity Vision Global, Inc. is a 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law.</p>
+<dl>
+<div><dt>EIN</dt><dd><span class="fill" data-cfg="ein">add EIN</span></dd></div>
+<div data-cfg-show="duns" hidden><dt>D-U-N-S</dt><dd data-cfg="duns"></dd></div>
+<div data-cfg-show="samUei" hidden><dt>SAM UEI</dt><dd data-cfg="samUei"></dd></div>
+<div data-cfg-show="cage" hidden><dt>CAGE code</dt><dd data-cfg="cage"></dd></div>
+</dl>
+</div>
 <p>See what's coming up on our <a href="/#events" style="color:var(--red);font-weight:600">events calendar</a> and <a href="/#year" style="color:var(--red);font-weight:600">year of service</a>.</p>
 </div>
 <div>

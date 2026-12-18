@@ -48,14 +48,14 @@ TVG is a **global** organization. Lead with global reach ("here and around the w
 
 ## Pages and shared blocks
 
-- `site/index.html` is the home page. Subpages: `about.html`, `volunteer.html` (n8n volunteer form), `get-help.html` (n8n assistance form, what we help with, how it works, an FAQ subset) and `sponsor.html` (ways to partner, impact stats, n8n sponsorship inquiry form). The home page's `#sponsor` box, the footer and the FAQ link to `sponsor.html`. Old `#volunteer` and `#help` anchors on the home page land on the two cards that link to these pages.
+- `site/index.html` is the home page. Subpages: `about.html`, `volunteer.html` (n8n volunteer form, Blessing Bag guide `#blessing-bags`), `get-help.html` (n8n assistance form, what we help with, how it works, outside resources `#resources` — 211, United Way of Central Georgia, Georgia Gateway, county services, 988 — and an FAQ subset) and `sponsor.html` (ways to partner, radio advertising on Dr. Angie Speaks `#radio`, impact stats, n8n sponsorship inquiry form, EIN/D-U-N-S/SAM UEI/CAGE). The home page's `#sponsor` box, the footer and the FAQ link to `sponsor.html`. Old `#volunteer` and `#help` anchors on the home page land on the two cards that link to these pages.
 - **Shared blocks:** `index.html` is the source of truth for the head styles, header and mobile menu, and footer, marked `<!-- shared:base|header|footer --> … <!-- /shared:… -->`. **After editing any of them in `index.html`, run `python scripts/sync_pages.py`.** It copies them into every subpage that has the same markers, rewrites `#section` links to `/#section`, and marks the current page in the nav. Never edit those blocks directly in a subpage.
 - Subpages load `config.js` and then `js/common.js` (external links, contact/EIN fill-in, mobile menu, n8n form URL overrides, Google Analytics, service worker). The home page keeps its own inline script, so a behavior change there may need the same change in `js/common.js`.
 - New subpage: copy `volunteer.html`, keep the empty marker blocks, run the sync script, add it to `sitemap.xml`, and link it from the nav in `index.html`.
 
 ## About page (`site/about.html`)
 
-A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. Its header, menu and footer come from `scripts/sync_pages.py`, and it uses `js/common.js`.
+A separate page for the organization and Dr. Angie Eugene, with these sections: hero (`#top`), story and mission (`#story`), why we serve (`#why`: Dr. Angie's story from her Dec 2026 radio interview — grandparents in Trinidad and Tobago, NYC at 14 with one suitcase, TVG started in a garage), how we work, Meet Dr. Angie Eugene (`#angie`), recognition (`#recognition`), milestones and a call to action. Its header, menu and footer come from `scripts/sync_pages.py`, and it uses `js/common.js`.
 - Dr. Angie's bio follows her official bio (supplied by Montario, Dec 2026), lightly edited for the web. It includes TriUnity Global and Trinity Global Works and her adult children's names. Leave out: Naturally Enhancing Health and Melaleuca, the United Nations Ambassador title, her past run for public office and local politics (TVG is a 501(c)(3)), and her grandson's name. Recognition entries must say who received them only when that's known.
 - Old WordPress URLs `/dr-angie-eugene/`, `/mission-statement/` and `/about/` redirect here (nginx and Azure config), and `/about` works too.
 
@@ -89,6 +89,7 @@ The hero (`#top`) is a full-bleed background slider modeled on the proposed site
 
 Dec 2026 baseline on tvgcares.org: mobile 91, desktop 99. Keep these in place:
 
+- **Wish list** (`#goods`): grouped data in the home page script; prefix an item with `!` to tag it "most needed".
 - **Images:** WebP only. New photo → resize (max 1800px wide) and save as WebP at quality ~70–74 with `method=6`. Gallery (`.mosaic`) tiles wider than 700px also get a `-640.webp` copy and a `srcset`/`sizes`. A new slider photo also needs a portrait `-m.webp` crop (2:3, max 1200px tall) in its `<picture><source media="(max-width:700px)">`.
 - **Slider:** only the first photo loads with the page; each next photo loads while the current one shows (`load(i)` in the slider script). Don't go back to loading all of them on page load.
 - **Deferred work:** `afterLoad(fn, ms)` (top of the home page script and in `js/common.js`) runs code after `load` when the browser is idle. Google Analytics, OneSignal (+2s) and the service worker (+3s) use it. Anything else non-essential should too.
@@ -129,6 +130,7 @@ Contact details, the EIN and the form endpoint are **not hard-coded**. They come
 |---|---|
 | `TVG_EIN` | EIN in the Donate section and the footer |
 | `TVG_EMAIL` | Footer email (becomes a mailto: link) |
+| `TVG_DUNS`, `TVG_SAM_UEI`, `TVG_CAGE` | D-U-N-S Number, SAM.gov UEI and CAGE code on the Sponsor page. Rows marked `data-cfg-show` stay hidden when blank |
 | `TVG_PHONE` | Footer phone (becomes a tel: link) |
 | `TVG_ADDRESS` | Footer mailing address |
 | `TVG_ASSISTANCE_FORM_URL` | TVG's hosted n8n **Form** for Request Assistance, embedded in an iframe (defaults to the current form) |

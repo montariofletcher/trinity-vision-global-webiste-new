@@ -15,6 +15,9 @@ if (Test-Path $envFile) {
 }
 $cfg = [ordered]@{
     ein          = "$($vars['TVG_EIN'])"
+    duns         = "$($vars['TVG_DUNS'])"
+    samUei       = "$($vars['TVG_SAM_UEI'])"
+    cage         = "$($vars['TVG_CAGE'])"
     email        = "$($vars['TVG_EMAIL'])"
     phone        = "$($vars['TVG_PHONE'])"
     address      = "$($vars['TVG_ADDRESS'])"

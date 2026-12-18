@@ -52,6 +52,9 @@ IFS=$OLDIFS
 cat > /tmp/tvg-config.js <<JS
 window.TVG_CONFIG={
   "ein":"$(esc "${TVG_EIN:-}")",
+  "duns":"$(esc "${TVG_DUNS:-}")",
+  "samUei":"$(esc "${TVG_SAM_UEI:-}")",
+  "cage":"$(esc "${TVG_CAGE:-}")",
   "email":"$(esc "${TVG_EMAIL:-}")",
   "phone":"$(esc "${TVG_PHONE:-}")",
   "address":"$(esc "${TVG_ADDRESS:-}")",

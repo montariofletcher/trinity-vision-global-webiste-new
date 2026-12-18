@@ -313,6 +313,9 @@ body.lock{overflow:hidden}
 .wish{margin-top:28px;background:#fff1;border:1px solid #fff5;border-radius:20px;padding:24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips span{background:#fff;color:#1d1a1a;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.chips span.hot{background:var(--sun)}
+.wish h4{margin:20px 0 0;font:700 14px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffffffcc}
+.wish .why-goods{margin:12px 0 0;color:#ffffffe6;max-width:72ch}
 @media(max-width:860px){.dgrid{grid-template-columns:1fr}}
 @media(max-width:420px){.tiers{grid-template-columns:1fr}}
 </style>
@@ -334,8 +337,9 @@ body.lock{overflow:hidden}
 <p class="tax">Trinity Vision Global, Inc. is a registered 501(c)(3) nonprofit. Gifts are tax-deductible as allowed by law. EIN: <span class="fill" data-cfg="ein">add EIN</span></p>
 <div class="wish" id="goods">
 <h3>Give goods instead</h3>
-<p style="margin:0">These items are always on our wish list. <a href="#contact" style="color:#fff;font-weight:700">Email or call us</a> to arrange a drop-off.</p>
-<div class="chips" id="wish"></div>
+<p style="margin:0">Please give clean, usable items, the kind you'd be glad to receive. <a href="#contact" style="color:#fff;font-weight:700">Email or call us</a> to arrange a drop-off.</p>
+<p class="why-goods">Towels, sheets, pillows and toiletries help families who've lost everything in a house fire and neighbors with no place to bathe. And a blanket sitting in a closet can keep someone alive on a freezing night.</p>
+<div id="wish"></div>
 </div>
 </div></section>
 
@@ -511,7 +515,13 @@ $('ways').innerHTML=ways.map(([t,s,u,m])=>`<a ${m?'class="main" ':''}href="${u}"
 const eps=[["Buying a home in Middle Georgia","Broker Amber Cryer of Amber Cryer Realty Group on earnest money, inspections, appraisals, closing costs and rate buy-downs."],["Planning your own funeral","Keontae Leach of Leach Funeral Home & Cremations on why pre-planning saves families money and heartache."],["Where your food comes from","Why supporting local farmers and growing your own matters for your family's health."]];
 $('eps').innerHTML=eps.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
 
-$('wish').innerHTML=["Coats","Blankets","Socks","Gloves and hats","Toys and board games","Canned goods","Toiletries","Storage bins","Hangers","T-shirt printing","Storage space","A van","Office space"].map(w=>`<span>${w}</span>`).join('');
+// Wish list, grouped. Items with "!" in front get a "most needed" tag (move it as needs change).
+$('wish').innerHTML=[
+  ["Most needed now",["!Socks","!Blankets","!Coats","Gloves and hats"]],
+  ["Everyday essentials",["Face towels","Toilet paper","Toothpaste","Body wash","Wipes","Sheets","Pillows","Bottled water","Other toiletries"]],
+  ["For families",["Clean clothing and shoes","Toys and board games","Canned goods and food"]],
+  ["For our work",["Storage bins","Hangers","T-shirt printing","Storage space","A van","Office space"]]
+].map(([h,items])=>`<h4>${h}</h4><div class="chips">${items.map(w=>w[0]==='!'?`<span class="hot">${w.slice(1)}</span>`:`<span>${w}</span>`).join('')}</div>`).join('');
 
 // Events come only from the TVG Google Calendars (TVG_CALENDAR_IDS). nginx proxies each public
 // feed at /cal/<n>.ics (see docker/40-tvg-config.sh); ical.js expands repeating events.
