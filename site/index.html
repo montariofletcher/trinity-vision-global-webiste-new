@@ -508,7 +508,7 @@ $('prog').innerHTML=prog.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p
 
 const pp='https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=';
 const tiers=[[10,"Supporter","Toiletry kits for an outreach","P-2FH34446AJ198070LNE3ZV6Y"],[25,"Advocate","Hot meals for a family","P-3LU46844V73396224NE3ZWVI"],[50,"Champion","School supplies for a classroom","P-60U119191R6564441NE3ZXQI"],[100,"Visionary","Sponsors a monthly outreach table","P-1NJ630642C6444506NE3ZYEQ"]];
-$('tiers').innerHTML=tiers.map(([a,n,d,id])=>`<a class="tier" href="${pp+id}"><b>$${a}<small>/month</small></b><span>${n}</span><em>${d}</em></a>`).join('')+'<p class="note" style="grid-column:1/-1;margin:4px 0 0">Impact examples are suggestions; confirm them before launch.</p>';
+$('tiers').innerHTML=tiers.map(([a,n,d,id])=>`<a class="tier" href="${pp+id}"><b>$${a}<small>/month</small></b><span>${n}</span><em>${d}</em></a>`).join('');
 
 const ways=[["Donate by card","Zeffy, no fees","https://www.zeffy.com/en-US/donation-form/empowering-middle-georgia-from-crisis-to-stability",1],["PayPal","Card or PayPal balance","https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=TZSYCTMPKQPFE"],["Cash App","$trinityvision","https://cash.app/$trinityvision"],["PayPal.Me","TrinityVisionGlobal","https://www.paypal.com/paypalme/TrinityVisionGlobal"]];
 $('ways').innerHTML=ways.map(([t,s,u,m])=>`<a ${m?'class="main" ':''}href="${u}">${t}<span>${s}</span></a>`).join('');

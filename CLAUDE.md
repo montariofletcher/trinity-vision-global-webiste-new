@@ -174,7 +174,6 @@ grep -n 'class="fill"\|add #\|add EIN\|add email\|add phone\|add mailing' site/i
 ```
 
 - **Never invent** impact numbers, testimonials, partner names, board members, credentials or financial figures. Ask the user for real values, or leave the placeholder.
-- The impact examples on the monthly tiers ("Hot meals for a family" and the rest) are suggestions and still need confirming.
 
 ## Forms
 
